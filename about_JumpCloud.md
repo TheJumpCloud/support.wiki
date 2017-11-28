@@ -1,10 +1,10 @@
-﻿# about_JumpCloud
+﻿## about_JumpCloud
 
-# SHORT DESCRIPTION
+## SHORT DESCRIPTION
 
 Administrate a JumpCloud organization using PowerShell functions that interact with the JumpCloud API.
 
-# LONG DESCRIPTION
+## LONG DESCRIPTION
 
 The JumpCloud Module provides a way to
 
