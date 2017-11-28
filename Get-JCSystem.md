@@ -1,9 +1,3 @@
----
-external help file: JumpCloud-help.xml
-Module Name: JumpCloud
-online version:
-schema: 2.0.0
----
 # Get-JCSystem
 
 ## SYNOPSIS
