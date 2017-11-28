@@ -1,4 +1,8 @@
-**PowerShell Functions**
+**PowerShell Documentation**
+
+[[ about_JumpCloud]]
+
+[[ Connect JCOnline]]
 
 *User Functions*
 
@@ -6,13 +10,11 @@
 * [[Get JCUser]]
 * [[Set JCUser]]
 * [[Remove JCUser]]
-
 ***
-
 *System Functions*
 
-* [[Set JCSystem]]
 * [[Get JCSystem]]
+* [[Set JCSystem]]
 * [[Remove JCSystem]]
 
 
