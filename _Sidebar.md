@@ -1,3 +1,13 @@
-PowerShell Functions
-* [https://github.com/TheJumpCloud/support/wiki/New-JCUser](New JCUser)
-* 
+**PowerShell Functions**
+
+* [[New JCUser]]
+* [[Get JCUser]]
+* [[Set JCUser]]
+* [[Remove JCUser]]
+
+* [[Set JCSystem]]
+* [[Get JCSystem]]
+* [[Remove JCSystem]]
+
+
+ 
