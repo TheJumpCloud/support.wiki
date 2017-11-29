@@ -5,19 +5,16 @@ About the module: [[ about_JumpCloud]]
 *Connecting to JumpCloud* : [[ Connect JCOnline]]
 ***
 *Importing Users*
-
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
 ***
 *User Functions*
-
 * [[New JCUser]]
 * [[Get JCUser]]
 * [[Set JCUser]]
 * [[Remove JCUser]]
 ***
 *System Functions*
-
 * [[Get JCSystem]]
 * [[Set JCSystem]]
 * [[Remove JCSystem]]
@@ -26,15 +23,12 @@ About the module: [[ about_JumpCloud]]
 * [[Remove JCSystemUser]]
 ***
 *Command Functions*
-
 * [[Get JCCommand]]
 * [[Invoke JCCommand]]
 * [[Get JCCommandResult]]
 * [[Remove JCCommandResult]]
-
 ***
 *Group Functions*
-
 * [[Get JCGroup]]
 * [[New JCUserGroup]]
 * [[Remove JCUserGroup]]
@@ -46,6 +40,3 @@ About the module: [[ about_JumpCloud]]
 * [[Get JCSystemGroupMember]]
 * [[Add JCSystemGroupMember]]
 * [[Remove JCSystemGroupMember]]
-
-
- 
