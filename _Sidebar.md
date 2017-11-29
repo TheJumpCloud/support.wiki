@@ -1,9 +1,11 @@
 **PowerShell Documentation**
 
-[[ about_JumpCloud]]
+About the module:  [[ about_JumpCloud]]
+***
+*Connecting to JumpCloud*
 
 [[ Connect JCOnline]]
-
+***
 *User Functions*
 
 * [[New JCUser]]
