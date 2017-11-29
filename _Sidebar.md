@@ -7,7 +7,7 @@ About the module: [[ about_JumpCloud]]
 *Importing Users*
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
-***
+
 *User Functions*
 * [[New JCUser]]
 * [[Get JCUser]]
