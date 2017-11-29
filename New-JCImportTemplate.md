@@ -2,7 +2,7 @@
 
 ## SYNOPSIS
 
-A guided walkthrough that creates a JumpCloud User Import .CSV file on your local machine
+A guided walkthrough that creates a JumpCloud User Import .csv file on the local machine
 
 ## SYNTAX
 
@@ -12,9 +12,9 @@ New-JCImportTemplate
 
 ## DESCRIPTION
 
-The New-JCImportTemplate is a menu driven function that guides end users and creates a custom JumpCloud User Import .CSV file on their machine for populating with their users information for Importing into JumpCloud.
+The New-JCImportTemplate is a menu driven function that guides end users and creates a custom JumpCloud User Import .csv file on the local machine for populating with user information for importing into JumpCloud using the Import-JCUsersFromCSV function.
 
-If users wish to bind users to existing JumpCloud systems the function will also output a .csv file with containing all existing JumpCloud machines to the users $Home directory. The user will need this file to associate SystemIDs with new users.
+If users wish to bind users to existing JumpCloud systems the function will also output a .csv file containing all existing JumpCloud machines to the users $Home directory. The user will need this file to associate SystemIDs with new users.
 
 ## EXAMPLES
 
