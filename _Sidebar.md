@@ -1,10 +1,13 @@
 **PowerShell Documentation**
 
-About the module:  [[ about_JumpCloud]]
+About the module: [[ about_JumpCloud]]
 ***
-*Connecting to JumpCloud*
+*Connecting to JumpCloud* : [[ Connect JCOnline]]
+***
+*Importing Users*
 
-[[ Connect JCOnline]]
+* [[New JCImportTemplate]]
+* [[Import JCUsersFromCSV]]
 ***
 *User Functions*
 
@@ -18,6 +21,31 @@ About the module:  [[ about_JumpCloud]]
 * [[Get JCSystem]]
 * [[Set JCSystem]]
 * [[Remove JCSystem]]
+* [[Get JCSystemuser]]
+* [[Add JCSystemUser]]
+* [[Remove JCSystemUser]]
+***
+*Command Functions*
+
+* [[Get JCCommand]]
+* [[Invoke JCCommand]]
+* [[Get JCCommandResult]]
+* [[Remove JCCommandResult]]
+
+***
+*Group Functions*
+
+* [[Get JCGroup]]
+* [[New JCUserGroup]]
+* [[Remove JCUserGroup]]
+* [[Get JCUserGroupMember]]
+* [[Add JCUserGroupMember]]
+* [[Remove JCUserGroupMember]]
+* [[New JCSystemGroup]]
+* [[Remove JCSystemGroup]]
+* [[Get JCSystemGroupMember]]
+* [[Add JCSystemGroupMember]]
+* [[Remove JCSystemGroupMember]]
 
 
  
