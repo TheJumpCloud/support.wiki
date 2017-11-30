@@ -24,3 +24,8 @@ Commands within in the JumpCloud module can perform actions like creating a new 
 ### Want to learn more?
 
 Check out the [PowerShell Beginner's Guide](https://github.com/PowerShell/PowerShell/blob/master/docs/learning-powershell/powershell-beginners-guide.md) on the PowerShell GitHub page to start your journey with PowerShell and the JumpCloud module.
+
+
+### Ready to go?
+
+Check out [[Installing the JumpCloud PowerShell Module]]
