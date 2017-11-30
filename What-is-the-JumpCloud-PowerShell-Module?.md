@@ -1,6 +1,6 @@
 ## What is the JumpCloud PowerShell Module?
 
-If you read the article on 'Link What PowerShell is' then you know that PowerShell is is a task automation and configuration management framework from Microsoft that was made **open-source** and **cross-platform** on August 18th 2016.
+If you read the article on [[What is PowerShell]] then you know that PowerShell is is a task automation and configuration management framework from Microsoft that was made **open-source** and **cross-platform** on August 18th 2016.
 
 A PowerShell module is a set of related PowerShell commands that are grouped together and can be installed on a machine running PowerShell.
 
