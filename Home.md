@@ -10,8 +10,6 @@
 
 ## Command Reference
 
-## Command Reference
-
 *Connecting to JumpCloud* 
 * [[ Connect JCOnline]]
 
