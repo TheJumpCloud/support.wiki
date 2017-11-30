@@ -19,3 +19,7 @@ Common administrative tasks that can be automated or scripted using the JumpClou
 * Adding or removing members from a JumpCloud Group
 * Triggering JumpCloud Commands
 * Reading the output of JumpCloud Commands
+
+
+### Sold? 
+Check out [[Installing the JumpCloud PowerShell Module]]
