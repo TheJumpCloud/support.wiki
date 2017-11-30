@@ -1,0 +1,117 @@
+## Installing PowerShell
+
+If you're on a Windows machine Windows PowerShell comes preinstalled and can be accessed by typing 'PowerShell' into the Windows search bar and selecting the PowerShell application.
+
+If you are on Mac or Linux follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
+
+If you wish to install PowerShell via the command line find steps for competing this on Mac using Homebrew [here](https://github.com/PowerShell/PowerShell/blob/master/docs/installation/linux.md#macos-1012).
+
+Once PowerShell is installed PowerShell can be accessed within the terminal application on Mac or Linux system by typing: **pwsh**
+
+```PowerShell
+
+MBP-d3v:~ scottd3v$ pwsh                                                                
+
+PowerShell v6.0.0-rc
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+https://aka.ms/pscore6-docs
+
+Type 'help' to get help.
+
+PS /Users/scottd3v>
+```
+
+You will be able to tell you are running PowerShell because the root of your terminal command line will switch to *PS* as seen below.
+
+Before calling PowerShell using the ***pwsh*** command:
+
+
+```PowerShell
+MBP-d3v:~ scottd3v$
+```
+
+After
+
+```PowerShell
+PS /Users/scottd3v> 
+```
+
+## Installing the JumpCloud PowerShell Module
+
+From a Windows PowerShell window or a terminal window on Mac and Linux which you have launched PowerShell by calling **pwsh** run the command:
+
+```PowerShell
+PS /Users/sreed> Install-Module JumpCloud -Scope CurrentUser
+```
+
+**Press Y at the prompt to install**
+
+```PowerShell
+Untrusted repository
+You are installing the modules from an untrusted repository. If you trust this repository, change its InstallationPolicy value by running the Set-PSRepository
+cmdlet. Are you sure you want to install the modules from 'PSGallery'?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "N"):
+
+```
+
+To see the available commands in the JumpCloud Module run:
+
+```PowerShell
+PS /Users/sreed> Get-Command -Module JumpCloud
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Function        Add-JCSystemGroupMember                            1.0.0      JumpCloud
+Function        Add-JCSystemUser                                   1.0.0      JumpCloud
+Function        Add-JCUserGroupMember                              1.0.0      JumpCloud
+Function        Connect-JCOnline                                   1.0.0      JumpCloud
+Function        Get-JCCommand                                      1.0.0      JumpCloud
+Function        Get-JCCommandResult                                1.0.0      JumpCloud
+Function        Get-JCGroup                                        1.0.0      JumpCloud
+Function        Get-JCSystem                                       1.0.0      JumpCloud
+Function        Get-JCSystemGroupMember                            1.0.0      JumpCloud
+Function        Get-JCSystemUser                                   1.0.0      JumpCloud
+Function        Get-JCUser                                         1.0.0      JumpCloud
+Function        Get-JCUserGroupMember                              1.0.0      JumpCloud
+Function        Import-JCUsersFromCSV                              1.0.0      JumpCloud
+Function        Invoke-JCCommand                                   1.0.0      JumpCloud
+Function        New-JCImportTemplate                               1.0.0      JumpCloud
+Function        New-JCSystemGroup                                  1.0.0      JumpCloud
+Function        New-JCUser                                         1.0.0      JumpCloud
+Function        New-JCUserGroup                                    1.0.0      JumpCloud
+Function        Remove-JCCommandResult                             1.0.0      JumpCloud
+Function        Remove-JCSystem                                    1.0.0      JumpCloud
+Function        Remove-JCSystemGroup                               1.0.0      JumpCloud
+Function        Remove-JCSystemGroupMember                         1.0.0      JumpCloud
+Function        Remove-JCSystemUser                                1.0.0      JumpCloud
+Function        Remove-JCUser                                      1.0.0      JumpCloud
+Function        Remove-JCUserGroup                                 1.0.0      JumpCloud
+Function        Remove-JCUserGroupMember                           1.0.0      JumpCloud
+Function        Set-JCSystem                                       1.0.0      JumpCloud
+Function        Set-JCUser                                         1.0.0      JumpCloud
+
+```
+
+#### To learn about the commands
+
+PowerShell has a built in help system. To use this system type' Help 'The Command' -full' to see the full help inside the terminal
+
+Example:
+```PowerShell
+PS /Users/sreed> Help Get-JCUser -Full
+```
+Or run Help 'The Command' -online' to see the help in a web browser
+
+Example:
+```PowerShell
+PS /Users/sreed> Help Get-JCUser -Online
+```
+
+If you get stuck inside the help press 'Q' to exit
+
+```PowerShell
+<U+FEFF>
+(END)
+```
+
