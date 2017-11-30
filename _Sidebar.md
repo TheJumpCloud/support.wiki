@@ -1,10 +1,9 @@
-**PowerShell Documentation**
+**Concepts**
 
-[[What is PowerShell?]]
+* [[What is PowerShell?]]
+* [[What is the JumpCloud PowerShell Module?]]
 
-[[What is the JumpCloud PowerShell Module?]]
-
-***
+**Command Reference**
 
 *Connecting to JumpCloud* 
 * [[ Connect JCOnline]]
