@@ -1,9 +1,10 @@
 **PowerShell Documentation**
+[[What is PowerShell?]]
+[[What is the JumpCloud PowerShell Module?]]
 
-About the module: [[ about_JumpCloud]]
-
-*Connecting to JumpCloud* : [[ Connect JCOnline]]
 ***
+*Connecting to JumpCloud* : [[ Connect JCOnline]]
+
 *Importing Users*
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
