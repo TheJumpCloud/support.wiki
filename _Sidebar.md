@@ -5,7 +5,9 @@
 [[What is the JumpCloud PowerShell Module?]]
 
 ***
-*Connecting to JumpCloud* : [[ Connect JCOnline]]
+
+*Connecting to JumpCloud* 
+* [[ Connect JCOnline]]
 
 *Importing Users*
 * [[New JCImportTemplate]]
