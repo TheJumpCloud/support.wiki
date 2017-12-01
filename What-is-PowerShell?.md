@@ -16,7 +16,7 @@ PowerShell comes preinstalled on Windows but can easily be installed on both Mac
 
 ##### *You have to have programming experience to use PowerShell*
 
-This could not be farther from the truth. PowerShell uses a verb-noun naming convention for executing PowerShell commands. This verb-noun syntax makes PowerShell both easy to read and understand.
+This could not be farther from the truth. PowerShell uses a verb-noun naming convention for executing PowerShell commands. This verb-noun syntax makes PowerShell both easy to learn and understand.
 
 Commands within in the JumpCloud module can perform actions like creating a new JumpCloud user **(New-JCUser)** or getting information on a JumpCloud managed system **(Get-JCSystem)**.
 
