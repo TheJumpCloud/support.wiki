@@ -19,7 +19,7 @@ By calling the Connect-JConline function you are setting the variable $JCAPIKEY 
 ### Example 1
 
 ```PowerShell
-Connect-JCOnline lu8792c9d4y2398is1tb6h0b83ebf0e92s97t382
+Connect-JCOnline lu8792c944y2398is1t96h0183ebf0e92s97t382
 ```
 
 ## PARAMETERS
