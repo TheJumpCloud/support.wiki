@@ -2,6 +2,7 @@
 
 * [[What is PowerShell?]]
 * [[What is the JumpCloud PowerShell Module?]]
+* [[Installing the JumpCloud PowerShell Module]]
 
 ## Command Reference
 
