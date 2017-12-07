@@ -7,7 +7,7 @@ A PowerShell module is a set of related PowerShell commands that are grouped tog
 
 The [JumpCloud PowerShell Module](https://www.powershellgallery.com/packages/JumpCloud/) is a set of PowerShell commands that allow JumpCloud administrators to interact with their JumpCloud directory.
 
-The JumpCloud PowerShell module is at its core a wrapper for the [JumpCloud API](https://docs.jumpcloud.com/) and communicates with the JumpCloud API using the [Invoke-RestMethod](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1) PowerShell command over HTTPS. 
+The JumpCloud PowerShell module is at its core a wrapper for the [JumpCloud API](https://docs.jumpcloud.com/) and communicates with the JumpCloud API using the [Invoke-RestMethod](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1) PowerShell command over HTTPS.
 
 Common administrative tasks that can be automated or scripted using the JumpCloud PowerShell module include
 
@@ -19,6 +19,20 @@ Common administrative tasks that can be automated or scripted using the JumpClou
 * Adding or removing members from a JumpCloud Group
 * Triggering JumpCloud Commands
 * Reading the output of JumpCloud Commands
+
+### PowerShell Misconceptions
+
+##### *PowerShell only works on Windows*
+
+PowerShell comes preinstalled on Windows but can easily be installed on both Mac and Linux.
+
+[Find a full list of support platforms with download instructions here](https://github.com/PowerShell/PowerShell#get-powershell)
+
+##### *You have to have programming experience to use PowerShell*
+
+This could not be farther from the truth. PowerShell uses a verb-noun naming convention for executing PowerShell commands. This verb-noun syntax makes PowerShell both easy to learn and understand.
+
+Commands within in the JumpCloud module can perform actions like creating a new JumpCloud user **(New-JCUser)** or getting information on a JumpCloud managed system **(Get-JCSystem)**.
 
 
 ### Sold? 
