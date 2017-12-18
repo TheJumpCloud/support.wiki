@@ -12,6 +12,7 @@ The JumpCloud PowerShell module is at its core a wrapper for the [JumpCloud API]
 Common administrative tasks that can be automated or scripted using the JumpCloud PowerShell module include
 
 * Importing JumpCloud users from a .csv file
+* Exporting JumpCloud user and system information to a .csv file 
 * Creating and removing JumpCloud users
 * Resetting a JumpCloud user password
 * Unlocking or locking a JumpCloud user account
