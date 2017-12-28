@@ -2,6 +2,31 @@
 
 If you're on a Windows machine Windows PowerShell comes preinstalled and can be accessed by typing 'PowerShell' into the Windows search bar and selecting the PowerShell application.
 
+In order to install the JumpCloud module from the PowerShell gallery, you must be running Windows Powershell version 5.0 or have the [PowerShellGet module](https://docs.microsoft.com/en-us/powershell/gallery/psget/get_psget_module) installed. 
+
+The JumpCloud PowerShell module is supported on versions of Windows PowerShell version 4.0 and newer.
+
+The PowerShell command $PSVersionTable will show what version of PowerShell is installed on a local machine. The 'PSVersion' will reveal the version number when using this command.
+
+```PowerShell
+
+PS C:\Users\buster> $PSVersionTable
+
+Name                           Value
+----                           -----
+PSVersion                      5.1.16299.64
+PSEdition                      Desktop
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}
+BuildVersion                   10.0.16299.64
+CLRVersion                     4.0.30319.42000
+WSManStackVersion              3.0
+PSRemotingProtocolVersion      2.3
+SerializationVersion           1.1.0.1
+
+
+
+```
+
 If you are on Mac or Linux follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
 
 If you wish to install PowerShell via the command line find steps for competing this on Mac using Homebrew [here](https://github.com/PowerShell/PowerShell/blob/master/docs/installation/linux.md#macos-1012).
