@@ -4,7 +4,7 @@ If you're on a Windows machine Windows PowerShell comes preinstalled and can be 
 
 In order to install the JumpCloud module from the PowerShell gallery, you must be running Windows Powershell version 5.0 or have the [PowerShellGet module](https://docs.microsoft.com/en-us/powershell/gallery/psget/get_psget_module) installed. 
 
-The JumpCloud PowerShell module is supported on versions of Windows PowerShell version 4.0 and newer.
+The JumpCloud PowerShell module is supported on Windows PowerShell version 4.0 and newer as well as PowerShell core.
 
 The PowerShell command $PSVersionTable will show what version of PowerShell is installed on a local machine. The 'PSVersion' will reveal the version number when using this command.
 
