@@ -83,38 +83,39 @@ cmdlet. Are you sure you want to install the modules from 'PSGallery'?
 To see the available commands in the JumpCloud Module run:
 
 ```PowerShell
-PS /Users/sreed> Get-Command -Module JumpCloud
+PS /Users/sreed/Git/support> Get-Command -Module JumpCloud                                                       
 
-CommandType     Name                                               Version    Source
------------     ----                                               -------    ------
-Function        Add-JCSystemGroupMember                            1.0.0      JumpCloud
-Function        Add-JCSystemUser                                   1.0.0      JumpCloud
-Function        Add-JCUserGroupMember                              1.0.0      JumpCloud
-Function        Connect-JCOnline                                   1.0.0      JumpCloud
-Function        Get-JCCommand                                      1.0.0      JumpCloud
-Function        Get-JCCommandResult                                1.0.0      JumpCloud
-Function        Get-JCGroup                                        1.0.0      JumpCloud
-Function        Get-JCSystem                                       1.0.0      JumpCloud
-Function        Get-JCSystemGroupMember                            1.0.0      JumpCloud
-Function        Get-JCSystemUser                                   1.0.0      JumpCloud
-Function        Get-JCUser                                         1.0.0      JumpCloud
-Function        Get-JCUserGroupMember                              1.0.0      JumpCloud
-Function        Import-JCUsersFromCSV                              1.0.0      JumpCloud
-Function        Invoke-JCCommand                                   1.0.0      JumpCloud
-Function        New-JCImportTemplate                               1.0.0      JumpCloud
-Function        New-JCSystemGroup                                  1.0.0      JumpCloud
-Function        New-JCUser                                         1.0.0      JumpCloud
-Function        New-JCUserGroup                                    1.0.0      JumpCloud
-Function        Remove-JCCommandResult                             1.0.0      JumpCloud
-Function        Remove-JCSystem                                    1.0.0      JumpCloud
-Function        Remove-JCSystemGroup                               1.0.0      JumpCloud
-Function        Remove-JCSystemGroupMember                         1.0.0      JumpCloud
-Function        Remove-JCSystemUser                                1.0.0      JumpCloud
-Function        Remove-JCUser                                      1.0.0      JumpCloud
-Function        Remove-JCUserGroup                                 1.0.0      JumpCloud
-Function        Remove-JCUserGroupMember                           1.0.0      JumpCloud
-Function        Set-JCSystem                                       1.0.0      JumpCloud
-Function        Set-JCUser                                         1.0.0      JumpCloud
+CommandType     Name                                               Version    Source                            
+-----------     ----                                               -------    ------                            
+Function        Add-JCSystemGroupMember                            1.1.0      JumpCloud                         
+Function        Add-JCSystemUser                                   1.1.0      JumpCloud                         
+Function        Add-JCUserGroupMember                              1.1.0      JumpCloud                         
+Function        Connect-JCOnline                                   1.1.0      JumpCloud                         
+Function        Get-JCCommand                                      1.1.0      JumpCloud                         
+Function        Get-JCCommandResult                                1.1.0      JumpCloud                         
+Function        Get-JCGroup                                        1.1.0      JumpCloud                         
+Function        Get-JCSystem                                       1.1.0      JumpCloud                         
+Function        Get-JCSystemGroupMember                            1.1.0      JumpCloud                         
+Function        Get-JCSystemUser                                   1.1.0      JumpCloud                         
+Function        Get-JCUser                                         1.1.0      JumpCloud                         
+Function        Get-JCUserGroupMember                              1.1.0      JumpCloud                         
+Function        Import-JCUsersFromCSV                              1.1.0      JumpCloud                         
+Function        Invoke-JCCommand                                   1.1.0      JumpCloud                         
+Function        New-JCImportTemplate                               1.1.0      JumpCloud                         
+Function        New-JCSystemGroup                                  1.1.0      JumpCloud                         
+Function        New-JCUser                                         1.1.0      JumpCloud                         
+Function        New-JCUserGroup                                    1.1.0      JumpCloud                         
+Function        Remove-JCCommandResult                             1.1.0      JumpCloud                         
+Function        Remove-JCSystem                                    1.1.0      JumpCloud                         
+Function        Remove-JCSystemGroup                               1.1.0      JumpCloud                         
+Function        Remove-JCSystemGroupMember                         1.1.0      JumpCloud                         
+Function        Remove-JCSystemUser                                1.1.0      JumpCloud                         
+Function        Remove-JCUser                                      1.1.0      JumpCloud                         
+Function        Remove-JCUserGroup                                 1.1.0      JumpCloud                         
+Function        Remove-JCUserGroupMember                           1.1.0      JumpCloud                         
+Function        Set-JCSystem                                       1.1.0      JumpCloud                         
+Function        Set-JCSystemUser                                   1.1.0      JumpCloud                         
+Function        Set-JCUser                                         1.1.0      JumpCloud  
 
 ```
 
