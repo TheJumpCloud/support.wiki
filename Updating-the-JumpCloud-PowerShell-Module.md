@@ -10,7 +10,7 @@ PS > Update-Module JumpCloud
 
 When asked if you're sure you wish to install the module enter '**Y**'
 
-After updating the module you must close and reopen the PowerShell session to access the updated module.
+IMPORTANT: After updating the module you must close and then reopen your PowerShell session to access the updated module.
 
 ## How to see what version of the module you have installed
 
