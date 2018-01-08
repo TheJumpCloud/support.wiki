@@ -28,7 +28,8 @@
 * [[Get JCSystem]]
 * [[Set JCSystem]]
 * [[Remove JCSystem]]
-* [[Get JCSystemuser]]
+* [[Get JCSystemUser]]
+* [[Set JCSystemUser]]
 * [[Add JCSystemUser]]
 * [[Remove JCSystemUser]]
 
