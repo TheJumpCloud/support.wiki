@@ -6,8 +6,14 @@ Imports a set of JumpCloud users from a CSV file created using the New-JCImportT
 
 ## SYNTAX
 
-```PowerShell
-Import-JCUsersFromCSV [-CSVFilePath] <String>
+### GUI (Default)
+```
+Import-JCUsersFromCSV [-CSVFilePath] <String> [<CommonParameters>]
+```
+
+### force
+```
+Import-JCUsersFromCSV [-CSVFilePath] <String> [-force] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -25,7 +31,7 @@ During import a JumpCloud administrator can ensure the import is working by watc
 ### Example 1
 
 ```PowerShell
-PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\sreed\JCUserImport_11-16-2017.csv
+PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv
 ```
 
 Imports the .csv file 'JCUserImport_11-16-2017.csv' from the path \users\cclemons\
@@ -37,6 +43,14 @@ PS C:\Users\busters> Import-JCUsersFromCSV -CSVFilePath .\Import10.csv
 ```
 
 Imports the .csv file 'Import10.csv' from the current directory using '. sourcing'
+
+### Example 3
+
+```PowerShell
+PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv -Force
+```
+
+Uses the 'Force' paramter to skip the GUI and data validation and imports users from the file '\users\cclemons\JCUserImport_11-16-2017.csv'
 
 ## PARAMETERS
 
@@ -55,6 +69,25 @@ Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### -force
+
+A SwitchParameter which suppresses the GUI and data validation when using the Import-JCUsersFromCSV command.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: force
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 

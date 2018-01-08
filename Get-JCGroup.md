@@ -7,15 +7,13 @@ Returns all JumpCloud System and User Groups.
 ## SYNTAX
 
 ### ReturnAll (Default)
-
-```PowerShell
-Get-JCGroup
+```
+Get-JCGroup [<CommonParameters>]
 ```
 
 ### Type
-
-```PowerShell
-Get-JCGroup [[-Type] <String>]
+```
+Get-JCGroup [[-Type] <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -43,10 +41,18 @@ Returns all JumpCloud User groups
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type SystemID
+PS C:\> Get-JCGroup -Type System
 ```
 
 Returns all JumpCloud System groups
+
+### Example 4
+
+```PowerShell
+PS C:\> Get-JCGroup -Type User -Name 'The Band'
+```
+
+Returns the JumpCloud user group 'The Band' and the posixGroups information descripting this group
 
 ## PARAMETERS
 
@@ -67,6 +73,24 @@ Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### -Name
+
+The name of the specific group you want to query. Use this to find group attribues or to lookup posixGroups information. The 'Type' paramter must be set to use the '-Name' paramter. This is a dynamic paramter.
+
+```yaml
+Type: String
+Parameter Sets: Type
+
+
+Required: False
+Default value: None
+Accept pipeline input: True
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
