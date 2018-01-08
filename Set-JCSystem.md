@@ -1,4 +1,3 @@
-
 # Set-JCSystem
 
 ## SYNOPSIS
@@ -10,7 +9,7 @@ Updates an existing JumpCloud System
 ```PowerShell
 Set-JCSystem [-SystemID] <String> [-displayName <String>] [-allowSshPasswordAuthentication <Boolean>]
  [-allowSshRootLogin <Boolean>] [-allowMultiFactorAuthentication <Boolean>]
- [-allowPublicKeyAuthentication <Boolean>]
+ [-allowPublicKeyAuthentication <Boolean>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -41,13 +40,7 @@ This example updates all Systems with an operating system like 'Mac' and allows 
 
 ### -SystemID
 
-The _id of the System which you want to remove from JumpCloud .
-
-To find a JumpCloud SystemID run the command:
-
-```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
-```
+The _id of the System which you want to remove from JumpCloud.
 
 The SystemID will be the 24 character string populated for the _id field.
 
@@ -144,6 +137,9 @@ Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
