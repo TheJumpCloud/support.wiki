@@ -3,7 +3,7 @@
 
 * [[What is PowerShell?]]
 * [[What is the JumpCloud PowerShell Module?]]
-
+* [[Updating the JumpCloud PowerShell Module]]
 
 ## Installation 
 
