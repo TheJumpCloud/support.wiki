@@ -3,12 +3,16 @@
 ### Commands
 
 
-| Users - Examples        | User Groups -Examples |
+| Users        | User Groups |
 | ------------- | :----------:|
 | New-JCUser    |    New-JCUserGroup |
 | Get-JCUser    |   Get-JCUserGroupMember|
 | Set-JCUser    |   Add-JCUserGroupMember|
 | Remove-JCUser |  Remove-JCUserGroupMember|  
+
+##### [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/_edit#jcuser-commands-examples)
+##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/_edit#jcusergroup-commands-examples)
+
 
 ### Command Basics
 
