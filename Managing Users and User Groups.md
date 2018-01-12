@@ -1,0 +1,565 @@
+## Managing JumpCloud Users and User Groups
+
+### Commands
+
+
+| Users - Examples        | User Groups -Examples |
+| ------------- | :----------:|
+| New-JCUser    |    New-JCUserGroup |
+| Get-JCUser    |   Get-JCUserGroupMember|
+| Set-JCUser    |   Add-JCUserGroupMember|
+| Remove-JCUser |  Remove-JCUserGroupMember|  
+
+### Command Basics
+
+PowerShell commands are all created with a 'verb-noun' syntax. The verb defines the action and the noun defines the object or objects that the action will apply to. It is best practice for all commands to be written with a singular noun though many commands return multiple objects.
+
+Each set of JumpCloud user commands contain four general functions.
+
+#### New/Add commands
+
+'New/Add' commands create new objects like JumpCloud users of JumpCloud user groups.
+
+Commands that start with 'New/Add' have mandatory values that must be specified for the commands to run. If a New/Add command is called without the mandatory parameters filled out then the shell will prompt for the values before executing the command.
+
+Example:
+
+```PowerShell
+
+PS > New-JCUser
+
+cmdlet New-JCUser at command pipeline position 1
+Supply values for the following parameters:
+firstname: Cool
+lastname: Dude
+username: cool.dude
+email: cool.dude@sup.com
+
+  ```
+  In the above example the mandatory parameters for the command New-JCUser were not populated and the shell prompted for each mandatory parameter before executing the command.
+
+  ```PowerShell
+
+  PS > New-JCUser -firstname Cool -lastname Dude -username cool.dude -email cool.dude@sup.com
+
+  ```
+In this example each of the mandatory fields for the New-JCUser command are populated.
+
+
+In addition to mandatory fields there are also optional fields that can be used when using New/Add commands. To find all available optional parameters navigate to the help documentation for the command.
+
+**You can navigate to the help documentation for a JumpCloud command from directly within the shell.**
+
+PowerShell has a built in help system that can be access by typing 'Help' and then command you wish to learn about.
+
+Example:
+
+  ```PowerShell
+
+  PS > Help New-JCUser
+
+  ```
+ To exit out of the help system and return back to the shell press *Q*
+
+You can also access online help directly from the shell by adding the '-online' flag to the help command.
+
+Example:
+
+```PowerShell
+
+PS > Help New-JCUser -Online
+
+```
+
+This example will open the associated online support doc in the default web browser for the New-JCUser command located within the JumpCloud support GitHub wiki.
+
+Once inside the help documentation for a command navigate to the 'PARAMETERS' section to locate all of the mandatory and optional parameters for a command. In the definition of each parameter there will be a 'Required' field that will show if the parameter is mandatory or optional.
+
+Example:
+
+```PowerShell
+-email
+The email address for the user. This must be a unique value.
+
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+
+-enable_user_portal_multifactor
+A boolean $true/$false value for enabling MFA at the user portal
+
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+
+
+```
+The above examples shows two parameters for the 'New-JCUser' command. The parameter 'email' is required which can be seen as 'Required: True'. The parameter 'enable_user_portal_multifactor' is optional which can be seen as 'Required: False'.
+
+#### Get commands
+
+Get commands return information describing a specific JumpCloud object or group of objects.
+
+By default running a Get command will return all of the JumpCloud objects associated with the command.
+
+```PowerShell
+
+PS > Get-JCUser
+
+```
+
+The above example will return all the information describing all JumpCloud users.
+
+Get commands can also lookup single objects. To find the syntax for using a Get command leverage the built in help within the Shell to locate the command syntax.
+
+```PowerShell
+
+PS > Help Get-JCUser
+
+NAME
+    Get-JCUser
+
+SYNOPSIS
+    Returns all JumpCloud Users within a JumpCloud tenant or a single JumpCloud User using the -ByID Parameter.
+
+
+SYNTAX
+    Get-JCUser [-ByID] -UserID <String> [<CommonParameters>]
+
+    Get-JCUser [-Username] <String> [<CommonParameters>]
+
+
+DESCRIPTION
+    The Get-JCUser function returns all information describing a JumpCloud user. By default it will return all Users.
+
+```
+
+The above example shows how to local the syntax for a command using the Help command. Under the 'SYNTAX' header the help command reveals that Get-JCUser can be called using the '-Username' or '-ByID' and '-UserID' parameters.
+
+```PowerShell
+
+PS > Get-JCUser -Username cool.dude
+
+email                          : cool.dude@sup.com
+username                       : cool.dude
+allow_public_key               : True
+ssh_keys                       : {}
+sudo                           : False
+enable_managed_uid             : False
+unix_uid                       : 7823
+unix_guid                      : 7827
+activated                      : False
+password_expired               : False
+account_locked                 : False
+passwordless_sudo              : False
+externally_managed             : False
+firstname                      : Cool
+lastname                       : Dude
+ldap_binding_user              : False
+enable_user_portal_multifactor : False
+totp_enabled                   : False
+attributes                     : {}
+created                        : 1/10/18 6:41:33 PM
+samba_service_user             : False
+_id                            : 5a565e5d275828e303a71139
+
+```
+
+This example uses the Get-JCUser command to lookup a specific user by specifying the '-Username'. Note that 'Username' is a case specific field.
+
+#### Set commands
+
+Set commands update existing objects within JumpCloud. Set commands can be used to modify all the parameters of JumpCloud objects that are not immutable. To locate the parameters that can be modified for a given Set command lookup the commands available parameters. Reference how to locate parameters on a JumpCloud command as described in the New/ADD commands section above.
+
+Set commands can modify more then one parameter on an object.
+
+Example:
+
+```PowerShell
+
+PS > Set-JCUser -Username cool.dude -firstname Coolest -lastname Dudet
+
+id                             : 5a565e5d275828e303a71139
+organization                   : 59df9ce8c00b4cf463187062
+email                          : cool.dude@sup.com
+username                       : cool.dude
+allow_public_key               : True
+ssh_keys                       : {}
+enable_user_portal_multifactor : False
+sudo                           : False
+passwordless_sudo              : False
+activated                      : False
+password_expired               : False
+account_locked                 : False
+enable_managed_uid             : False
+unix_uid                       : 7823
+unix_guid                      : 7827
+externally_managed             : False
+firstname                      : Coolest
+lastname                       : Dudet
+ldap_binding_user              : False
+addresses                      : {}
+phoneNumbers                   : {}
+relationships                  : {}
+badLoginAttempts               : 0
+totp_enabled                   : False
+attributes                     : {}
+created                        : 1/10/18 6:41:33 PM
+samba_service_user             : False
+_id                            : 5a565e5d275828e303a71139
+
+```
+This example updates the user cool.dude and changes the users firstname from 'cool' to 'coolest' and the users lastname from 'dude' to 'dudet'
+
+#### Remove commands
+
+Remove commands remove objects or associations between objects. Remove commands by default will show a warning prompt with the associated action when called.
+
+```PowerShell
+
+PS > Remove-JCUser cool.dude
+WARNING: Are you sure you wish to delete user: cool.dude ?
+Confirm
+Continue with this operation?
+[Y] Yes [A] Yes to All [H] Halt Command [S] Suspend [?] Help (default is "Yes"):
+
+```
+
+To skip the default warning when running a Remove command use the '-force' parameter
+
+```PowerShell
+
+PS > Remove-JCUser cool.dude -force
+
+Username  Results
+--------  -------
+cool.dude Deleted
+
+```
+**Be very careful when using the '-force' parameter there is no undo button**
+
+
+### JCUser Commands Examples
+
+#### Querying User Information
+
+```PowerShell
+
+PS > Get-JCUser
+
+```
+
+Returns all JumpCloud user information
+
+```PowerShell
+
+PS > Get-JCUser | measure
+
+```
+Counts the number of JumpCloud users in an an organization
+
+```PowerShell
+
+PS > Get-JCUser bobby.boy
+
+```
+Only returns the information on user bobby.boy
+
+
+```PowerShell
+
+PS > Get-JCUser | Get-Member
+
+```
+
+Displays all properties of a JumpCloud user object
+
+```PowerShell
+
+PS > Get-JCUser | Select username, email
+
+```
+
+Uses the pipeline and the alias 'Select' for the command Select-Object to return the username and email for all JumpCloud users in an organization
+
+```PowerShell
+
+PS > Get-JCUser | ? Activated -EQ $false | select username, created
+
+```
+
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive users and returns their usernames and the date they were created.
+
+```PowerShell
+
+PS > Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
+
+```
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
+
+
+#### Gathering User Password Expiration Information
+
+```PowerShell
+
+PS > Get-JCUser | Select username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
+
+```
+
+Uses the pipeline and a calculated field to display both the password expiration date and the day of week of the expiration sorted by the password expiration date. It is no fun when the CEO's password expires on a Saturday.
+
+```PowerShell
+
+PS > Get-JCUser | Select username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
+
+```
+Uses the pipeline and a calculated field to display only users whose passwords will expire on a weekend. It is no fun when the CFO's password expires on a Sunday.
+
+```PowerShell
+
+PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $true -and $_.totp_enabled -eq $false} | select username, created, totp_enabled
+
+```
+
+#### Enabling 2FA For The User Portal
+
+```PowerShell
+
+PS > Get-JCUser | ? enable_user_portal_multifactor -EQ $false | select username, enable_user_portal_multifactor, created
+
+```
+Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled for the users portal.
+
+```PowerShell
+
+PS > Get-JCUser | ? enable_user_portal_multifactor -EQ $false | Set-JCUser -enable_user_portal_multifactor $True
+
+```
+Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled and then enables MFA for these users.
+
+```PowerShell
+
+PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $False} | Select username, totp_enabled
+
+```
+
+After setting 'enable_user_portal_multifactor' to $true for a user the user will be asked to configure MFA during their next login to the user console. After successfully setting up MFA the parameter 'totp_enabled' will display $true. This command shows all user accounts with 'enable_user_portal_multifactor'enabled who have not logged into the user portal to complete MFA configuration as 'totp_enabled' is false for their accounts.
+
+```PowerShell
+
+PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $True} | Select username, totp_enabled
+
+```
+This command
+
+#### Examples - Password Changes And Unlocks
+
+```PowerShell
+
+PS > Set-JCUser bobby.boy -password Password1!
+
+```
+
+Resets the password for user account 'bobby.boy'
+
+```PowerShell
+
+PS > Set-JCUser bobby.boy -account_locked $false
+
+```
+Unlocks user bobby.boys account.
+
+
+```PowerShell
+
+PS > Set-JCUser bobby.boy -account_locked $true
+
+```
+Locks user bobby.boy's account. Note this would not lock the user out from their email if the user bobby.boy's account was bound to the G-Suite or Office 365 directory within JumpCloud.
+
+```PowerShell
+
+PS > Get-JCUser | ? account_locked -EQ $true | Set-JCUser -account_locked $False         
+
+```
+Unlocks all JumpCloud user accounts that are in a locked state by first filtering for locked accounts and then unlocking each account.
+
+```PowerShell
+
+PS > Get-JCUser | ? password_expired -EQ $true | Set-JCUser -password (New-RandomPassword)       
+
+```
+If the password for a JumpCloud user account expires and the user account is bound to either Office365 or G-Suite using the JumpCloud directory sync then this account will be suspended within the associated directory. Because the account is suspended even if the end user has configured a recovery method like an alternate email or cell phone they will not be able to recover their email account because it is in a suspended state. This example is a proof of concept for how to solve for this by reenabling the linked email account by simply setting a random password for the account. The user could then regain access to their account through their recovery method and then reset their JumpCloud user account.  
+
+The command 'New-RandomPassword' can be found within the module [RandomUser](https://www.powershellgallery.com/packages/RandomUser)
+
+
+### JCUserGroup Commands Examples
+
+#### Creating User Groups
+
+```PowerShell
+
+PS > New-JCUserGroup 'BoulderOffice'
+
+```
+Creates a new JumpCloud user group 'BoulderOffice'
+
+```PowerShell
+
+PS > New-JCUserGroup 'BoulderOffice'
+
+```
+Creates a new JumpCloud user group 'BoulderOffice'
+
+```PowerShell
+
+PS > $NewGroups = 'Marketing', 'Sales', 'Tech', 'Admin'
+PS > $NewGroups | Foreach {New-JCUserGroup $_}
+
+Name      id                       Result
+----      --                       ------
+Marketing 5a57e508232e113e3b8a24d8 Created
+Sales     5a57e50845886d7276f79bad Created
+Tech      5a57e50845886d7276f79bae Created
+Admin     5a57e509c9118062fb6a0217 Created
+
+```
+
+Creates four JumpCloud user groups by first creating an array of the new groups and then using 'Foreach' to create a group for each object in the array.
+
+#### Querying User Groups
+
+```PowerShell
+
+PS > Get-JCUserGroupMember Developers
+
+```
+Returns the JumpCloud users who are members of the group 'Developers'
+
+
+```PowerShell
+
+PS > Get-JCGroup -type User | Get-JCUserGroupMember
+
+```
+Returns all JumpCloud users of all JumpCloud user groups
+
+
+```PowerShell
+
+PS > Get-JCGroup -type User | Get-JCUserGroupMember
+
+```
+Returns all JumpCloud user group members
+
+```PowerShell
+
+PS > Get-JCGroup  -type User  | Get-JCUsergroupmember | Group-Object GroupName
+
+
+```
+
+Returns all JumpCloud user group members grouped by 'GroupName' using the 'Group-Object' command
+
+```PowerShell
+
+PS > Get-JCGroup -type User | ? name -Like *Sales* | Get-JCUserGroupMember | Export-CSV SalesGroupMembers.csv
+
+
+```
+Exports all JumpCloud users within JumpCloud user groups that contain the word 'Sales' to the file 'SalesGroupMembers.csv' using the 'Export-CSV' command
+
+```PowerShell
+
+PS > Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq bobby.boy
+
+
+```
+
+Returns all the JumpCloud groups that the user 'bobby.boy' is a member of
+
+#### Adding Users To Groups
+
+```PowerShell
+
+PS > Add-JCUserGroupMember -GroupName Developers -Username bobby.boy
+
+```
+
+Adds the user 'bobby.boy' to the user group 'Developers'
+
+```PowerShell
+
+PS > Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq johnny.boy | Add-JCUserGroupMember -Username bobby.boy
+
+
+```
+
+Adds the user 'bobby.boy' to all the same groups that user 'johnny.boy' is a member of
+
+```PowerShell
+
+PS > Get-JCUserGroupMember -GroupName Developers | Add-JCUserGroupMember -GroupName DevOpsTeam
+
+
+```
+
+Adds all JumpCloud users who are members of the group 'Developers' to the user group 'DevOpsTeam'
+
+```PowerShell
+
+PS > Get-JCUser | ? attributes  -Like '*name=Department; value=Sales;*' | Add-JCUserGroupMember -GroupName Sales
+
+```
+
+Adds all JumpCloud users that have the custom attribute 'Department' set with a value of 'Sales' to the group 'Sales'
+
+```PowerShell
+
+PS > Get-JCUser | Sort-Object created | select -First 10 | Add-JCUserGroupMember -GroupName FirstTen
+
+```
+
+Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
+
+#### Removing Users From Groups
+
+```PowerShell
+
+PS > Remove-JCUserGroupMember -GroupName Dev -Username bobby.boy
+
+
+```
+
+Removes the user 'bobby.boy' from the group 'Dev'
+
+```PowerShell
+
+PS > $RemoveGroup = 'Developers'
+PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username $_.Username | ? totp_enabled  -EQ $False | Remove-JCUserGroupMember -GroupName $RemoveGroup }
+
+```
+
+First the variable '$RemoveGroup' is set to 'Developers'. Next each member of the group 'Developers' is queried to see if MFA has been configured. If MFA has not been enabled the users are removed from the 'Developers' group.
+
+```PowerShell
+
+PS > $RemoveGroup = 'Sales'
+PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username $_.Username | ? account_locked -EQ $True | Remove-JCUserGroupMember -GroupName $RemoveGroup }
+
+```
+
+First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the group 'Sales' is queried to see if the user account is locked. If the user account is locked the user is removed from the 'Sales' group.
