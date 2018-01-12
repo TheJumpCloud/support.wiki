@@ -10,8 +10,8 @@
 | Set-JCUser    |   Add-JCUserGroupMember|
 | Remove-JCUser |  Remove-JCUserGroupMember|  
 
-##### [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/_edit#jcuser-commands-examples)
-##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/_edit#jcusergroup-commands-examples)
+##### [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/jcuser-commands-examples)
+##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups/jcusergroup-commands-examples)
 
 
 ### Command Basics
