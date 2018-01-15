@@ -10,4 +10,6 @@
 * [[Updating the JumpCloud PowerShell Module]]
 
 ## Getting Started
+
+ * [PowerShell Command Basics](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#command-basics)
  * [[Managing Users and User Groups]]
