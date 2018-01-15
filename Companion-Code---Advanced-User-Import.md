@@ -82,4 +82,4 @@ Please reference [this link](https://technet.microsoft.com/en-us/library/ee61724
 
 Examples that show how to set the 'searchbase' for Get-ADUser can be found at the bottom of the linked page above.
 
-After exporting your users to a CSV file it is always best practice to groom the data in this .CSV and clean up any stale or incorrect information before importing the information into JumpCloud.
+After exporting your users to a CSV file it is always best practice to groom the data in this .CSV and clean up any stale or incorrect information before importing new users into JumpCloud.
