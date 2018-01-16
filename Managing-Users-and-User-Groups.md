@@ -409,6 +409,80 @@ If the password for a JumpCloud user account expires and the user account is bou
 
 The command 'New-RandomPassword' can be found within the module [RandomUser](https://www.powershellgallery.com/packages/RandomUser)
 
+#### Adding and Modifying Custom Attributes
+
+```PowerShell
+
+PS > Set-JCUser -username bobby.boy -NumberOfCustomAttributes 2 -Attribute1_name Department -Attribute1_value Dev -Attribute2_name Location -Attribute2_value Boulder
+
+```
+
+When adding or modifying Custom attributes you must first specify the number of attributes you wish to interact with by setting the '-NumberOfCustomAttributes' parameter. If this parameter is not set then the '-Attribute#_name' and '-Attribute_#value' parameters will not display as these are dynamic parameters that require a value to be set for the '-NumberOfCustomAttributes' parameter.
+
+For each custom attribute specified there are two parameters that populate, the 'Attribute#_name' and the 'Attribute#_value'. In the example above '-NumberOfCustomAttributes' is set to '2' so a total of four additional parameters must be populated. If this number was set to '1' there would only be two parameters to populate and if it was set to '3' there would be a total of six.
+
+If an attribute exists on the user being modified with a matching Attribute_name then the value for this attribute will be updated. If an attribute does not exist for the 'Attribute_name' then a new attribute will be added for the user.
+
+#### Adding Custom Attributes in Bulk
+
+Custom attributes can be added to existing users in bulk using a .CSV file.
+
+In this example we will first export existing users to a .CSV file. Then update this .CSV file with the attributes we want to set on our users and finally import this .CSV file.
+
+Note that during the import process an API call will be made for each user so the time it will take will vary depending on the number of users being updated.
+
+It takes ~ 1 minute for every 100 user modifications.
+
+```PowerShell
+
+PS > Get-JCUser | select username | Export-CSV JCUsers.csv
+
+```
+
+This exports all JumpCloud user usernames to a .CSV file.
+
+Example output:
+
+```CSV
+
+"username"
+"bobby.boy"
+"buster.brown"
+"john.doe"
+"cool.dude"
+"cool.dudet"
+"jim.jones"
+"doug.mcmaster"
+
+```
+
+Update this CSV file by adding a column for the attribute value you wish to add to the users. Remove any users from this .CSV that you do not wish to modify.
+
+Example updated CSV file:
+
+```CSV
+
+"username","value"
+"bobby.boy","Sales"
+"buster.brown","Sales"
+"john.doe","Marketing"
+"jim.jones","Tech"
+"doug.mcmaster","Tech"
+
+```
+
+In this example I've removed the users 'cool.dude' and 'cool.dudet' who I do not want to modify. I've also added a column named 'Value' and populated this for each user. If I wanted to add an additional custom attribute to my users I would add an additional column named 'value2'. If I wanted to specify the custom attribute name I would add in an additional column named 'name' and populate this for each user.
+
+
+Next I'll import this information using 'ForEach-Object' and 'Import-CSV'
+
+```PowerShell
+
+PS > Import-CSV 'JCUsers.csv' | ForEach-Object {Set-JCUser $_.username -NumberOfCustomAttributes 1 -Attribute1_name Department -Attribute1_value $_.value}
+
+```
+
+This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute. 
 
 ### JCUserGroup Commands Examples
 
