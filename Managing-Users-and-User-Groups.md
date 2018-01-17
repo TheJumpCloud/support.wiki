@@ -14,7 +14,7 @@
 - [Querying User Information](#querying-user-information)
 - [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)
 - [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)
-- [Password Changes And Unlocks](#examples-password-changes-and-unlocks)
+- [Password Changes And Unlocks](#password-changes-and-unlocks)
 - [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
 - [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
 
