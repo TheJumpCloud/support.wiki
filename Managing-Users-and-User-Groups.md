@@ -11,8 +11,20 @@
 | Remove-JCUser |  Remove-JCUserGroupMember|  
 
 ##### [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcuser-commands-examples)
-##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
+- [Querying User Information](#querying-user-information)
+- [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)
+- [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)
+- [Password Changes And Unlocks](#examples-password-changes-and-unlocks)
+- [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
+- [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
 
+##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
+- [Creating User Groups](#creating-user-groups)
+- [Querying User Groups](#querying-user-groups)
+- [Adding Users To Groups](#adding-users-to-groups)
+- [Removing Users From Groups](#removing-users-from-groups)
+
+<!-- /TOC -->
 
 ### Command Basics
 
@@ -482,7 +494,7 @@ PS > Import-CSV 'JCUsers.csv' | ForEach-Object {Set-JCUser $_.username -NumberOf
 
 ```
 
-This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute. 
+This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute.
 
 ### JCUserGroup Commands Examples
 
