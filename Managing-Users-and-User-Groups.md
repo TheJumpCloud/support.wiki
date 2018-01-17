@@ -380,7 +380,7 @@ PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_en
 ```
 This command shows all users who have completed the MFA configuration for the user portal.
  
-#### Examples - Password Changes And Unlocks
+#### Password Changes And Unlocks
 
 ```PowerShell
 
