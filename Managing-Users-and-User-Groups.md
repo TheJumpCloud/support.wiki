@@ -378,8 +378,8 @@ After setting 'enable_user_portal_multifactor' to $true for a user the user will
 PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $True} | Select username, totp_enabled
 
 ```
-This command
-
+This command shows all users who have completed the MFA configuration for the user portal.
+ 
 #### Examples - Password Changes And Unlocks
 
 ```PowerShell
