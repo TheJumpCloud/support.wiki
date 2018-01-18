@@ -1,3 +1,8 @@
+## Quick Links 
+
+* [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module#installing-the-jumpcloud-powershell-module)
+* [Wiki Home](https://github.com/TheJumpCloud/support/wiki)
+
 ## Command Reference
 
 *Connecting to JumpCloud* 
