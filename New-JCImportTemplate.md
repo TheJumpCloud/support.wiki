@@ -26,6 +26,12 @@ PS C:\> New-JCImportTemplate
 
 Launches the New-JCImportTemplate menu
 
+### Video Examples 
+
+[Basic User Import](https://youtu.be/WSE5_uGYcIc)
+
+[Advanced User Import](https://youtu.be/L2hP-XtUJH8)
+
 ## PARAMETERS
 
 ## INPUTS
