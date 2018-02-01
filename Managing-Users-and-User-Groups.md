@@ -17,6 +17,7 @@
 - [Password Changes And Unlocks](#password-changes-and-unlocks)
 - [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
 - [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
+- [Releasing Users From AD Bridge](#Releasing Users From AD Bridge)
 
 ##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
 - [Creating User Groups](#creating-user-groups)
@@ -495,6 +496,32 @@ PS > Import-CSV 'JCUsers.csv' | ForEach-Object {Set-JCUser $_.username -NumberOf
 ```
 
 This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute.
+
+### Releasing Users From AD Bridge
+
+```PowerShell
+
+PS > Set-JCUser -Username bobby.boy -externally_managed $false
+
+```
+
+Releases user 'bobby.boy' from AD Bridge so user account can be fully managed by JumpCloud.
+
+```PowerShell
+
+PS > Get-JCUserGroupMember -GroupName Dev | Set-JCUser -externally_managed $false
+
+```
+
+Releases all users in the JumpCloud user group 'Dev' from AD Bridge so their user accounts can be fully managed by JumpCloud.
+
+```PowerShell
+
+PS > Get-JCUser | Set-JCUser -externally_managed $false
+
+```
+Releases all JumpCloud users from AD Bridge so their user accounts can be fully managed by JumpCloud.
+
 
 ### JCUserGroup Commands Examples
 
