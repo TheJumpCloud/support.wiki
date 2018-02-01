@@ -17,7 +17,7 @@
 - [Password Changes And Unlocks](#password-changes-and-unlocks)
 - [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
 - [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
-- [Releasing Users From AD Bridge](#Releasing Users From AD Bridge)
+- [Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)
 
 ##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
 - [Creating User Groups](#creating-user-groups)
