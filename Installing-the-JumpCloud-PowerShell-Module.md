@@ -27,7 +27,7 @@ SerializationVersion           1.1.0.1
 
 ```
 
-If you are on Mac or Linux follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
+**If you are on Mac or Linux** follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
 
 If you wish to install PowerShell via the command line find steps for competing this on Mac using Homebrew [here](https://github.com/PowerShell/PowerShell/blob/master/docs/installation/linux.md#macos-1012).
 
