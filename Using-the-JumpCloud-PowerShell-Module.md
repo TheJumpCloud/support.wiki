@@ -1,5 +1,6 @@
 ### Quick Links
 - [Jump to JumpCoud PowerShell module command basics](#Command-Basics)
+- [Check out the JumpCloud PowerShell Module YouTube Channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 - [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcuser-commands-examples)
 - [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
 
