@@ -673,6 +673,70 @@ PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username 
 First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the group 'Sales' is queried to see if the user account is locked. If the user account is locked the user is removed from the 'Sales' group.
 
 ### Managing JumpCloud Systems
+#### Querying System Information
+
+```PowerShell
+
+PS > Get-JCSystem
+
+```
+
+Returns all JumpCLoud system information
+
+```PowerShell
+
+PS > Get-JCSystem | measure
+
+```
+
+Counts the number of JumpCloud systems in an organization
+
+```PowerShell
+
+PS > Get-JCSystem 5l733u59c244f2yr0oc55ks9
+
+```
+Looks up the system information on system with SystemID '5l733u59c244f2yr0oc55ks9'
+
+
+```PowerShell
+
+PS > Get-JCSystem | Get-Member 
+
+```
+Displays all the properties of a JumpCloud system object
+
+```PowerShell
+
+PS > Get-JCSystem | Select hostname, displayName, _id
+
+```
+Uses the pipeline and the alias 'Select' for the command Select-Object to return the hostname, displayName, and _id for all JumpCloud systems in an organization
+
+```PowerShell
+
+PS > Get-JCSystem | Group-Object -Property version, os
+
+```
+
+Uses the piple and the command 'Group-Object' to group JumpCloud systems and provide a breakdown of systems by operating system and os version. 
+
+```PowerShell
+
+PS > Get-JCSystem | ? Active -EQ $false | select hostName, _id, lastContact | Sort-object lastContact
+
+```
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive systems and returns their hostname, SystemID, and last contact date sorted by last contact date.
+
+```PowerShell
+
+PS > Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
+
+
+```
+
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that were created within the last 30 days and exports their hostName, systemID, operating system and os version to the CSV file NewSystemsPast30.csv
+
 
 ### Managing JumpCloud System Users
 
