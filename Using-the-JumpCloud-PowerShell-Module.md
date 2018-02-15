@@ -527,13 +527,6 @@ Creates a new JumpCloud user group 'BoulderOffice'
 
 ```PowerShell
 
-PS > New-JCUserGroup 'BoulderOffice'
-
-```
-Creates a new JumpCloud user group 'BoulderOffice'
-
-```PowerShell
-
 PS > $NewGroups = 'Marketing', 'Sales', 'Tech', 'Admin'
 PS > $NewGroups | Foreach {New-JCUserGroup $_}
 
@@ -560,10 +553,10 @@ Returns the JumpCloud users who are members of the group 'Developers'
 
 ```PowerShell
 
-PS > Get-JCGroup -type User | Get-JCUserGroupMember
+PS > Get-JCGroup -type User 
 
 ```
-Returns all JumpCloud users of all JumpCloud user groups
+Returns all JumpCloud users groups
 
 
 ```PowerShell
