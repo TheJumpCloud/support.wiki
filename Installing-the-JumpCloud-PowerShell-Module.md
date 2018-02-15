@@ -1,12 +1,12 @@
-## Visual learner?
+## Installing PowerShell
+
+#### Visual learner?
 
 | YouTube Installation Tutorials | 
 | ------------- | 
 |[Windows - Installing the JumpCloud PowerShell Module](https://youtu.be/bWYTcMwQFgw)|
 |[Mac - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/d0SHQ2Ji4HY)|
 |[Linux - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/K4cSyXUOwlE)|
-
-## Installing PowerShell
 
 If you're on a Windows machine Windows PowerShell comes preinstalled and can be accessed by typing 'PowerShell' into the Windows search bar and selecting the PowerShell application.
 
