@@ -672,4 +672,8 @@ PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username 
 
 First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the group 'Sales' is queried to see if the user account is locked. If the user account is locked the user is removed from the 'Sales' group.
 
-## Managing JumpCloud Systems and System Groups
+### Managing JumpCloud Systems
+
+### Managing JumpCloud System Users
+
+### Managing JumpCloud System Groups
