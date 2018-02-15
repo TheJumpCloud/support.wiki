@@ -1,8 +1,8 @@
 ### Quick Links
+- [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
 - [Get started by learning the JumpCoud PowerShell module command basics](#command-basics)
 - [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
-- [Jump to examples for managing JumpCloud users](#managing-jumpcloud-users)
-- [Jump to examples for managing JumpCloud user groups](#managing-jumpcloud-user-groups)
+
 
 ### JumpCloud PowerShell Commands Example Library
 
@@ -16,6 +16,14 @@
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)||
 ||[Removing System From Groups](#removing-system-from-groups)||
+
+### Jump To
+- [Examples for managing JumpCloud users](#managing-jumpcloud-users)
+- [Examples for managing JumpCloud system users](#managing-jumpcloud-system-users)
+- [Examples for managing JumpCloud systems](#managing-jumpcloud-systems)
+- [Examples for managing JumpCloud user groups](#managing-jumpcloud-user-groups)
+- [Examples for managing JumpCloud system groups](#managing-jumpcloud-system-groups)
+
 
 <!-- /TOC -->
 
