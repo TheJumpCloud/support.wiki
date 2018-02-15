@@ -1,8 +1,8 @@
 ### Quick Links
 - [Get started by learning the JumpCoud PowerShell module command basics](#command-basics)
 - [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
-- [Jump to examples for managing JumpCloud users](#jcuser-commands-examples)
-- [Jump to examples for managing JumpCloud user groups](#jcusergroup-commands-examples)
+- [Jump to examples for managing JumpCloud users](#managing-jumpcloud-users)
+- [Jump to examples for managing JumpCloud user groups](#managing-jumpcloud-user-groups)
 
 ### JumpCloud PowerShell Commands Example Library
 
@@ -259,7 +259,7 @@ cool.dude Deleted
 **Be very careful when using the '-force' parameter there is no undo button**
 
 
-### JCUser Commands Examples
+### Managing JumpCloud Users
 
 #### Querying User Information
 
@@ -514,7 +514,7 @@ PS > Get-JCUser | Set-JCUser -externally_managed $false
 Releases all JumpCloud users from AD Bridge so their user accounts can be fully managed by JumpCloud.
 
 
-### JCUserGroup Commands Examples
+### Managing JumpCloud user groups
 
 #### Creating User Groups
 
