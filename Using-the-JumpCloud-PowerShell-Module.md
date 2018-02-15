@@ -6,7 +6,7 @@
 
 ### JumpCloud PowerShell Commands Example Library
 
-| [Managing JumpCloud users](#jcuser-commands-examples)        | [Managing JumpCloud user groups](#jcusergroup-commands-examples) |
+| Managing JumpCloud users | Managing JumpCloud user groups |
 | ------------- | :----------:|
 | [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) |
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    |  [Querying User Groups](#querying-user-groups)|
