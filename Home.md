@@ -12,6 +12,6 @@
 
 ## Using the JumpCloud PowerShell Module
 
-- [Get started by learning the JumpCoud PowerShell module command basics](#command-basics)
+- [Get started by learning the JumpCoud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics)
 - [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 - [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
