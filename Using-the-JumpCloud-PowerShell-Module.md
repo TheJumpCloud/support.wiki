@@ -10,7 +10,7 @@
 | --------------- | ------------------|--------------------|
 | [Querying User Information](#querying-user-information)|[Querying User Groups](#querying-user-groups)| [Querying System Information](#querying-system-information)
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    | [Creating User Groups](#creating-user-groups) | [Querying System User Information](#querying-system-user-information)
-| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)| [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostName)
+| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)| [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)
 | [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)| [Enabling systems for MFA login](#enabling-systems-for-mfa-login)
 | [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)|[Querying System Groups](#querying-system-groups)|[Adding System Users](#adding-system-users)|   
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
