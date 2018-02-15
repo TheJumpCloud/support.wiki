@@ -6,7 +6,7 @@
 
 ### JumpCloud PowerShell Commands Example Library
 
-| JumpCloud users |  JumpCloud groups |  JumpCloud systems
+| Users  |  Groups  |   Systems and System Users
 | --------------- | ------------------|--------------------|
 | [Querying User Information](#querying-user-information)|[Querying User Groups](#querying-user-groups)| [Querying System Information](#querying-system-information)
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    | [Creating User Groups](#creating-user-groups) | [Querying System User Information](#querying-system-user-information)
