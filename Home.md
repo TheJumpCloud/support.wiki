@@ -11,6 +11,3 @@
 * [Updating the JumpCloud PowerShell Module on Mac, Linux, or Windows](https://github.com/TheJumpCloud/support/wiki/Updating-the-JumpCloud-PowerShell-Module)
 
 ## [Using the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module)
-
- * [JumpCloud PowerShell Command Basics](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#command-basics)
- * [[Managing Users and User Groups]]
