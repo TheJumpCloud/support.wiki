@@ -6,15 +6,15 @@
 
 ### JumpCloud PowerShell Commands Example Library
 
-| Managing JumpCloud users | Managing JumpCloud user groups |
-| ------------- | :----------:|
-| [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) |
+| Managing JumpCloud users | Managing JumpCloud groups | Managing JumpCloud systems
+| ------------- | :----------:|:----------:|
+| [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) | [Querying System Information](#querying-system-information)
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    |  [Querying User Groups](#querying-user-groups)|
 | [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)|
 | [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)|
-|[Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)| ||  
-|[Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|||
-|[Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|||
+| [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)| ||  
+| [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|||
+| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|||
 
 <!-- /TOC -->
 
