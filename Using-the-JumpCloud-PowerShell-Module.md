@@ -6,15 +6,16 @@
 
 ### JumpCloud PowerShell Commands Example Library
 
-| Managing JumpCloud users | Managing JumpCloud groups | Managing JumpCloud systems
-| ------------- | :----------:|:----------:|
-| [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) | [Querying System Information](#querying-system-information)
-| [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    |  [Querying User Groups](#querying-user-groups)|
-| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)|
-| [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)|
-| [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)| ||  
-| [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|||
-| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|||
+| JumpCloud users |  JumpCloud groups |  JumpCloud systems
+| --------------- | ------------------|--------------------|
+| [Querying User Information](#querying-user-information)|[Querying User Groups](#querying-user-groups)| [Querying System Information](#querying-system-information)
+| [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    | [Creating User Groups](#creating-user-groups) | [Querying System User Information](querying-system-user-information)
+| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)| [Updating system displayName to match system hostName](#updating-system-displayName-to-match-system-hostName)
+| [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)| [Enabling systems for MFA login](#enabling-systems-for-mfa-login)
+| [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)|[Querying System Groups](querying-system-groups)|[Adding System Users](#adding-system-users)|   
+| [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
+| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)||
+||[Removing System From Groups](#removing-system-from-groups)||
 
 <!-- /TOC -->
 
@@ -730,9 +731,6 @@ PS > Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id,
 
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that were created within the last 30 days and exports their hostName, systemID, operating system and os version to the CSV file NewSystemsPast30.csv
 
-
-#### Gathering system contact information
-
 #### Updating system displayName to match system hostName
 
 ```PowerShell
@@ -800,6 +798,10 @@ Returns all JumpCloud system users on JumpCloud Mac systems
 PS > Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
 
 ```
+
+#### Adding System Users 
+
+#### Removing System Users
 
 
 ### Managing JumpCloud System Groups
