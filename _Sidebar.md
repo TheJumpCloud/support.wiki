@@ -3,7 +3,7 @@
 * [Wiki Home](https://github.com/TheJumpCloud/support/wiki)
 * [Installing the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
 * [Using the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module)
-*[JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
+* [JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 
 ## Command Reference
 
