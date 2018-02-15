@@ -803,3 +803,142 @@ PS > Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
 
 
 ### Managing JumpCloud System Groups
+#### Creating System Groups
+
+```PowerShell
+
+PS > New-JCSystemGroup 'BoulderMachines'
+
+```
+Creates a new JumpCloud System Group 'BoulderMachines'
+
+```PowerShell
+
+PS > $NewGroups = 'MarketingMachines', 'SalesMachines', 'TechMachines', 'AdminMachines'
+PS > $NewGroups | Foreach {New-JCSystemGroup $_}
+
+Name              id                       Result
+----              --                       ------
+MarketingMachines 5a85f57d232e110d42979986 Created
+SalesMachines     5a85f57d1f24757f6e672e89 Created
+TechMachines      5a85f57d232e110d4297998a Created
+AdminMachines     5a85f57e45886d7d22a3676d Created
+
+```
+
+Creates four JumpCloud System Groups by first creating an array of the new groups and then using 'Foreach' to create a group for each object in the array.
+
+#### Querying System Groups
+
+```PowerShell
+
+PS > Get-JCSystemGroupMember TechMachines
+
+```
+Returns the JumpCloud systems that are members of the group 'TechMachines'
+
+```PowerShell
+
+PS > Get-JCGroup -type System 
+
+```
+Returns all JumpCloud systems groups 
+
+
+```PowerShell
+
+PS > Get-JCGroup -type System | Get-JCSystemGroupMember
+
+```
+Returns all JumpCloud systems groups and the systems group members
+
+
+```PowerShell
+
+PS > Get-JCGroup -type System  | Get-JCSystemGroupmember | Group-Object GroupName
+
+
+```
+
+Returns all JumpCloud System Group members grouped by 'GroupName' using the 'Group-Object' command
+
+```PowerShell
+
+PS > Get-JCGroup -type System | ? name -Like *Dev* | Get-JCSystemGroupMember | Export-CSV SalesGroupMembers.csv
+
+
+```
+Exports all JumpCloud systems within all JumpCloud System Groups that contain the word 'Dev' to the file 'DevSystemGroupMembers.csv' using the 'Export-CSV' command
+
+```PowerShell
+
+PS > Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9'
+
+
+```
+
+Returns all the JumpCloud groups that the system with SystemID '5l733u59c244f2yr0oc55ks9' is a member of using the pipeline and the alias '?' for the command Where-Object
+
+#### Adding Systems To Groups
+
+```PowerShell
+
+PS > Add-JCSystemGroupMember -GroupName Developers -SystemID '5l733u59c244f2yr0oc55ks9'
+
+```
+
+Adds the system with JumpCloud SystemID '5l733u59c244f2yr0oc55ks9' to the System Group 'Developers'
+
+```PowerShell
+
+PS > Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9' | Add-JCSystemGroupMember -SystemID '5a316nf14n726iel204u0v54'
+
+
+```
+
+Adds the JumpCloud system with system ID '5a316nf14n726iel204u0v54' to all the same system groups that system '5l733u59c244f2yr0oc55ks9' is a member of
+
+```PowerShell
+
+PS > Get-JCSystemGroupMember -GroupName Developers | Add-JCSystemGroupMember -GroupName DevOpsTeam
+
+
+```
+
+Adds all JumpCloud systems who are members of the System Group 'Developers' to the System Group 'DevOpsTeam'
+
+```PowerShell
+
+PS > Get-JCSystem | ? active  -eq 'true' | Add-JCSystemGroupMember -GroupName ActiveSystems
+
+```
+
+Adds all JumpCloud systems that are active to the JumpCloud System Group ActiveSystems
+
+```PowerShell
+
+PS > Get-JCSystem | Sort-Object created | select -First 10 | Add-JCSystemGroupMember -GroupName FirstTen
+
+```
+
+Adds the oldest 10 JumpCloud systems to the JumpCloud System Group 'FirstTen'
+
+#### Removing System From Groups
+
+```PowerShell
+
+PS > Remove-JCSystemGroupMember -GroupName Dev -SystemID 5a316nf14n726iel204u0v54
+
+
+```
+
+Removes the system with JumpCloud SystemID '5a316nf14n726iel204u0v54' from the group 'Dev'
+
+```PowerShell
+
+PS > $RemoveGroup = 'MFA_disabled'
+PS > Get-JCSystemGroupMember $RemoveGroup | ForEach-Object { Get-JCSystem -SystemID $_.SystemID | ? allowMultiFactorAuthentication  -EQ $True | Remove-JCSystemGroupMember -GroupName $RemoveGroup }
+
+```
+
+First the variable '$RemoveGroup' is set to 'MFA_disabled'. Next each system member of the group 'MFA_disabled' is queried to see if MFA has been configured. If MFA has been enabled the system is removed from the 'MFA_disabled' group.
