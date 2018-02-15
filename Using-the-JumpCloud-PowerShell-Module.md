@@ -1,29 +1,19 @@
-## Managing JumpCloud Users and User Groups
+### Quick Links
+- [Jump to JumpCoud PowerShell module command basics](#Command-Basics)
+- [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcuser-commands-examples)
+- [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
 
-### Commands
+### JumpCloud PowerShell Commands Example Library
 
-
-| Users        | User Groups |
+| [Managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcuser-commands-examples)        | [Managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples) |
 | ------------- | :----------:|
-| New-JCUser    |    New-JCUserGroup |
-| Get-JCUser    |   Get-JCUserGroupMember|
-| Set-JCUser    |   Add-JCUserGroupMember|
-| Remove-JCUser |  Remove-JCUserGroupMember|  
-
-##### [Jump to examples for managing JumpCloud users](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcuser-commands-examples)
-- [Querying User Information](#querying-user-information)
-- [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)
-- [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)
-- [Password Changes And Unlocks](#password-changes-and-unlocks)
-- [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
-- [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
-- [Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)
-
-##### [Jump to examples for managing JumpCloud user groups](https://github.com/TheJumpCloud/support/wiki/Managing-Users-and-User-Groups#jcusergroup-commands-examples)
-- [Creating User Groups](#creating-user-groups)
-- [Querying User Groups](#querying-user-groups)
-- [Adding Users To Groups](#adding-users-to-groups)
-- [Removing Users From Groups](#removing-users-from-groups)
+| [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) |
+| [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    |  [Querying User Groups](#querying-user-groups)|
+| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)    |  [Adding Users To Groups](#adding-users-to-groups)|
+| [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)|
+|[Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)| ||  
+|[Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|||
+|[Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|||
 
 <!-- /TOC -->
 
