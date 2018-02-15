@@ -798,14 +798,22 @@ PS > Get-JCSystem  | Get-JCSystemUser | ? Username -EQ 'shane.tune'
 
 Returns all JumpCloud managed systems that the user 'shane.tune' is bound to by querying all system users using the command 'Get-JCSystem | Get-JCSystemUser' and then filtering these results for only the results that contain an object where the username value equals 'shane.tune'.
 
-Returns all JumpCloud system users on JumpCloud Mac systems
-
 
 ```PowerShell
 
 PS > Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
 
 ```
+Returns all JumpCloud system users on JumpCloud Mac systems
+
+#### Export all JumpCloud system user information to CSV
+
+```PowerShell
+
+PS > Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
+
+```
+Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv' using the pipeline and a caluclated expression that enumerates the object 'BindGroups' so it exports correctly. 
 
 #### Adding System Users 
 
