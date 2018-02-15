@@ -6,7 +6,7 @@
 
 ### JumpCloud PowerShell Commands Example Library
 
-| Managing JumpCloud users | Managing JumpCloud groups |
+| Managing JumpCloud users | Managing JumpCloud user groups |
 | ------------- | :----------:|
 | [Querying User Information](#querying-user-information)    |    [Creating User Groups](#creating-user-groups) |
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)    |  [Querying User Groups](#querying-user-groups)|
@@ -738,6 +738,75 @@ PS > Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id,
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that were created within the last 30 days and exports their hostName, systemID, operating system and os version to the CSV file NewSystemsPast30.csv
 
 
+#### Gathering system contact information
+
+#### Updating system displayName to match system hostName
+
+```PowerShell
+
+PS > Get-JCSystem | Set-JCSystem -displayName $_.hostName
+
+```
+If a systems hostName changes the 'displayName' for the system will not be updated in the JumpCloud UI. The above command will set the JumpCloud displayName to the current system hostname for all systems in a JumpCloud tenant. 
+
+#### Enabling systems for MFA login
+
+```PowerShell
+
+PS > Set-JCSystem -SystemID  5l733u59c244f2yr0oc55ks9 -allowMultiFactorAuthentication $true
+
+```
+*MFA only avaliable on Mac / Linux Systems*
+
+Enables MFA login for the system with systemID '5l733u59c244f2yr0oc55ks9'
+
+```PowerShell
+
+PS > Get-JCSystem | ? os -like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
+
+```
+Gets all JumpCloud Mac systems and enables MFA login for them using the pipeline and the alias '?' for the command Where-Object.
+
+
+####
+
+
 ### Managing JumpCloud System Users
+
+#### Querying System User Information
+
+```PowerShell
+
+PS > Get-JCSystemUser -SystemID 5l733u59c244f2yr0oc55ks9
+
+```
+
+Returns the JumpCloud users bound to the JumpCloud system with SystemID '5l733u59c244f2yr0oc55ks9'
+
+```PowerShell
+
+PS > Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
+
+```
+Exports all JumpCloud system users to the CSV file SystemUsers.csv using the alias 'Select' for the command Select-Object and a caluclaed field to enumerate the 'BindGroups' field. 
+
+
+```PowerShell
+
+PS > Get-JCSystem  | Get-JCSystemUser | ? Username -EQ 'shane.tune'
+
+```
+
+Returns all JumpCloud managed systems that the user 'shane.tune' is bound to by querying all system users using the command 'Get-JCSystem | Get-JCSystemUser' and then filtering these results for only the results that contain an object where the username value equals 'shane.tune'.
+
+Returns all JumpCloud system users on JumpCloud Mac systems
+
+
+```PowerShell
+
+PS > Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
+
+```
+
 
 ### Managing JumpCloud System Groups
