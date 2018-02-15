@@ -14,7 +14,7 @@
 | [Password Changes And Unlocks](#password-changes-and-unlocks) |  [Removing Users From Groups](#removing-users-from-groups)| [Querying System User Information](#querying-system-user-information)
 | [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)|[Querying System Groups](#querying-system-groups)|[Adding System Users](#adding-system-users)|   
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
-| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)||
+| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
 ||[Removing System From Groups](#removing-system-from-groups)||
 
 ### Jump To
