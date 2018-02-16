@@ -388,7 +388,15 @@ After setting 'enable_user_portal_multifactor' to $true for a user the user will
 
 ```
 This command shows all users who have completed the MFA configuration for the user portal.
- 
+
+```PowerShell
+
+ Get-JCUserGroupMember -GroupName Sales | Set-JCUser -enable_user_portal_multifactor $true
+
+
+```
+ This command will enable user portal MFA for all users within the JumpCloud User Group 'Sales'.
+
 #### Password Changes And Unlocks
 
 ```PowerShell
