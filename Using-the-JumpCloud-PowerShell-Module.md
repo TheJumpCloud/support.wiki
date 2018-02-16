@@ -15,7 +15,7 @@
 | [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)|[Querying System Groups](#querying-system-groups)|[Adding System Users](#adding-system-users)|   
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
-|[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)||
+|[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -738,10 +738,19 @@ Uses the piple and the command 'Group-Object' to group JumpCloud systems and pro
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive systems and returns their hostname, SystemID, and last contact date sorted by last contact date.
 
+
+#### Exporting System Information to CSV
+
+```PowerShell
+
+Get-JCSystem | Select-Object *, @{Name='networkInterfaces1'; Expression={$_.networkInterfaces | ConvertTo-Json}} -ExcludeProperty networkInterfaces,connectionHistory,sshdParams | Export-Csv JCSystems.CSV
+
+```
+Exports all JumpCloud system information to the CSV file JCSystems.CSV using a calculated proprety and the pipeline. A calculated expression is used to expand the property 'networkInterfaces' into a JSON format so it can export to CSV correctly. 
+
 ```PowerShell
 
  Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
-
 
 ```
 
