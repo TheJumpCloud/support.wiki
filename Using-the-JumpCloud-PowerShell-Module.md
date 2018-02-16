@@ -15,7 +15,7 @@
 | [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)|[Querying System Groups](#querying-system-groups)|[Adding System Users](#adding-system-users)|   
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
-||[Removing System From Groups](#removing-system-from-groups)||
+|[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)||
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -326,6 +326,14 @@ PS > Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, create
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
 
+#### Exporting User Information To CSV
+
+```PowerShell
+
+PS >   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
+
+```
+Uses the pipeline and a calucated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to CSV format.
 
 #### Gathering User Password Expiration Information
 
