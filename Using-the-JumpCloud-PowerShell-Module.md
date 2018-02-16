@@ -43,7 +43,7 @@ Example:
 
 ```PowerShell
 
-PS > New-JCUser
+ New-JCUser
 
 cmdlet New-JCUser at command pipeline position 1
 Supply values for the following parameters:
@@ -57,7 +57,7 @@ email: cool.dude@sup.com
 
   ```PowerShell
 
-  PS > New-JCUser -firstname Cool -lastname Dude -username cool.dude -email cool.dude@sup.com
+   New-JCUser -firstname Cool -lastname Dude -username cool.dude -email cool.dude@sup.com
 
   ```
 In this example each of the mandatory fields for the New-JCUser command are populated.
@@ -73,7 +73,7 @@ Example:
 
   ```PowerShell
 
-  PS > Help New-JCUser
+   Help New-JCUser
 
   ```
  To exit out of the help system and return back to the shell press *Q*
@@ -84,7 +84,7 @@ Example:
 
 ```PowerShell
 
-PS > Help New-JCUser -Online
+ Help New-JCUser -Online
 
 ```
 
@@ -133,7 +133,7 @@ By default running a Get command will return all of the JumpCloud objects associ
 
 ```PowerShell
 
-PS > Get-JCUser
+ Get-JCUser
 
 ```
 
@@ -143,7 +143,7 @@ Get commands can also lookup single objects. To find the syntax for using a Get 
 
 ```PowerShell
 
-PS > Help Get-JCUser
+ Help Get-JCUser
 
 NAME
     Get-JCUser
@@ -167,7 +167,7 @@ The above example shows how to local the syntax for a command using the Help com
 
 ```PowerShell
 
-PS > Get-JCUser -Username cool.dude
+ Get-JCUser -Username cool.dude
 
 email                          : cool.dude@sup.com
 username                       : cool.dude
@@ -206,7 +206,7 @@ Example:
 
 ```PowerShell
 
-PS > Set-JCUser -Username cool.dude -firstname Coolest -lastname Dudet
+ Set-JCUser -Username cool.dude -firstname Coolest -lastname Dudet
 
 id                             : 5a565e5d275828e303a71139
 organization                   : 59df9ce8c00b4cf463187062
@@ -246,7 +246,7 @@ Remove commands remove objects or associations between objects. Remove commands 
 
 ```PowerShell
 
-PS > Remove-JCUser cool.dude
+ Remove-JCUser cool.dude
 WARNING: Are you sure you wish to delete user: cool.dude ?
 Confirm
 Continue with this operation?
@@ -258,7 +258,7 @@ To skip the default warning when running a Remove command use the '-force' param
 
 ```PowerShell
 
-PS > Remove-JCUser cool.dude -force
+ Remove-JCUser cool.dude -force
 
 Username  Results
 --------  -------
@@ -274,7 +274,7 @@ cool.dude Deleted
 
 ```PowerShell
 
-PS > Get-JCUser
+ Get-JCUser
 
 ```
 
@@ -282,14 +282,14 @@ Returns all JumpCloud user information
 
 ```PowerShell
 
-PS > Get-JCUser | measure
+ Get-JCUser | measure
 
 ```
 Counts the number of JumpCloud users in an an organization
 
 ```PowerShell
 
-PS > Get-JCUser bobby.boy
+ Get-JCUser bobby.boy
 
 ```
 Only returns the information on user bobby.boy
@@ -297,7 +297,7 @@ Only returns the information on user bobby.boy
 
 ```PowerShell
 
-PS > Get-JCUser | Get-Member
+ Get-JCUser | Get-Member
 
 ```
 
@@ -305,7 +305,7 @@ Displays all properties of a JumpCloud user object
 
 ```PowerShell
 
-PS > Get-JCUser | Select username, email
+ Get-JCUser | Select username, email
 
 ```
 
@@ -313,7 +313,7 @@ Uses the pipeline and the alias 'Select' for the command Select-Object to return
 
 ```PowerShell
 
-PS > Get-JCUser | ? Activated -EQ $false | select username, created
+ Get-JCUser | ? Activated -EQ $false | select username, created
 
 ```
 
@@ -323,14 +323,14 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
-PS >   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
+   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
 
 ```
 Uses the pipeline and a calucated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to CSV format.
 
 ```PowerShell
 
-PS > Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
+ Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
 
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
@@ -339,7 +339,7 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
-PS > Get-JCUser | Select username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
+ Get-JCUser | Select username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
 
 ```
 
@@ -347,14 +347,14 @@ Uses the pipeline and a calculated field to display both the password expiration
 
 ```PowerShell
 
-PS > Get-JCUser | Select username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
+ Get-JCUser | Select username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
 
 ```
 Uses the pipeline and a calculated field to display only users whose passwords will expire on a weekend. It is no fun when the CFO's password expires on a Sunday.
 
 ```PowerShell
 
-PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $true -and $_.totp_enabled -eq $false} | select username, created, totp_enabled
+ Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $true -and $_.totp_enabled -eq $false} | select username, created, totp_enabled
 
 ```
 
@@ -362,21 +362,21 @@ PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $true -and $_.totp_en
 
 ```PowerShell
 
-PS > Get-JCUser | ? enable_user_portal_multifactor -EQ $false | select username, enable_user_portal_multifactor, created
+ Get-JCUser | ? enable_user_portal_multifactor -EQ $false | select username, enable_user_portal_multifactor, created
 
 ```
 Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled for the users portal.
 
 ```PowerShell
 
-PS > Get-JCUser | ? enable_user_portal_multifactor -EQ $false | Set-JCUser -enable_user_portal_multifactor $True
+ Get-JCUser | ? enable_user_portal_multifactor -EQ $false | Set-JCUser -enable_user_portal_multifactor $True
 
 ```
 Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled and then enables MFA for these users.
 
 ```PowerShell
 
-PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $False} | Select username, totp_enabled
+ Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $False} | Select username, totp_enabled
 
 ```
 
@@ -384,7 +384,7 @@ After setting 'enable_user_portal_multifactor' to $true for a user the user will
 
 ```PowerShell
 
-PS > Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $True} | Select username, totp_enabled
+ Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $True} | Select username, totp_enabled
 
 ```
 This command shows all users who have completed the MFA configuration for the user portal.
@@ -393,7 +393,7 @@ This command shows all users who have completed the MFA configuration for the us
 
 ```PowerShell
 
-PS > Set-JCUser bobby.boy -password Password1!
+ Set-JCUser bobby.boy -password Password1!
 
 ```
 
@@ -401,7 +401,7 @@ Resets the password for user account 'bobby.boy'
 
 ```PowerShell
 
-PS > Set-JCUser bobby.boy -account_locked $false
+ Set-JCUser bobby.boy -account_locked $false
 
 ```
 Unlocks user bobby.boys account.
@@ -409,21 +409,21 @@ Unlocks user bobby.boys account.
 
 ```PowerShell
 
-PS > Set-JCUser bobby.boy -account_locked $true
+ Set-JCUser bobby.boy -account_locked $true
 
 ```
 Locks user bobby.boy's account. Note this would not lock the user out from their email if the user bobby.boy's account was bound to the G-Suite or Office 365 directory within JumpCloud.
 
 ```PowerShell
 
-PS > Get-JCUser | ? account_locked -EQ $true | Set-JCUser -account_locked $False         
+ Get-JCUser | ? account_locked -EQ $true | Set-JCUser -account_locked $False         
 
 ```
 Unlocks all JumpCloud user accounts that are in a locked state by first filtering for locked accounts and then unlocking each account.
 
 ```PowerShell
 
-PS > Get-JCUser | ? password_expired -EQ $true | Set-JCUser -password (New-RandomPassword)       
+ Get-JCUser | ? password_expired -EQ $true | Set-JCUser -password (New-RandomPassword)       
 
 ```
 If the password for a JumpCloud user account expires and the user account is bound to either Office365 or G-Suite using the JumpCloud directory sync then this account will be suspended within the associated directory. Because the account is suspended even if the end user has configured a recovery method like an alternate email or cell phone they will not be able to recover their email account because it is in a suspended state. This example is a proof of concept for how to solve for this by reenabling the linked email account by simply setting a random password for the account. The user could then regain access to their account through their recovery method and then reset their JumpCloud user account.  
@@ -434,7 +434,7 @@ The command 'New-RandomPassword' can be found within the module [RandomUser](htt
 
 ```PowerShell
 
-PS > Set-JCUser -username bobby.boy -NumberOfCustomAttributes 2 -Attribute1_name Department -Attribute1_value Dev -Attribute2_name Location -Attribute2_value Boulder
+ Set-JCUser -username bobby.boy -NumberOfCustomAttributes 2 -Attribute1_name Department -Attribute1_value Dev -Attribute2_name Location -Attribute2_value Boulder
 
 ```
 
@@ -456,7 +456,7 @@ It takes ~ 1 minute for every 100 user modifications.
 
 ```PowerShell
 
-PS > Get-JCUser | select username | Export-CSV JCUsers.csv
+ Get-JCUser | select username | Export-CSV JCUsers.csv
 
 ```
 
@@ -499,7 +499,7 @@ Next I'll import this information using 'ForEach-Object' and 'Import-CSV'
 
 ```PowerShell
 
-PS > Import-CSV 'JCUsers.csv' | ForEach-Object {Set-JCUser $_.username -NumberOfCustomAttributes 1 -Attribute1_name Department -Attribute1_value $_.value}
+ Import-CSV 'JCUsers.csv' | ForEach-Object {Set-JCUser $_.username -NumberOfCustomAttributes 1 -Attribute1_name Department -Attribute1_value $_.value}
 
 ```
 
@@ -509,7 +509,7 @@ This command will take the information from the .CSV 'JCUsers.csv' and for each 
 
 ```PowerShell
 
-PS > Set-JCUser -Username bobby.boy -externally_managed $false
+ Set-JCUser -Username bobby.boy -externally_managed $false
 
 ```
 
@@ -517,7 +517,7 @@ Releases user 'bobby.boy' from AD Bridge so user account can be fully managed by
 
 ```PowerShell
 
-PS > Get-JCUserGroupMember -GroupName Dev | Set-JCUser -externally_managed $false
+ Get-JCUserGroupMember -GroupName Dev | Set-JCUser -externally_managed $false
 
 ```
 
@@ -525,7 +525,7 @@ Releases all users in the JumpCloud user group 'Dev' from AD Bridge so their use
 
 ```PowerShell
 
-PS > Get-JCUser | Set-JCUser -externally_managed $false
+ Get-JCUser | Set-JCUser -externally_managed $false
 
 ```
 Releases all JumpCloud users from AD Bridge so their user accounts can be fully managed by JumpCloud.
@@ -537,15 +537,15 @@ Releases all JumpCloud users from AD Bridge so their user accounts can be fully 
 
 ```PowerShell
 
-PS > New-JCUserGroup 'BoulderOffice'
+ New-JCUserGroup 'BoulderOffice'
 
 ```
 Creates a new JumpCloud user group 'BoulderOffice'
 
 ```PowerShell
 
-PS > $NewGroups = 'Marketing', 'Sales', 'Tech', 'Admin'
-PS > $NewGroups | Foreach {New-JCUserGroup $_}
+ $NewGroups = 'Marketing', 'Sales', 'Tech', 'Admin'
+ $NewGroups | Foreach {New-JCUserGroup $_}
 
 Name      id                       Result
 ----      --                       ------
@@ -562,7 +562,7 @@ Creates four JumpCloud user groups by first creating an array of the new groups 
 
 ```PowerShell
 
-PS > Get-JCUserGroupMember Developers
+ Get-JCUserGroupMember Developers
 
 ```
 Returns the JumpCloud users who are members of the group 'Developers'
@@ -570,7 +570,7 @@ Returns the JumpCloud users who are members of the group 'Developers'
 
 ```PowerShell
 
-PS > Get-JCGroup -type User 
+ Get-JCGroup -type User 
 
 ```
 Returns all JumpCloud users groups
@@ -578,14 +578,14 @@ Returns all JumpCloud users groups
 
 ```PowerShell
 
-PS > Get-JCGroup -type User | Get-JCUserGroupMember
+ Get-JCGroup -type User | Get-JCUserGroupMember
 
 ```
 Returns all JumpCloud user group members
 
 ```PowerShell
 
-PS > Get-JCGroup  -type User  | Get-JCUsergroupmember | Group-Object GroupName
+ Get-JCGroup  -type User  | Get-JCUsergroupmember | Group-Object GroupName
 
 
 ```
@@ -594,7 +594,7 @@ Returns all JumpCloud user group members grouped by 'GroupName' using the 'Group
 
 ```PowerShell
 
-PS > Get-JCGroup -type User | ? name -Like *Sales* | Get-JCUserGroupMember | Export-CSV SalesGroupMembers.csv
+ Get-JCGroup -type User | ? name -Like *Sales* | Get-JCUserGroupMember | Export-CSV SalesGroupMembers.csv
 
 
 ```
@@ -602,7 +602,7 @@ Exports all JumpCloud users within JumpCloud user groups that contain the word '
 
 ```PowerShell
 
-PS > Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq bobby.boy
+ Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq bobby.boy
 
 
 ```
@@ -613,7 +613,7 @@ Returns all the JumpCloud groups that the user 'bobby.boy' is a member of
 
 ```PowerShell
 
-PS > Add-JCUserGroupMember -GroupName Developers -Username bobby.boy
+ Add-JCUserGroupMember -GroupName Developers -Username bobby.boy
 
 ```
 
@@ -621,7 +621,7 @@ Adds the user 'bobby.boy' to the user group 'Developers'
 
 ```PowerShell
 
-PS > Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq johnny.boy | Add-JCUserGroupMember -Username bobby.boy
+ Get-JCGroup -type User | Get-JCUserGroupMember | ? Username -eq johnny.boy | Add-JCUserGroupMember -Username bobby.boy
 
 
 ```
@@ -630,7 +630,7 @@ Adds the user 'bobby.boy' to all the same groups that user 'johnny.boy' is a mem
 
 ```PowerShell
 
-PS > Get-JCUserGroupMember -GroupName Developers | Add-JCUserGroupMember -GroupName DevOpsTeam
+ Get-JCUserGroupMember -GroupName Developers | Add-JCUserGroupMember -GroupName DevOpsTeam
 
 
 ```
@@ -639,7 +639,7 @@ Adds all JumpCloud users who are members of the group 'Developers' to the user g
 
 ```PowerShell
 
-PS > Get-JCUser | ? attributes  -Like '*name=Department; value=Sales;*' | Add-JCUserGroupMember -GroupName Sales
+ Get-JCUser | ? attributes  -Like '*name=Department; value=Sales;*' | Add-JCUserGroupMember -GroupName Sales
 
 ```
 
@@ -647,7 +647,7 @@ Adds all JumpCloud users that have the custom attribute 'Department' set with a 
 
 ```PowerShell
 
-PS > Get-JCUser | Sort-Object created | select -First 10 | Add-JCUserGroupMember -GroupName FirstTen
+ Get-JCUser | Sort-Object created | select -First 10 | Add-JCUserGroupMember -GroupName FirstTen
 
 ```
 
@@ -657,7 +657,7 @@ Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
 
 ```PowerShell
 
-PS > Remove-JCUserGroupMember -GroupName Dev -Username bobby.boy
+ Remove-JCUserGroupMember -GroupName Dev -Username bobby.boy
 
 
 ```
@@ -687,7 +687,7 @@ First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the gro
 
 ```PowerShell
 
-PS > Get-JCSystem
+ Get-JCSystem
 
 ```
 
@@ -695,7 +695,7 @@ Returns all JumpCLoud system information
 
 ```PowerShell
 
-PS > Get-JCSystem | measure
+ Get-JCSystem | measure
 
 ```
 
@@ -703,7 +703,7 @@ Counts the number of JumpCloud systems in an organization
 
 ```PowerShell
 
-PS > Get-JCSystem 5l733u59c244f2yr0oc55ks9
+ Get-JCSystem 5l733u59c244f2yr0oc55ks9
 
 ```
 Looks up the system information on system with SystemID '5l733u59c244f2yr0oc55ks9'
@@ -711,21 +711,21 @@ Looks up the system information on system with SystemID '5l733u59c244f2yr0oc55ks
 
 ```PowerShell
 
-PS > Get-JCSystem | Get-Member 
+ Get-JCSystem | Get-Member 
 
 ```
 Displays all the properties of a JumpCloud system object
 
 ```PowerShell
 
-PS > Get-JCSystem | Select hostname, displayName, _id
+ Get-JCSystem | Select hostname, displayName, _id
 
 ```
 Uses the pipeline and the alias 'Select' for the command Select-Object to return the hostname, displayName, and _id for all JumpCloud systems in an organization
 
 ```PowerShell
 
-PS > Get-JCSystem | Group-Object -Property version, os
+ Get-JCSystem | Group-Object -Property version, os
 
 ```
 
@@ -733,14 +733,14 @@ Uses the piple and the command 'Group-Object' to group JumpCloud systems and pro
 
 ```PowerShell
 
-PS > Get-JCSystem | ? Active -EQ $false | select hostName, _id, lastContact | Sort-object lastContact
+ Get-JCSystem | ? Active -EQ $false | select hostName, _id, lastContact | Sort-object lastContact
 
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive systems and returns their hostname, SystemID, and last contact date sorted by last contact date.
 
 ```PowerShell
 
-PS > Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
+ Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
 
 
 ```
@@ -751,7 +751,7 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
-PS > Get-JCSystem | Set-JCSystem -displayName $_.hostName
+ Get-JCSystem | Set-JCSystem -displayName $_.hostName
 
 ```
 If a systems hostName changes the 'displayName' for the system will not be updated in the JumpCloud UI. The above command will set the JumpCloud displayName to the current system hostname for all systems in a JumpCloud tenant. 
@@ -760,7 +760,7 @@ If a systems hostName changes the 'displayName' for the system will not be updat
 
 ```PowerShell
 
-PS > Set-JCSystem -SystemID  5l733u59c244f2yr0oc55ks9 -allowMultiFactorAuthentication $true
+ Set-JCSystem -SystemID  5l733u59c244f2yr0oc55ks9 -allowMultiFactorAuthentication $true
 
 ```
 *MFA only avaliable on Mac / Linux Systems*
@@ -769,7 +769,7 @@ Enables MFA login for the system with systemID '5l733u59c244f2yr0oc55ks9'
 
 ```PowerShell
 
-PS > Get-JCSystem | ? os -like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
+ Get-JCSystem | ? os -like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
 
 ```
 Gets all JumpCloud Mac systems and enables MFA login for them using the pipeline and the alias '?' for the command Where-Object.
@@ -784,7 +784,7 @@ Gets all JumpCloud Mac systems and enables MFA login for them using the pipeline
 
 ```PowerShell
 
-PS > Get-JCSystemUser -SystemID 5l733u59c244f2yr0oc55ks9
+ Get-JCSystemUser -SystemID 5l733u59c244f2yr0oc55ks9
 
 ```
 
@@ -792,7 +792,7 @@ Returns the JumpCloud users bound to the JumpCloud system with SystemID '5l733u5
 
 ```PowerShell
 
-PS > Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
+ Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
 
 ```
 Exports all JumpCloud system users to the CSV file SystemUsers.csv using the alias 'Select' for the command Select-Object and a caluclaed field to enumerate the 'BindGroups' field. 
@@ -800,7 +800,7 @@ Exports all JumpCloud system users to the CSV file SystemUsers.csv using the ali
 
 ```PowerShell
 
-PS > Get-JCSystem  | Get-JCSystemUser | ? Username -EQ 'shane.tune'
+ Get-JCSystem  | Get-JCSystemUser | ? Username -EQ 'shane.tune'
 
 ```
 
@@ -809,7 +809,7 @@ Returns all JumpCloud managed systems that the user 'shane.tune' is bound to by 
 
 ```PowerShell
 
-PS > Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
+ Get-JCSystem | ? os -Like *Mac* | Get-JCSystemUser
 
 ```
 Returns all JumpCloud system users on JumpCloud Mac systems
@@ -818,7 +818,7 @@ Returns all JumpCloud system users on JumpCloud Mac systems
 
 ```PowerShell
 
-PS > Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
+ Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
 
 ```
 Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv' using the pipeline and a caluclated expression that enumerates the object 'BindGroups' so it exports correctly. 
@@ -833,7 +833,7 @@ Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv'
 
 ```PowerShell
 
-PS > New-JCSystemGroup 'BoulderMachines'
+ New-JCSystemGroup 'BoulderMachines'
 
 ```
 Creates a new JumpCloud System Group 'BoulderMachines'
@@ -858,14 +858,14 @@ Creates four JumpCloud System Groups by first creating an array of the new group
 
 ```PowerShell
 
-PS > Get-JCSystemGroupMember TechMachines
+ Get-JCSystemGroupMember TechMachines
 
 ```
 Returns the JumpCloud systems that are members of the group 'TechMachines'
 
 ```PowerShell
 
-PS > Get-JCGroup -type System 
+ Get-JCGroup -type System 
 
 ```
 Returns all JumpCloud systems groups 
@@ -873,7 +873,7 @@ Returns all JumpCloud systems groups
 
 ```PowerShell
 
-PS > Get-JCGroup -type System | Get-JCSystemGroupMember
+ Get-JCGroup -type System | Get-JCSystemGroupMember
 
 ```
 Returns all JumpCloud systems groups and the systems group members
@@ -881,7 +881,7 @@ Returns all JumpCloud systems groups and the systems group members
 
 ```PowerShell
 
-PS > Get-JCGroup -type System  | Get-JCSystemGroupmember | Group-Object GroupName
+ Get-JCGroup -type System  | Get-JCSystemGroupmember | Group-Object GroupName
 
 
 ```
@@ -890,7 +890,7 @@ Returns all JumpCloud System Group members grouped by 'GroupName' using the 'Gro
 
 ```PowerShell
 
-PS > Get-JCGroup -type System | ? name -Like *Dev* | Get-JCSystemGroupMember | Export-CSV SalesGroupMembers.csv
+ Get-JCGroup -type System | ? name -Like *Dev* | Get-JCSystemGroupMember | Export-CSV SalesGroupMembers.csv
 
 
 ```
@@ -898,7 +898,7 @@ Exports all JumpCloud systems within all JumpCloud System Groups that contain th
 
 ```PowerShell
 
-PS > Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9'
+ Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9'
 
 
 ```
@@ -909,7 +909,7 @@ Returns all the JumpCloud groups that the system with SystemID '5l733u59c244f2yr
 
 ```PowerShell
 
-PS > Add-JCSystemGroupMember -GroupName Developers -SystemID '5l733u59c244f2yr0oc55ks9'
+ Add-JCSystemGroupMember -GroupName Developers -SystemID '5l733u59c244f2yr0oc55ks9'
 
 ```
 
@@ -917,7 +917,7 @@ Adds the system with JumpCloud SystemID '5l733u59c244f2yr0oc55ks9' to the System
 
 ```PowerShell
 
-PS > Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9' | Add-JCSystemGroupMember -SystemID '5a316nf14n726iel204u0v54'
+ Get-JCGroup -type System | Get-JCSystemGroupMember | ? SystemID -eq '5l733u59c244f2yr0oc55ks9' | Add-JCSystemGroupMember -SystemID '5a316nf14n726iel204u0v54'
 
 
 ```
@@ -926,7 +926,7 @@ Adds the JumpCloud system with system ID '5a316nf14n726iel204u0v54' to all the s
 
 ```PowerShell
 
-PS > Get-JCSystemGroupMember -GroupName Developers | Add-JCSystemGroupMember -GroupName DevOpsTeam
+ Get-JCSystemGroupMember -GroupName Developers | Add-JCSystemGroupMember -GroupName DevOpsTeam
 
 
 ```
@@ -935,7 +935,7 @@ Adds all JumpCloud systems who are members of the System Group 'Developers' to t
 
 ```PowerShell
 
-PS > Get-JCSystem | ? active  -eq 'true' | Add-JCSystemGroupMember -GroupName ActiveSystems
+ Get-JCSystem | ? active  -eq 'true' | Add-JCSystemGroupMember -GroupName ActiveSystems
 
 ```
 
@@ -943,7 +943,7 @@ Adds all JumpCloud systems that are active to the JumpCloud System Group ActiveS
 
 ```PowerShell
 
-PS > Get-JCSystem | Sort-Object created | select -First 10 | Add-JCSystemGroupMember -GroupName FirstTen
+ Get-JCSystem | Sort-Object created | select -First 10 | Add-JCSystemGroupMember -GroupName FirstTen
 
 ```
 
@@ -953,7 +953,7 @@ Adds the oldest 10 JumpCloud systems to the JumpCloud System Group 'FirstTen'
 
 ```PowerShell
 
-PS > Remove-JCSystemGroupMember -GroupName Dev -SystemID 5a316nf14n726iel204u0v54
+ Remove-JCSystemGroupMember -GroupName Dev -SystemID 5a316nf14n726iel204u0v54
 
 
 ```
