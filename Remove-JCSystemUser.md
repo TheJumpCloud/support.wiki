@@ -35,7 +35,7 @@ Note* The Remove-JCSystemUser does not delete the account or any data from the t
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a
+ Remove-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a
 ```
 
 Removes the JumpCloud user with the Username 'cclemons' from the System with a SystemID of '5a0795nnie7127f4ev2erb154a'. A warning message will be presented to confirm this operation.
@@ -43,7 +43,7 @@ Removes the JumpCloud user with the Username 'cclemons' from the System with a S
 ### Example 2
 
 ```PowerShell
-PS C:\> Remove-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a -force
+ Remove-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a -force
 ```
 
 Removes the JumpCloud user with the Username 'cclemons' from the System with a SystemID of '5a0795nnie7127f4ev2erb154a' using the -force Parameter. A warning message will not be presented to confirm this operation.
@@ -51,7 +51,7 @@ Removes the JumpCloud user with the Username 'cclemons' from the System with a S
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Remove-JCSystemUser
+ Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Remove-JCSystemUser
 ```
 
 Removes all JumpCloud users bound directly to the System with a System ID of '5a0795nnie7127f4ev2erb154a' using Parameter binding and the pipeline. A warning message will be displayed to confirm each remove operation.
@@ -59,7 +59,7 @@ Removes all JumpCloud users bound directly to the System with a System ID of '5a
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Remove-JCSystemUser -Force
+ Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Remove-JCSystemUser -Force
 ```
 
 Removes all JumpCloud users bound directly to the System with a System ID of '5a0795nnie7127f4ev2erb154a' using Parameter binding and the pipeline. A warning message will not be displayed to confirm each remove operation because of the presence of the -Force Parameter.
@@ -73,7 +73,7 @@ The _id of the System which you want to bind the JumpCloud user to.
 To find a JumpCloud SystemID run the command:
 
 ```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 ```
 
 The SystemID will be the 24 character string populated for the _id field.
@@ -99,7 +99,7 @@ The _id of the User which you want to remove from the JumpCloud system.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

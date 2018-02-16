@@ -27,7 +27,7 @@ Removes a JumpCloud User Group. By default a warning message will be presented t
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCUserGroup -GroupName 'The Band'
+ Remove-JCUserGroup -GroupName 'The Band'
 ```
 
 Removes the JumpCloud User Group with the name 'The Band'. A warning message will be presented to confirm the operation.
@@ -35,7 +35,7 @@ Removes the JumpCloud User Group with the name 'The Band'. A warning message wil
 ### Example 2
 
 ```PowerShell
-PS C:\> Remove-JCUserGroup -GroupName 'The Band' -Force
+ Remove-JCUserGroup -GroupName 'The Band' -Force
 ```
 
 Removes the JumpCloud User Group with the name 'The Band' using the -Force Parameter. A warning message will not be presented to confirm the operation.

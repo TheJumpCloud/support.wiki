@@ -37,7 +37,7 @@ During import a JumpCloud administrator can ensure the import is working by watc
 ### Example 1
 
 ```PowerShell
-PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv
+ Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv
 ```
 
 Imports the .csv file 'JCUserImport_11-16-2017.csv' from the path \users\cclemons\
@@ -53,7 +53,7 @@ Imports the .csv file 'Import10.csv' from the current directory using '. sourcin
 ### Example 3
 
 ```PowerShell
-PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv -Force
+ Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-2017.csv -Force
 ```
 
 Uses the 'Force' paramter to skip the GUI and data validation and imports users from the file '\users\cclemons\JCUserImport_11-16-2017.csv'

@@ -27,7 +27,7 @@ The Remove-JCSystemGroupMember function is used to remove a JumpCloud System fro
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCSystemGroupMember -GroupName 'Windows Systems' -SystemID '59dad305383roc7k369sf7s2'
+ Remove-JCSystemGroupMember -GroupName 'Windows Systems' -SystemID '59dad305383roc7k369sf7s2'
 ```
 
 Removes a System with SystemID '59dad305383roc7k369sf7s2' from the System Group 'Windows Systems'
@@ -35,7 +35,7 @@ Removes a System with SystemID '59dad305383roc7k369sf7s2' from the System Group 
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object os -Like *Windows* | Remove-JCSystemGroupMember -GroupName 'Mac Systems'
+ Get-JCSystem | Where-Object os -Like *Windows* | Remove-JCSystemGroupMember -GroupName 'Mac Systems'
 ```
 
 Removes all Systems with an operating system like 'Windows' from the System Group 'Mac Systems'
@@ -71,7 +71,7 @@ Accept wildcard characters: False
 The GroupID is used in the ParameterSet 'ByID'. The GroupID for a System Group can be found by running the command:
 
 ```PowerShell
-PS C:\> Get-JCGroup -type 'System'
+ Get-JCGroup -type 'System'
 ```
 
 ```yaml
@@ -121,7 +121,7 @@ The _id of the System which you want to remove from the System Group.
 To find a JumpCloud SystemID run the command:
 
 ```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 ```
 
 The SystemID will be the 24 character string populated for the _id field.

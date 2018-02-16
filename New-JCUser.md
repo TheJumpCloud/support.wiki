@@ -36,7 +36,7 @@ If a JumpCloud user is created without a password specified then the user will b
 ### Example 1
 
 ```PowerShell
-PS C:\> New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com
+ New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com
 ```
 
 This example creates the user with username cclemons. Because a password is not specified the user will be created in an inactive state and an activation email will be sent to 'cclemons@theband.com'.
@@ -44,7 +44,7 @@ This example creates the user with username cclemons. Because a password is not 
 ### Example 2
 
 ```PowerShell
-PS C:\> New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com -password Password1!
+ New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com -password Password1!
 ```
 
 This example creates the user with username cclemons. Because a password is specified the user will be created in an active state and no activation email will be sent.
@@ -52,7 +52,7 @@ This example creates the user with username cclemons. Because a password is spec
 ### Example 3
 
 ```PowerShell
-PS C:\> New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com -password Password1! -NumberOfCustomAttributes 2 -Attribute1_name 'Band' -Attribute1_value 'E Street' -Attribute2_name 'Instrument' -Attribute2_value 'Sax'
+ New-JCUser -firstname Clarence -lastname Clemons -username cclemons -email cclemons@theband.com -password Password1! -NumberOfCustomAttributes 2 -Attribute1_name 'Band' -Attribute1_value 'E Street' -Attribute2_name 'Instrument' -Attribute2_value 'Sax'
 ```
 
 This example creates the user with username cclemons and two Custom Attributes. Because a password is specified the user will be created in an active state and no activation email will be sent. When adding Custom Attributes the number of Custom Attributes being added must be declared by the -NumberOfCustomAttributes Parameter.

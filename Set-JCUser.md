@@ -46,7 +46,7 @@ The Set-JCUser function updates an existing JumpCloud user account. Common use c
 ### Example 1
 
 ```PowerShell
-PS C:\> Set-JCUser -Username cclemons -account_locked $false
+ Set-JCUser -Username cclemons -account_locked $false
 
 ```
 
@@ -55,7 +55,7 @@ This example unlocks the account for the user with username cclemons by setting 
 ### Example 2
 
 ```PowerShell
-PS C:\> Set-JCUser -Username cclemons -account_locked $true -email 'clarence@clemons.com'
+ Set-JCUser -Username cclemons -account_locked $true -email 'clarence@clemons.com'
 
 ```
 
@@ -64,7 +64,7 @@ This example locks the account for user with username cclemons by setting the va
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
+ Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
 
 ```
 
@@ -73,7 +73,7 @@ This example updates the domain on the email addresses associated with every use
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -NumberOfCustomAttributes 1 -Attribute1_name 'Department' -Attribute1_value 'Sales'
+ Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -NumberOfCustomAttributes 1 -Attribute1_name 'Department' -Attribute1_value 'Sales'
 
 ```
 
@@ -82,7 +82,7 @@ This example either updates or adds the Custom Attribute 'name = Department, val
 ### Example 5
 
 ```PowerShell
-PS C:\> Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -RemoveAttribute Department
+ Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -RemoveAttribute Department
 
 ```
 
@@ -151,7 +151,7 @@ The _id of the User which you want to modify.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

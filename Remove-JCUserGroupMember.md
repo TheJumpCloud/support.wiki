@@ -27,7 +27,7 @@ The Remove-JCUserGroupMember function is used to remove a JumpCloud User from a 
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCUserGroupMember -Username cclemons -GroupName 'The Band'
+ Remove-JCUserGroupMember -Username cclemons -GroupName 'The Band'
 ```
 
 Removes the JumpCloud user with Username 'cclemons' from the User Group 'The Band'
@@ -35,7 +35,7 @@ Removes the JumpCloud user with Username 'cclemons' from the User Group 'The Ban
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object sudo -EQ $false | Remove-JCUserGroupMember -GroupName 'Administrators'
+ Get-JCUser | Where-Object sudo -EQ $false | Remove-JCUserGroupMember -GroupName 'Administrators'
 ```
 
 Removes all JumpCloud users where the 'sudo' attribute is equal to $false from the User Group 'Administrators'
@@ -43,7 +43,7 @@ Removes all JumpCloud users where the 'sudo' attribute is equal to $false from t
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object created -lt (Get-Date).AddDays(-7) | Remove-JCUserGroupMember -GroupName 'New Hires'
+ Get-JCUser | Where-Object created -lt (Get-Date).AddDays(-7) | Remove-JCUserGroupMember -GroupName 'New Hires'
 ```
 
 Removes all JumpCloud users not created within the last 7 days from the User Group 'New Hires'
@@ -79,7 +79,7 @@ Accept wildcard characters: False
 The GroupID is used in the ParameterSet 'ByID'. The GroupID for a User Group can be found by running the command:
 
 ```PowerShell
-PS C:\> Get-JCGroup -type 'User'
+ Get-JCGroup -type 'User'
 ```
 
 ```yaml
@@ -129,7 +129,7 @@ The _id of the User which you want to remove from the User Group.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

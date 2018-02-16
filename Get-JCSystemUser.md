@@ -19,7 +19,7 @@ The Get-JCSystemUser function returns all the JumpCloud Users associated with th
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCSystemUser -SystemID 59f2s305383coo7t369ef7r2
+ Get-JCSystemUser -SystemID 59f2s305383coo7t369ef7r2
 ```
 
 This example returns all users associated with the JumpCloud System with a SystemID of '59f2s305383coo7t369ef7r2'
@@ -27,7 +27,7 @@ This example returns all users associated with the JumpCloud System with a Syste
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystem | Get-JCSystemUser
+ Get-JCSystem | Get-JCSystemUser
 ```
 
 This example returns all the JumpCloud users associated with all JumpCloud systems within a JumpCloud tenant.
@@ -35,7 +35,7 @@ This example returns all the JumpCloud users associated with all JumpCloud syste
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object os -like *Mac* | Get-JCSystemUser
+ Get-JCSystem | Where-Object os -like *Mac* | Get-JCSystemUser
 ```
 
 This example returns all the JumpCloud users associated with all JumpCloud systems within an operating system like 'Mac'.
@@ -43,7 +43,7 @@ This example returns all the JumpCloud users associated with all JumpCloud syste
 ### Example 4
 
 ```PowerShell
-PS C:\>  Get-JCSystem | Get-JCSystemUser | Where-Object Administrator -EQ True
+  Get-JCSystem | Get-JCSystemUser | Where-Object Administrator -EQ True
 ```
 
 This example returns all the JumpCloud users whos have Administrator permissions on JumpCloud systems.
@@ -58,7 +58,7 @@ To find a JumpCloud SystemID run the command:
 
 
 
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 
 The SystemID will be the 24 character string populated for the _id field.
 

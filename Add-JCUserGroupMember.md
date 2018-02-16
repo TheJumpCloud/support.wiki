@@ -27,7 +27,7 @@ The Add-JCUserGroupMember function is used to add a JumpCloud user to a JumpClou
 ### Example 1
 
 ```PowerShell
-PS C:\> Add-JCUserGroupMember -Username cclemons -GroupName 'The Band'
+ Add-JCUserGroupMember -Username cclemons -GroupName 'The Band'
 ```
 
 Adds the JumpCloud user with Username 'cclemons' to the User Group 'The Band'
@@ -35,7 +35,7 @@ Adds the JumpCloud user with Username 'cclemons' to the User Group 'The Band'
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object sudo -EQ $true | Add-JCUserGroupMember -GroupName 'Administrators'
+ Get-JCUser | Where-Object sudo -EQ $true | Add-JCUserGroupMember -GroupName 'Administrators'
 ```
 
 Adds all JumpCloud users where the 'sudo' attribute is equal to $true to the User Group 'Administrators'
@@ -43,7 +43,7 @@ Adds all JumpCloud users where the 'sudo' attribute is equal to $true to the Use
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object created -gt (Get-Date).AddDays(-7) | Add-JCUserGroupMember -GroupName 'New Hires'
+ Get-JCUser | Where-Object created -gt (Get-Date).AddDays(-7) | Add-JCUserGroupMember -GroupName 'New Hires'
 ```
 
 Adds all JumpCloud users created within the last 7 days to the User Group 'New Hires'
@@ -78,7 +78,7 @@ Accept wildcard characters: False
 The GroupID is used in the ParameterSet 'ByID'. The GroupID for a User Group can be found by running the command:
 
 ```PowerShell
-PS C:\> Get-JCGroup -type 'User'
+ Get-JCGroup -type 'User'
 ```
 
 ```yaml
@@ -125,7 +125,7 @@ The _id of the User which you want to add to the User Group.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

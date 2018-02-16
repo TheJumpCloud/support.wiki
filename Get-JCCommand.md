@@ -27,7 +27,7 @@ The Get-JCCommand function returns all information describing a JumpCloud comman
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCCommand
+ Get-JCCommand
 ```
 
 Returns all JumpCloud Commands populated within the Commands section of the JumpCloud admin console.
@@ -35,7 +35,7 @@ Returns all JumpCloud Commands populated within the Commands section of the Jump
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCCommand -CommandID 5j09o6f23dan6f4n035601d5
+ Get-JCCommand -CommandID 5j09o6f23dan6f4n035601d5
 ```
 
 Returns a single JumpCloud command with CommandID '5j09o6f23dan6f4n035601d5'. Note that the contents of the command will be present in the output from this command.
@@ -43,7 +43,7 @@ Returns a single JumpCloud command with CommandID '5j09o6f23dan6f4n035601d5'. No
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCCommand | Get-JCCommand -ByID
+ Get-JCCommand | Get-JCCommand -ByID
 ```
 
 Returns all information describing all JumpCloud commands by passing the -CommandID Parameter to the -ByID Parameter using the pipeline and Parameter Binding.
@@ -53,7 +53,7 @@ Note that when running this command the time for the output to display will be d
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCCommand | Where-Object launchType -EQ 'trigger' | Get-JCCommand -ByID
+ Get-JCCommand | Where-Object launchType -EQ 'trigger' | Get-JCCommand -ByID
 ```
 
 Returns all information describing all JumpCloud commands with a launchType of 'trigger' by passing the -CommandID Parameter to the -ByID Parameter using the pipeline and Parameter Binding.
@@ -85,7 +85,7 @@ The _id of the JumpCloud command you wish to query.
 To find a JumpCloud CommandID run the command:
 
 ```PowerShell
-PS C:\> Get-JCCommand | Select name, _id
+ Get-JCCommand | Select name, _id
 ```
 
 The CommandID will be the 24 character string populated for the _id field.

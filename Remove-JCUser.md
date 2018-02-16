@@ -28,7 +28,7 @@ The Remove-JCUser function will remove a JumpCloud user from the JumpCloud organ
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCUser cclemons
+ Remove-JCUser cclemons
 ```
 
 Removes the JumpCloud User with Username 'cclemons'. A warning message will be presented to confirm this operation.
@@ -36,7 +36,7 @@ Removes the JumpCloud User with Username 'cclemons'. A warning message will be p
 ### Example 2
 
 ```PowerShell
-PS C:\> Remove-JCUser cclemons -Force
+ Remove-JCUser cclemons -Force
 ```
 
 Removes the JumpCloud User with Username 'cclemons' using the -Force Parameter. A warning message will not be presented to confirm this operation.
@@ -66,7 +66,7 @@ The _id of the User which you want to delete.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

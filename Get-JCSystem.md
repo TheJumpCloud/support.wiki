@@ -27,7 +27,7 @@ The Get-JCSystem function returns all information describing a JumpCloud system.
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCSystem
+ Get-JCSystem
 ```
 
 Returns all JumpCloud managed systems and the information describing these systems.
@@ -35,7 +35,7 @@ Returns all JumpCloud managed systems and the information describing these syste
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystemUser -SystemID 5n0795a712704la4eve154r
+ Get-JCSystemUser -SystemID 5n0795a712704la4eve154r
 ```
 
 Returns a single JumpCloud System with SystemID '5n0795a712704la4eve154r'.
@@ -43,7 +43,7 @@ Returns a single JumpCloud System with SystemID '5n0795a712704la4eve154r'.
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object active -EQ $true
+ Get-JCSystem | Where-Object active -EQ $true
 ```
 
 Returns all active JumpCloud Systems and the information describing these systems.
@@ -51,7 +51,7 @@ Returns all active JumpCloud Systems and the information describing these system
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object {$_.agentVersion -NE '0.9.633' -and $_.os -like '*Mac*'}
+ Get-JCSystem | Where-Object {$_.agentVersion -NE '0.9.633' -and $_.os -like '*Mac*'}
 ```
 
 Returns all JumpCloud systems where the agentVersion is not equal to '0.9.633' and the operating system is like '*Mac*'
@@ -81,7 +81,7 @@ The _id of the System which you want to query.
 To find a JumpCloud SystemID run the command:
 
 ```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 ```
 
 The SystemID will be the 24 character string populated for the _id field.

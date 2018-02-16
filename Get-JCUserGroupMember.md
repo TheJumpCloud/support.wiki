@@ -27,7 +27,7 @@ The Get-JCUserGroupMember function returns all the User Group members of a JumpC
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCUserGroupMember -GroupName 'The Band'
+ Get-JCUserGroupMember -GroupName 'The Band'
 ```
 
 Returns the JumpCloud users that are a member of the group 'The Band'
@@ -35,7 +35,7 @@ Returns the JumpCloud users that are a member of the group 'The Band'
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type User | Get-JCUserGroupMember
+ Get-JCGroup -Type User | Get-JCUserGroupMember
 ```
 
 Returns all the JumpCloud User Groups and their members.
@@ -43,7 +43,7 @@ Returns all the JumpCloud User Groups and their members.
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type User | Get-JCUserGroupMember | Where-Object Username -EQ 'cclemons'
+ Get-JCGroup -Type User | Get-JCUserGroupMember | Where-Object Username -EQ 'cclemons'
 ```
 
 Returns all the JumpCloud User Groups that the JumpCloud user with a username of 'cclemons' is a member of.

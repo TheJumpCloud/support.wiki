@@ -27,7 +27,7 @@ Removes a JumpCloud System Group. By default a warning message will be presented
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCSystemGroup -GroupName 'On Prem Systems'
+ Remove-JCSystemGroup -GroupName 'On Prem Systems'
 ```
 
 Removes the JumpCloud System Group with the name 'On Prem Systems'. A warning message will be presented to confirm the operation.
@@ -35,7 +35,7 @@ Removes the JumpCloud System Group with the name 'On Prem Systems'. A warning me
 ### Example 2
 
 ```PowerShell
-PS C:\> Remove-JCSystemGroup -GroupName 'On Prem Systems' -Force
+ Remove-JCSystemGroup -GroupName 'On Prem Systems' -Force
 ```
 
 Removes the JumpCloud System Group with the name 'On Prem Systems' using the -Force Parameter. A warning message will not be presented to confirm the operation.

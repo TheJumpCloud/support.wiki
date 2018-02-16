@@ -27,7 +27,7 @@ The Remove-JCSystem removes a JumpCloud system. If the target system is online t
 ### Example 1
 
 ```PowerShell
-PS C:\> Remove-JCSystem -SystemID 5n0795a712704la4eve154r
+ Remove-JCSystem -SystemID 5n0795a712704la4eve154r
 ```
 
 Removes the JumpCloud System with SystemID '5n0795a712704la4eve154r'. A warning message will be presented to confirm this operation.
@@ -35,7 +35,7 @@ Removes the JumpCloud System with SystemID '5n0795a712704la4eve154r'. A warning 
 ### Example 2
 
 ```PowerShell
-PS C:\> Remove-JCSystem -SystemID 5n0795a712704la4eve154r -Force
+ Remove-JCSystem -SystemID 5n0795a712704la4eve154r -Force
 ```
 
 Removes the JumpCloud System with SystemID '5n0795a712704la4eve154r' using the -Force Parameter. A warning message will not be presented to confirm this operation.
@@ -43,7 +43,7 @@ Removes the JumpCloud System with SystemID '5n0795a712704la4eve154r' using the -
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object lastContact -lt (Get-Date).AddDays(-30) | Remove-JCSystem
+ Get-JCSystem | Where-Object lastContact -lt (Get-Date).AddDays(-30) | Remove-JCSystem
 
 ```
 
@@ -52,7 +52,7 @@ Removes all JumpCloud Systems that have a lastContact date greater then 30 days.
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object displayName -Like *Server10* | Remove-JCSystem -force
+ Get-JCSystem | Where-Object displayName -Like *Server10* | Remove-JCSystem -force
 
 ```
 
@@ -67,7 +67,7 @@ The _id of the System which you want to remove from JumpCloud .
 To find a JumpCloud SystemID run the command:
 
 ```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 ```
 
 The SystemID will be the 24 character string populated for the _id field.

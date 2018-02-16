@@ -34,7 +34,7 @@ The Get-JCUser function returns all information describing a JumpCloud user. By 
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCUser
+ Get-JCUser
 ```
 
 Returns all JumpCloud Users and the information describing these users.
@@ -42,7 +42,7 @@ Returns all JumpCloud Users and the information describing these users.
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCUser cclemons
+ Get-JCUser cclemons
 ```
 
 Returns the information describing the JumpCloud User with Username cclemons
@@ -50,7 +50,7 @@ Returns the information describing the JumpCloud User with Username cclemons
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object account_locked -EQ $true
+ Get-JCUser | Where-Object account_locked -EQ $true
 ```
 
 Returns all JumpCloud users that are currently in an locked out state
@@ -58,7 +58,7 @@ Returns all JumpCloud users that are currently in an locked out state
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCUser | Where-Object created -gt (Get-Date).AddDays(-7)
+ Get-JCUser | Where-Object created -gt (Get-Date).AddDays(-7)
 ```
 
 Returns all JumpCloud users that were created in the last seven days.
@@ -66,7 +66,7 @@ Returns all JumpCloud users that were created in the last seven days.
 ### Example 5
 
 ```PowerShell
-PS C:\> Get-JCUser | Select-Object username, @{name='Attribute Name'; expression={$_.attributes.name}} | Where-Object 'Attribute Name' -Like *Department*
+ Get-JCUser | Select-Object username, @{name='Attribute Name'; expression={$_.attributes.name}} | Where-Object 'Attribute Name' -Like *Department*
 ```
 
 Returns all JumpCloud users that have an Custom Attribute with the name 'Department' using the pipeline, Parameter Binding, and a calculated property.
@@ -96,7 +96,7 @@ The _id of the User which you want to modify.
 To find a JumpCloud UserID run the command:
 
 ```PowerShell
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 ```
 
 The UserID will be the 24 character string populated for the _id field.

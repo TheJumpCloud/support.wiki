@@ -27,7 +27,7 @@ The Set-JCSystemUser function updates the permissions between a JumpCloud user a
 ### Example 1
 
 ```PowerShell
-PS C:\> Set-JCSystemUser -SystemID 5n0795a712704la4eve154r -Username cclemons -Administrator $True
+ Set-JCSystemUser -SystemID 5n0795a712704la4eve154r -Username cclemons -Administrator $True
 ```
 
 Sets user with username 'cclemons' as an Administrator on the JumpCloud system with SystemID '5n0795a712704la4eve154r'
@@ -35,7 +35,7 @@ Sets user with username 'cclemons' as an Administrator on the JumpCloud system w
 ### Example 2
 
 ```PowerShell
-PS C:\> Set-JCSystemUser -SystemID 5n0795a712704la4eve154r -Username cclemons -Administrator $False
+ Set-JCSystemUser -SystemID 5n0795a712704la4eve154r -Username cclemons -Administrator $False
 ```
 
 Sets user with username 'cclemons' as a standard user on the JumpCloud system with SystemID '5n0795a712704la4eve154r'
@@ -43,7 +43,7 @@ Sets user with username 'cclemons' as a standard user on the JumpCloud system wi
 ## Example 3
 
 ```PowerShell
-PS C:\> Get-JCSystemUser 5n0795a712704la4eve154r  | Set-JCSystemUser -Administrator $False
+ Get-JCSystemUser 5n0795a712704la4eve154r  | Set-JCSystemUser -Administrator $False
 ```
 
 Gets all users bound to JumpCloud system with SystemID '5n0795a712704la4eve154r' and sets them as standard users. Note any users who have Global Administrator permissions would keep their Administrator permissions. To find users with Global Administrator permissions run the command: 'Get-JCUser | Where-Object sudo -EQ $true'

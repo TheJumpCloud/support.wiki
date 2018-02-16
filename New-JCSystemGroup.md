@@ -19,7 +19,7 @@ Creates a JumpCloud System Group. Note that a JumpCloud System Group must have a
 ### Example 1
 
 ```PowerShell
-PS C:\> New-JCSystemGroup -GroupName 'New System Group'
+ New-JCSystemGroup -GroupName 'New System Group'
 ```
 
 Creates a new JumpCloud System Group with the name 'New System Group'

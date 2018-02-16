@@ -25,7 +25,7 @@ The Get-JCGroup function by default will return all JumpCloud System and User gr
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCGroup
+ Get-JCGroup
 ```
 
 Returns all JumpCloud User and System groups
@@ -33,7 +33,7 @@ Returns all JumpCloud User and System groups
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type User
+ Get-JCGroup -Type User
 ```
 
 Returns all JumpCloud User groups
@@ -41,7 +41,7 @@ Returns all JumpCloud User groups
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type System
+ Get-JCGroup -Type System
 ```
 
 Returns all JumpCloud System groups
@@ -49,7 +49,7 @@ Returns all JumpCloud System groups
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type User -Name 'The Band'
+ Get-JCGroup -Type User -Name 'The Band'
 ```
 
 Returns the JumpCloud user group 'The Band' and the posixGroups information descripting this group

@@ -27,7 +27,7 @@ The Get-JCCommandResult function returns all command results within a JumpCloud 
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCCommandResult
+ Get-JCCommandResult
 ```
 
 Returns all JumpCloud Commands Results
@@ -35,7 +35,7 @@ Returns all JumpCloud Commands Results
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCCommandResult -CommandResultID 5m0o65m6i4sb973059omb762
+ Get-JCCommandResult -CommandResultID 5m0o65m6i4sb973059omb762
 
 ```
 
@@ -44,7 +44,7 @@ Returns a single JumpCloud Command Result with CommandResultID '5j09o6f23dan6f4n
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCCommandResult | Where-Object {$_.requestTime -GT (Get-Date).AddDays(-7) -and $_.exitCode -ne 0}
+ Get-JCCommandResult | Where-Object {$_.requestTime -GT (Get-Date).AddDays(-7) -and $_.exitCode -ne 0}
 
 ```
 
@@ -53,7 +53,7 @@ Returns all JumpCloud Command Result that were run within the last seven days an
 ### Example 4
 
 ```PowerShell
-PS C:\> Get-JCCommandResult | Where-Object requestTime -GT (Get-Date).AddHours(-1) |  Get-JCCommandResult -ByID  | Select-Object -ExpandProperty output
+ Get-JCCommandResult | Where-Object requestTime -GT (Get-Date).AddHours(-1) |  Get-JCCommandResult -ByID  | Select-Object -ExpandProperty output
 
 ```
 
@@ -86,7 +86,7 @@ The _id of the JumpCloud Command Result you wish to query.
 To find a JumpCloud Command Result run the command:
 
 ```PowerShell
-PS C:\> Get-JCCommandResult | Select name, _id
+ Get-JCCommandResult | Select name, _id
 ```
 
 The CommandResultID will be the 24 character string populated for the _id field.

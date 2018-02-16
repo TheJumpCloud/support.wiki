@@ -27,7 +27,7 @@ The Get-JCSystemGroupMember function returns all the System Group members of a J
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCSystemGroupMember -GroupName 'OSX Group'
+ Get-JCSystemGroupMember -GroupName 'OSX Group'
 ```
 
 Returns the JumpCloud Systems that are a member of the group 'OSX Group'
@@ -35,7 +35,7 @@ Returns the JumpCloud Systems that are a member of the group 'OSX Group'
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type System | Get-JCSystemGroupMember
+ Get-JCGroup -Type System | Get-JCSystemGroupMember
 ```
 
 Returns all JumpCloud System Groups and their System members.
@@ -43,7 +43,7 @@ Returns all JumpCloud System Groups and their System members.
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCGroup -Type System | Get-JCSystemGroupMember | Where-Object System -EQ 'Server01'
+ Get-JCGroup -Type System | Get-JCSystemGroupMember | Where-Object System -EQ 'Server01'
 ```
 
 Returns all JumpCloud System Groups that the system with a hostname of 'Server01' is a member of.

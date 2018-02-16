@@ -27,7 +27,7 @@ The Add-JCSystemGroupMember function is used to add a JumpCloud System to a Jump
 ### Example 1
 
 ```PowerShell
-PS C:\> Add-JCSystemGroupMember -GroupName 'Windows Systems' -SystemID '59dad305383roc7k369sf7s2'
+ Add-JCSystemGroupMember -GroupName 'Windows Systems' -SystemID '59dad305383roc7k369sf7s2'
 ```
 
 Adds a System with SystemID '59dad305383roc7k369sf7s2' to the System Group 'Windows Systems'
@@ -35,7 +35,7 @@ Adds a System with SystemID '59dad305383roc7k369sf7s2' to the System Group 'Wind
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object os -Like *Mac* | Add-JCSystemGroupMember -GroupName 'Mac Systems'
+ Get-JCSystem | Where-Object os -Like *Mac* | Add-JCSystemGroupMember -GroupName 'Mac Systems'
 ```
 
 Adds all Systems with an operating system like 'Mac' to the System Group 'Mac Systems'
@@ -121,7 +121,7 @@ The _id of the System which you want to add to the System Group.
 To find a JumpCloud SystemID run the command:
 
 ```PowerShell
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 ```
 
 The SystemID will be the 24 character string populated for the _id field.

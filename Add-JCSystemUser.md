@@ -31,7 +31,7 @@ The Add-JCSystemUser function allows you to bind a JumpCloud user to a JumpCloud
 ### Example 1
 
 ```PowerShell
-PS C:\> Add-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a -Administrator $True
+ Add-JCSystemUser -Username cclemons -SystemID 5a0795nnie7127f4ev2erb154a -Administrator $True
 ```
 
 Adds the JumpCloud user with the Username 'cclemons' to the System with a SystemID of '5a0795nnie7127f4ev2erb154a' and grants administrator permission
@@ -39,7 +39,7 @@ Adds the JumpCloud user with the Username 'cclemons' to the System with a System
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Add-JCSystemUser -SystemID 59f2c305383cba7e369df7c2
+ Get-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a | Add-JCSystemUser -SystemID 59f2c305383cba7e369df7c2
 ```
 
 Adds all JumpCloud users associated with the JumpCloud system with a SystemID of '5a0795aa7127f4aa2ddb154a' and adds them to the JumpCloud system with a SystemID of '59f2c305383cba7e369df7c2' using Parameter Binding and the pipeline. Because '-Administrator' was not specified the users will be added as standard users
@@ -47,7 +47,7 @@ Adds all JumpCloud users associated with the JumpCloud system with a SystemID of
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCUserGroupMember -GroupName 'The Band' | Add-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a -Administrator $True
+ Get-JCUserGroupMember -GroupName 'The Band' | Add-JCSystemUser -SystemID 5a0795nnie7127f4ev2erb154a -Administrator $True
 ```
 
 Adds all JumpCloud users in the JumpCloud User Group 'The Band' and binds them to the JumpCloud system with a SystemID of '5a0795nnie7127f4ev2erb154a' as Administrators using Parameter Binding and the pipeline.
@@ -60,7 +60,7 @@ The _id of the System which you want to bind the JumpCloud user to.
 
 To find a JumpCloud SystemID run the command:
 
-PS C:\> Get-JCSystem | Select hostname, _id
+ Get-JCSystem | Select hostname, _id
 
 The SystemID will be the 24 character string populated for the _id field.
 
@@ -84,7 +84,7 @@ The _id of the User which you want to add to the JumpCloud system.
 
 To find a JumpCloud UserID run the command:
 
-PS C:\> Get-JCUser | Select username, _id
+ Get-JCUser | Select username, _id
 
 The UserID will be the 24 character string populated for the _id field.
 

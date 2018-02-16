@@ -19,7 +19,7 @@ In order to use the Invoke-JCCommand the target JumpCloud command must have the 
 ### Example 1
 
 ```PowerShell
-PS C:\> Invoke-JCCommand -trigger 'GetJCAgentLog'
+ Invoke-JCCommand -trigger 'GetJCAgentLog'
 ```
 
 Runs the command with a trigger of 'GetJCAgentLog' on all associated systems associated with this JumpCloud command.
@@ -27,7 +27,7 @@ Runs the command with a trigger of 'GetJCAgentLog' on all associated systems ass
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCCommand | Where-Object launchType -EQ 'trigger' | Invoke-JCCommand
+ Get-JCCommand | Where-Object launchType -EQ 'trigger' | Invoke-JCCommand
 
 ```
 
@@ -36,7 +36,7 @@ Runs all JumpCloud commands that can be run by the Invoke-JCCommand by passing t
 ### Example 3
 
 ```PowerShell
-PS C:\> Get-JCCommand | Where-Object trigger -Like '*NewMacInstall*' | Invoke-JCCommand
+ Get-JCCommand | Where-Object trigger -Like '*NewMacInstall*' | Invoke-JCCommand
 
 ```
 
@@ -52,7 +52,7 @@ During command configuration a 'Trigger Name' is required. The value of this tri
 To find all JumpCloud Command triggers run:
 
 ```PowerShell
-PS C:\> Get-JCCommand | Where-Object launchType -EQ 'trigger'  | Select-Object name, trigger
+ Get-JCCommand | Where-Object launchType -EQ 'trigger'  | Select-Object name, trigger
 ```
 
 You can leverage the pipeline and Parameter Binding to populate the -trigger Parameter. This is shown in EXAMPLES 2 and 3.

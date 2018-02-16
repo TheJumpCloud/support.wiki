@@ -21,7 +21,7 @@ The Set-JCSystem function updates an existing JumpCloud System. Common use cases
 ### Example 1
 
 ```PowerShell
-PS C:\> Set-JCSystem -SystemID 5n0795a712704la4eve154r -displayName 'WorkStation001'
+ Set-JCSystem -SystemID 5n0795a712704la4eve154r -displayName 'WorkStation001'
 
 ```
 
@@ -30,7 +30,7 @@ This example updates the displayName of the System with SystemID '5n0795a712704l
 ### Example 2
 
 ```PowerShell
-PS C:\> Get-JCSystem | Where-Object os -Like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
+ Get-JCSystem | Where-Object os -Like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
 
 ```
 

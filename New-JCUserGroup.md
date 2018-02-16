@@ -19,7 +19,7 @@ Creates a JumpCloud User Group. Note that a JumpCloud User Group must have a uni
 ### Example 1
 
 ```PowerShell
-PS C:\> New-JCUserGroup -GroupName 'New User Group'
+ New-JCUserGroup -GroupName 'New User Group'
 ```
 
 Creates a new JumpCloud User Group with the name 'New User Group'

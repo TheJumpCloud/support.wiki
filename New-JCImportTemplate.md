@@ -27,7 +27,7 @@ If users wish to bind users to existing JumpCloud systems the function will also
 ### Example 1
 
 ```PowerShell
-PS C:\> New-JCImportTemplate
+ New-JCImportTemplate
 ```
 
 Launches the New-JCImportTemplate menu
