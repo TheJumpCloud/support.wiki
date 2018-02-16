@@ -319,13 +319,6 @@ PS > Get-JCUser | ? Activated -EQ $false | select username, created
 
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive users and returns their usernames and the date they were created.
 
-```PowerShell
-
-PS > Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
-
-```
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
-
 #### Exporting User Information To CSV
 
 ```PowerShell
@@ -334,6 +327,13 @@ PS >   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Att
 
 ```
 Uses the pipeline and a calucated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to CSV format.
+
+```PowerShell
+
+PS > Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
+
+```
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
 
 #### Gathering User Password Expiration Information
 
