@@ -1,6 +1,7 @@
 ### Quick Links
 - [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
 - [Get started by learning the JumpCoud PowerShell module command basics](#command-basics)
+- See the module in action for Importing Users from a CSV file with our [Basic Import](https://youtu.be/WSE5_uGYcIc) and [Advanced Import](https://youtu.be/L2hP-XtUJH8) YouTube tutorials
 - [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 
 
