@@ -2,7 +2,7 @@
 
 * [[What is PowerShell?]]
 * [[What is the JumpCloud PowerShell Module?]]
-* [What is new with the JumpCloud PowerShell module?](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ChangeLog.md)
+* [What is new with the JumpCloud PowerShell module?](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md)
 
 ## Installing and Updating
 
