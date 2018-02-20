@@ -12,7 +12,7 @@ PS > Install-Module JumpCloud -scope currentuser
 
 When asked if you're sure you wish to install the module enter '**Y**'
 
-IMPORTANT: After updating the module you must close and then reopen your PowerShell session to access the updated module.
+IMPORTANT: On Windows, you must be running the PowerShell session with Administrator permissions to update the module.
 
 ## How to see what version of the module you have installed
 
