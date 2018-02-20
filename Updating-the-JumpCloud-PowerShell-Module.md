@@ -1,10 +1,12 @@
 ## Updating the JumpCloud PowerShell Module
 
-To update the JumpCloud PowerShell module run the below command
+To manually update the JumpCloud PowerShell module when a new version is avaliable run the below commands
 
 ```PowerShell
 
-PS > Update-Module JumpCloud
+PS > Uninstall-Module JumpCloud
+
+PS > Install-Module JumpCloud -scope currentuser 
 
 ```
 
@@ -23,4 +25,4 @@ PS > Get-InstalledModule -Name JumpCloud
 
 ## What is the current version of the module?
 
-To query the current version of the JumpCloud PowerShell module reference the [JumpCloud Module Change Log](https://github.com/TheJumpCloud/support/blob/master/PowerShell/CHANGELOG.md)
+To query the current version of the JumpCloud PowerShell module reference the [JumpCloud Module Change Log](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md)
