@@ -10,9 +10,7 @@
 
 If you're on a Windows machine Windows PowerShell comes preinstalled and can be accessed by typing 'PowerShell' into the Windows search bar and selecting the PowerShell application.
 
-In order to install the JumpCloud module from the PowerShell gallery, you must be running Windows Powershell version 5.0 or have the [PowerShellGet module](https://docs.microsoft.com/en-us/powershell/gallery/psget/get_psget_module) installed. 
-
-The JumpCloud PowerShell module is supported on Windows PowerShell version 4.0 and newer as well as PowerShell core.
+In order to install the JumpCloud module from the PowerShell gallery on Windows, you must be running Windows Powershell version 5.0 or greater and have your Execution Policy set to at least RemoteSigned. 
 
 The PowerShell command $PSVersionTable will show what version of PowerShell is installed on a local machine. The 'PSVersion' will reveal the version number when using this command.
 
@@ -33,6 +31,12 @@ SerializationVersion           1.1.0.1
 
 
 
+```
+
+On Windows Machines the 'Execution Policy' must be set to at least 'RemoteSigned' in order to load the module. The module will install if the Execution Policy is set to 'Unrestricted' or 'ByPass' as well. To see the Execution Policy run the command 'Get-ExecutionPolicy'. To set the Execution Policy run the following command in a Windows PowerShell session launched with Administrator permissions:
+
+```
+Set-ExecutionPolicy RemoteSigned
 ```
 
 **If you are on Mac or Linux** follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
