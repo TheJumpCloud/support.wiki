@@ -152,4 +152,4 @@ If you get stuck inside the help press 'Q' to exit
 <U+FEFF>
 (END)
 ```
-
+### [Using the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module)
