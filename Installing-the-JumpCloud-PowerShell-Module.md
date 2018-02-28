@@ -1,5 +1,5 @@
 ## Installing PowerShell
-
+[Jump straight to installing the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module#installing-the-jumpcloud-powershell-module)
 #### Visual learner?
 
 | YouTube Installation Tutorials | 
