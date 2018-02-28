@@ -17,6 +17,7 @@
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
 |[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
+| |[Exporting JumpCloud User and System Groups To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | |
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -691,6 +692,22 @@ PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username 
 
 First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the group 'Sales' is queried to see if the user account is locked. If the user account is locked the user is removed from the 'Sales' group.
 
+#### Exporting JumpCloud User and System Groups To CSV
+
+```PowerShell
+
+Get-JCGroup -Type User | Get-JCUserGroupMember | Export-Csv JCUserGroupMembers.csv
+
+
+```
+This command will export all JumpCloud User Groups and User Group members to the csv file 'JCUserGroupMembers.csv'
+
+```PowerShell
+
+Get-JCGroup -Type System | Get-JCSystemGroupMember | Export-Csv JCSystemGroupMembers.csv
+
+```
+This command will export all JumpCloud System Groups and System Group members to the csv file 'JCSystemGroupMembers.csv'
 ### Managing JumpCloud Systems
 #### Querying System Information
 
