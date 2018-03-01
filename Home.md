@@ -2,7 +2,7 @@
 
 Check out the [JumpCloud Commands Gallery](https://github.com/TheJumpCloud/support/tree/master/PowerShell/JumpCloud%20Commands%20Gallery) released with [Version 1.2](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md) of the JumpCloud PowerShell module. 
 
-Import curated Mac, Linux, and Windows JumpCloud commands using the new command [Import-JCCommand](https://github.com/TheJumpCloud/support/wiki/Import-JCCommand)
+Import curated Mac, Linux, and Windows JumpCloud commands using the new command [Import-JCCommand](https://github.com/TheJumpCloud/support/wiki/Import-JCCommand).
 
 ## Concepts
 
