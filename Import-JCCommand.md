@@ -23,7 +23,7 @@ See all available commands in the [JumpCloud Commands Gallery](https://github.co
 Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'
 
 ```
-Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
+Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
 
 ## PARAMETERS
 
