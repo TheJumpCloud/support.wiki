@@ -5,7 +5,7 @@ If you read the article on [[What is PowerShell?]] then you know that PowerShell
 A PowerShell module is a set of related PowerShell commands that are grouped together and can be installed on a machine running PowerShell.
 
 
-The [JumpCloud PowerShell Module](https://www.powershellgallery.com/packages/JumpCloud/) is a set of PowerShell commands that allow JumpCloud administrators to interact with their JumpCloud directory.
+The [JumpCloud PowerShell Module](https://www.powershellgallery.com/packages/JumpCloud) is a set of PowerShell commands that allow JumpCloud administrators to interact with their JumpCloud directory.
 
 The JumpCloud PowerShell module is at its core a wrapper for the [JumpCloud API](https://docs.jumpcloud.com/) and communicates with the JumpCloud API using the [Invoke-RestMethod](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-5.1) PowerShell command over HTTPS.
 
