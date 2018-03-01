@@ -30,6 +30,9 @@
 * [[Remove JCSystemUser]]
 
 *Command Functions*
+* [[New JCCommand]]
+* [[Import JCCommand]]
+* [[Remove JCCommand]]
 * [[Get JCCommand]]
 * [[Invoke JCCommand]]
 * [[Get JCCommandResult]]
