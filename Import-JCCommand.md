@@ -12,7 +12,9 @@ Import-JCCommand [-URL] <String> [<CommonParameters>]
 
 ## DESCRIPTION
 
-The Import-JCCommand command can be used to import curated JumpCloud Mac, Linux, and Windows commands into a JumpCloud tenant 
+The Import-JCCommand command can be used to import curated JumpCloud Mac, Linux, and Windows commands into a JumpCloud tenant.
+
+See all available commands in the [JumpCloud Commands Gallery](https://github.com/TheJumpCloud/support/tree/master/PowerShell/JumpCloud%20Commands%20Gallery)
 
 ## EXAMPLES
 
