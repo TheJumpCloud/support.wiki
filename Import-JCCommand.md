@@ -18,10 +18,10 @@ The Import-JCCommand command can be used to import curated JumpCloud Mac, Linux,
 
 ### Example 1
 ```powershell
-PS C:\> Import-JCCommand -URL 'https://git.io/JCXC-Windows-ListAllUsers'
+Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'
 
 ```
-Imports the JumpCloud command located at the URL 'https://git.io/JCXC-Windows-ListAllUsers' into a JumpCloud tenant. 
+Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
 
 ## PARAMETERS
 
