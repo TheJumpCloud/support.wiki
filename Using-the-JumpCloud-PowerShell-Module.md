@@ -321,6 +321,13 @@ Uses the pipeline and the alias 'Select' for the command Select-Object to return
 
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive users and returns their usernames and the date they were created.
 
+```PowerShell
+
+Get-JCUser | ? created -gt (Get-Date).AddDays(-30) | select username, created
+
+```
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users who were created in the last 30 days. 
+
 #### Exporting User Information To CSV
 
 ```PowerShell
