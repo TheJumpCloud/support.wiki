@@ -707,14 +707,31 @@ Get-JCGroup -Type User | Get-JCUserGroupMember | Export-Csv JCUserGroupMembers.c
 
 
 ```
-This command will export all JumpCloud User Groups and User Group members to the csv file 'JCUserGroupMembers.csv'
+This command will export all JumpCloud User Groups and User Group members to the CSV file 'JCUserGroupMembers.csv'
+
+
+```PowerShell
+
+Get-JCGroup -Type User -Name TheBand | Get-JCUserGroupMember | Export-Csv TheBandMembers.csv
+
+```
+This command will export a single JumpCloud group membership to a CSV file. In this example, the JumpCloud User Group named 'The Band' is exported to the CSV file 'TheBandMembers.csv'.    
 
 ```PowerShell
 
 Get-JCGroup -Type System | Get-JCSystemGroupMember | Export-Csv JCSystemGroupMembers.csv
 
 ```
-This command will export all JumpCloud System Groups and System Group members to the csv file 'JCSystemGroupMembers.csv'
+This command will export all JumpCloud System Groups and System Group members to the CSV file 'JCSystemGroupMembers.csv'
+
+```PowerShell
+
+Get-JCGroup -Type System -Name 'Mac Systems' | Get-JCSystemGroupMember | Export-CSV MacSystems.CSV
+
+```
+
+This command will export a single JumpCloud system group membership to a CSV file. In this example, the JumpCloud System Group named 'Mac Systems' is exported to the CSV file 'MacSystems.CSV'.    
+
 ### Managing JumpCloud Systems
 #### Querying System Information
 
