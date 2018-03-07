@@ -18,6 +18,7 @@
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
 |[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
 | |[Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | |
+||[Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)||
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -915,6 +916,40 @@ Removes the JumpCloud user with username 'cclemons' from the system with SystemI
 
 ```
 Removes all JumpCloud users from system with SystemID '5a0795nnie7127f4ev2erb154a' who do not have admin rights on the machine. A warning will not display because the '-force' parameter is used. 
+
+
+#### Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups
+
+By default when associating a JumpCloud system group to a JumpCloud user group all of the JumpCloud users within the JumpCloud user group will be created as standard users and not be granted administrative permissions to the systems within the JumpCloud system group. Only JumpCloud users configured as Global Administrators (Sude=$true) will be given administravie permissions on these systems.
+
+The below commands can be used to modify the system permisisons for JumpCloud users granted permissions to JumpCloud systems via JumpCloud user group associations. 
+
+**Note** these commands are not dynamic and only apply to the JumpCloud users and systems that are members of the groups when the commands are run. 
+
+To use these commands in your environment modify the values of $UserGroup and $SystemGroup variables.
+
+```PowerShell
+
+$UserGroup = 'SalesUsers'
+$SystemGroup = 'SalesMachines'
+
+Get-JCSystemGroupMember -GroupName $SystemGroup | Get-JCSystemUser | Where-Object {$_.BindGroups -like $UserGroup} | Add-JCSystemUser -Administrator $true 
+
+```
+
+In this example the JumpCloud users within the JumpCloud user group 'SalesUsers' are granted administrative permissions on all systems within the JumpCloud system group 'SalesMachines'. The command 'Add-JCSystem' is used to add these users as administrators on these systems. 
+
+```PowerShell
+
+$UserGroup = 'SalesUsers'
+$SystemGroup = 'SalesMachines'
+
+Get-JCSystemGroupMember -GroupName $SystemGroup | Get-JCSystemUser | Where-Object {$_.BindGroups -like $UserGroup} | Set-JCSystemUser -Administrator $false 
+
+```
+
+In this example the JumpCloud users within the JumpCloud user group 'SalesUsers' are set as standard users on all systems within the JumpCloud system group 'SalesMachines'. The command 'Set-JCSystem' is used to modify the system permissions. 
+
 
 ### Managing JumpCloud System Groups
 #### Creating System Groups
