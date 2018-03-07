@@ -920,7 +920,7 @@ Removes all JumpCloud users from system with SystemID '5a0795nnie7127f4ev2erb154
 
 #### Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups
 
-By default when associating a JumpCloud system group to a JumpCloud user group all of the JumpCloud users within the JumpCloud user group will be created as standard users and not be granted administrative permissions to the systems within the JumpCloud system group. Only JumpCloud users configured as Global Administrators (Sude=$true) will be given administravie permissions on these systems.
+By default when associating a JumpCloud system group to a JumpCloud user group all of the JumpCloud users within the JumpCloud user group will be created as standard users and not be granted administrative permissions to the systems within the JumpCloud system group. Only JumpCloud users configured as Global Administrators (Sudo=$true) will be given administrative permissions on these systems.
 
 The below commands can be used to modify the system permisisons for JumpCloud users granted permissions to JumpCloud systems via JumpCloud user group associations. 
 
