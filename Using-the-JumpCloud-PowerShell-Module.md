@@ -323,7 +323,7 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
-Get-JCUser | ? created -gt (Get-Date).AddDays(-30) | select username, created
+Get-JCUser | ? created -gt (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select username, created
 
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users who were created in the last 30 days. 
@@ -339,7 +339,7 @@ Uses the pipeline and a calucated field to export all JumpClod user information 
 
 ```PowerShell
 
- Get-JCUser | ? created -GT (Get-Date).AddDays(-7) | select username, created, email | Export-CSV NewUsers.csv
+ Get-JCUser | ? created -GT (Get-Date).AddDays(-7).ToString('yyy-MM-ddTHH:MM:ss') | select username, created, email | Export-CSV NewUsers.csv
 
 ```
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
@@ -800,7 +800,7 @@ Exports all JumpCloud system information to the CSV file JCSystems.CSV using a c
 
 ```PowerShell
 
- Get-JCSystem| ? created -GT (Get-Date).AddDays(-30) | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
+ Get-JCSystem| ? created -GT (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
 
 ```
 
