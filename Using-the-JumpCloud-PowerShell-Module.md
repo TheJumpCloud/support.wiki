@@ -673,9 +673,9 @@ Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
 
 #### Adding Users To Groups From A CSV File
 
-#### Step 1 Create the CSV
+#### Step 1: Create the CSV
 
-The command Add-JCUserGroupMember has two mandatory parameters: **GroupName** and **UserName**
+The command [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember) has two mandatory parameters: **GroupName** and **UserName**
 
 The easiest way to add users to a JumpCloud group via a CSV file is to create a CSV with column headings that align with these two mandatory parameters.
 
@@ -698,7 +698,7 @@ All Users, max.weinberg
 
 **Note: The JumpCloud user groups in this CSV must already exist and both GroupNames and Usernames are case sensitive**
 
-#### Step 2 Import the CSV
+#### Step 2: Import the CSV
 
 Example using above file *groupimport.csv*:
 
