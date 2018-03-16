@@ -17,8 +17,8 @@
 | [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)|[Creating System Groups](#creating-system-groups)|[Removing System Users](#removing-system-users)|
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
 |[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
-| |[Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | |
-||[Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)||
+| |[Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)|
+||[Adding Users To Groups From A CSV File](#adding-users-to-groups-from-a-csv-file)||
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -670,6 +670,67 @@ Adds all JumpCloud users that have the custom attribute 'Department' set with a 
 ```
 
 Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
+
+#### Adding Users To Groups From A CSV File
+
+#### Step 1 Create the CSV
+
+The command Add-JCUserGroupMember has two mandatory parameters: **GroupName** and **UserName**
+
+The easiest way to add users to a JumpCloud group via a CSV file is to create a CSV with column headings that align with these two mandatory parameters.
+
+Then fill out the columns with an entry for each JumpCloud user group addition.
+
+If you wish to add a single user to multiple groups add additional entries for each group addition for the user.
+
+Example contents for a CSV file named *groupimport.csv*:
+
+```csv
+GroupName, Username
+All Users, bruce.springsteen
+Office 365 Users, bruce.springsteen
+Admins, bruce.springsteen
+All Users, steven.vanzandt
+Office 365 Users, steven.vanzandt
+All Users, patti.scialfa
+All Users, max.weinberg
+```
+
+**Note: The JumpCloud user groups in this CSV must already exist and both GroupNames and Usernames are case sensitive**
+
+#### Step 2 Import the CSV
+
+Example using above file *groupimport.csv*:
+
+```PowerShell
+
+ Import-CSV ./groupimport.csv | Add-JCUserGroupMember
+
+```
+
+This example takes the above file *groupimport.csv* as input for the command Add-JCUserGroupMember and adds the JumpCloud user bruce.springsteen to three groups, steven.vanzandt to two groups, and patti.scialfa and max.weinberg to a single group.
+
+Example Output:
+
+```PowerShell
+
+GroupName       Username          UserID                   Status
+---------       --------          ------                   ------
+All Users       bruce.springsteen 6a68bob1648a08c604743cf6 Added
+Office366 Users bruce.springsteen 6a68bob1648a08c604743cf6 Added
+Admins          bruce.springsteen 6a68bob1648a08c604743cf6 Added
+All Users       steven.vanzandt   6a68bobbbe6e074a042bc67e Added
+Office366 Users steven.vanzandt   6a68bobbbe6e074a042bc67e Added
+All Users       patti.scialfa     6a68bobf6166a0cc04b3a19b Added
+All Users       max.weinberg      6a68boba4464ea0903d2ba88 {"message":"Already Exists"}
+
+```
+If a user is already a member of the Group the output will display "{"message":"Already Exists"}"
+
+This same logic can be applied to the [Remove-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Remove-JCUserGroupMember) command to remove users from groups using a CSV. 
+
+
+
 
 #### Removing Users From Groups
 
