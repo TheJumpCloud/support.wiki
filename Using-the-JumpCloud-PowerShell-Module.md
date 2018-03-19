@@ -851,6 +851,14 @@ Uses the piple and the command 'Group-Object' to group JumpCloud systems and pro
 Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive systems and returns their hostname, SystemID, and last contact date sorted by last contact date.
 
 
+```PowerShell
+
+Get-JCSystem | ? lastContact -lT (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select hostname, _id, lastContact
+
+```
+Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that have not connected to JumpCloud in the last 30 days. This command could be easily modifyed to return all systems that had not connected in the last 100 days by changing 'AddDays(-30)' to 'AddDays(-100)'. 
+
+
 #### Exporting System Information to CSV
 
 ```PowerShell
