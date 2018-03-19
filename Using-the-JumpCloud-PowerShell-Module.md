@@ -18,7 +18,7 @@
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)|[Adding Systems To Groups](#adding-systems-to-groups)|[Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)|
 |[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
 | |[Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)|
-||[Adding Users To Groups From A CSV File](#adding-users-to-groups-from-a-csv-file)||
+||[Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)||
 ||[Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file)||
 
 ### Jump To
@@ -672,17 +672,15 @@ Adds all JumpCloud users that have the custom attribute 'Department' set with a 
 
 Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
 
-#### Adding or Removing Users To Groups From A CSV File
+#### Modifying JumpCloud Group Membership In Bulk Using a CSV File
 
 #### Step 1: Create the CSV
 
-The command [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember) has two mandatory parameters: **GroupName** and **UserName**
+The commands [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember) and [Remove-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-RemoveUserGroupMember) have two mandatory parameters: **GroupName** and **UserName**
 
-The easiest way to add users to a JumpCloud group via a CSV file is to create a CSV with column headings that align with these two mandatory parameters.
+The easiest way to modify JumpCloud group membership via a CSV file is to create a CSV with column headings that align with these two mandatory parameters.
 
-Then fill out the columns with an entry for each JumpCloud user group addition.
-
-If you wish to add a single user to multiple groups add additional entries for each group addition for the user.
+Then fill out the columns with an entry for each JumpCloud user group modification.
 
 Example contents for a CSV file named *groupimport.csv*:
 
@@ -701,7 +699,7 @@ All Users, max.weinberg
 
 #### Step 2: Import the CSV
 
-Example using above file *groupimport.csv*:
+Example using above file *groupimport.csv* and the command [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
 
 ```PowerShell
 
@@ -728,9 +726,33 @@ All Users       max.weinberg      6a68boba4464ea0903d2ba88 {"message":"Already E
 ```
 If a user is already a member of the Group the output will display "{"message":"Already Exists"}"
 
-This same logic can be applied to the [Remove-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Remove-JCUserGroupMember) command to remove users from groups using a CSV. 
 
+Example using above file *groupimport.csv* and the command [Remove-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Remove-JCUserGroupMember):
 
+```PowerShell
+
+ Import-CSV ./groupimport.csv | Remove-JCUserGroupMember
+
+```
+
+This example takes the above file *groupimport.csv* as input for the command Remove-JCUserGroupMember and removes the JumpCloud user bruce.springsteen from three groups, steven.vanzandt from two groups, and patti.scialfa and max.weinberg from a single group.
+
+Example Output:
+
+```PowerShell
+
+GroupName       Username          UserID                   Status
+---------       --------          ------                   ------
+All Users       bruce.springsteen 6a68bob1648a08c604743cf6 Removed
+Office366 Users bruce.springsteen 6a68bob1648a08c604743cf6 Removed
+Admins          bruce.springsteen 6a68bob1648a08c604743cf6 Removed
+All Users       steven.vanzandt   6a68bobbbe6e074a042bc67e Removed
+Office366 Users steven.vanzandt   6a68bobbbe6e074a042bc67e Removed
+All Users       patti.scialfa     6a68bobf6166a0cc04b3a19b Removed
+All Users       max.weinberg      6a68boba4464ea0903d2ba88 {"message":"Not Found"}
+
+```
+If a user is not a member of the Group the output will display "{"message":"Not Found"}"
 
 
 #### Removing Users From Groups
