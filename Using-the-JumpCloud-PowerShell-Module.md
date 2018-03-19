@@ -19,6 +19,7 @@
 |[Exporting User Information To CSV](#exporting-user-information-to-csv)|[Removing System From Groups](#removing-system-from-groups)|[Exporting System Information to CSV](#exporting-system-information-to-csv)|
 | |[Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv) | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)|
 ||[Adding Users To Groups From A CSV File](#adding-users-to-groups-from-a-csv-file)||
+||[Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file)||
 
 ### Jump To
 - [Examples for managing JumpCloud users](#managing-jumpcloud-users)
@@ -671,7 +672,7 @@ Adds all JumpCloud users that have the custom attribute 'Department' set with a 
 
 Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
 
-#### Adding Users To Groups From A CSV File
+#### Adding or Removing Users To Groups From A CSV File
 
 #### Step 1: Create the CSV
 
@@ -1160,3 +1161,76 @@ PS > Get-JCSystemGroupMember $RemoveGroup | ForEach-Object { Get-JCSystem -Syste
 ```
 
 First the variable '$RemoveGroup' is set to 'MFA_disabled'. Next each system member of the group 'MFA_disabled' is queried to see if MFA has been configured. If MFA has been enabled the system is removed from the 'MFA_disabled' group.
+
+#### Creating JumpCloud User or System Groups in Bulk from a CSV file
+
+#### Step 1: Create the CSV
+
+The commands [New-JCUserGroup](https://github.com/TheJumpCloud/support/wiki/New-JCUserGroup) and [New-JCSystemGroup](https://github.com/TheJumpCloud/support/wiki/New-JCSystemGroup) both have a single mandatory parameter: **GroupName**
+
+The easiest way to add JumpCloud user or system groups in bulk group via a CSV file is to create a CSV with a single column headings *GroupName* which aligns with this mandatory parameters.
+
+Then fill out this columns with an entry for each group group to create.
+
+Example contents for a CSV file named *groupimport.csv*:
+
+```csv
+GroupName
+Group1
+Group2
+Group3
+Group4
+Group5
+```
+
+#### Step 2: Import the CSV
+
+Example using the above file *groupimport.csv* to create JumpCloud user groups:
+
+*Be sure you provide the full file path to the CSV file or are within the directory of the file in your terminal when you attempt to run the below commands.* 
+
+```PowerShell
+
+ Import-CSV ./groupimport.csv | New-JCUserGroup
+```
+
+This example takes the above file *groupimport.csv* as input for the command New-JCUserGroup and creates a JumpCloud user group for each entry under the column header 'GroupName'. 
+
+Example Output:
+
+```PowerShell
+
+Name   id                       Result
+----   --                       ------
+Group1 5cake00e232e110d42375e93 Created
+Group2 5cake00e1f24757f6e06fa6f Created
+Group3 5cake00e1f24757f6e06fa70 Created
+Group4 5cake00e232e110d42375e94 Created
+Group5 5cake00e1f24757f6e06fa71 Created
+
+```
+
+Example using the above file *groupimport.csv* to create JumpCloud system groups:
+
+*Be sure you provide the full file path to the CSV file or are within the directory of the file in your terminal when you attempt to run the below commands.* 
+
+```PowerShell
+
+ Import-CSV ./groupimport.csv | New-JCSystemGroup
+```
+
+This example takes the above file *groupimport.csv* as input for the command New-JCSystemGroup and creates a JumpCloud system group for each entry under the column header 'GroupName'. 
+
+Example Output:
+
+```PowerShell
+
+Name   id                       Result
+----   --                       ------
+Group1 5suhh00e232e110d42375e93 Created
+Group2 5suhh00e1f24757f6e06fa6f Created
+Group3 5suhh00e1f24757f6e06fa70 Created
+Group4 5suhh00e232e110d42375e94 Created
+Group5 5suhh00e1f24757f6e06fa71 Created
+
+```
