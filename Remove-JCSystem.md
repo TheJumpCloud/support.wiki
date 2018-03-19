@@ -43,7 +43,7 @@ Removes the JumpCloud System with SystemID '5n0795a712704la4eve154r' using the -
 ### Example 3
 
 ```PowerShell
- Get-JCSystem | Where-Object lastContact -lt (Get-Date).AddDays(-30) | Remove-JCSystem
+ Get-JCSystem | Where-Object lastContact -lT (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | Remove-JCSystem
 
 ```
 
