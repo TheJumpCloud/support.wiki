@@ -903,7 +903,7 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
- Get-JCSystem | Set-JCSystem -displayName $_.hostName
+ Get-JCSystem | % {Set-JCSystem -SystemID $_._id -displayName  $_.hostname} 
 
 ```
 If a systems hostName changes the 'displayName' for the system will not be updated in the JumpCloud UI. The above command will set the JumpCloud displayName to the current system hostname for all systems in a JumpCloud tenant. 
