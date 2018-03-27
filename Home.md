@@ -6,7 +6,7 @@
 
 ## The JumpCloud PowerShell Module
 
-**Current version: 1.2**
+**Current version: 1.2.0**
 | [Release Notes](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md#120)
 
 ### What are you trying to do?
