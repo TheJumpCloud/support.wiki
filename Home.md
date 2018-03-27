@@ -22,7 +22,7 @@ Quickly install the module on Mac, Linux, or Windows [with a few clicks](https:/
 
 
 #### New to PowerShell?
-Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics)
+Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics) and learn how to use the commands and navigate the built in help system
 
 
 
