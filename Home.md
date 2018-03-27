@@ -6,13 +6,8 @@
 
 ## The JumpCloud PowerShell Module
 
-
-
-[What is PowerShell?](https://github.com/TheJumpCloud/support/wiki/What-is-PowerShell%3F)   |
-[What is the JumpCloud PowerShell Module?](https://github.com/TheJumpCloud/support/wiki/What-is-the-JumpCloud-PowerShell-Module%3F)
-
-##### Current version: **1.2**
-[Release Notes](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md#120)
+** Current version: 1.2**
+| [Release Notes](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md#120)
 
 ### What are you trying to do?
 
@@ -32,3 +27,6 @@ Take five minutes to read the [JumpCloud PowerShell module command basics](https
 
 
 *Interested in a certain command? Check out the 'Command Reference' sidebar. This 'Command Reference' has links to documentation for each command within the JumpCloud PowerShell Module with included examples!*
+
+[What is PowerShell?](https://github.com/TheJumpCloud/support/wiki/What-is-PowerShell%3F)   |
+[What is the JumpCloud PowerShell Module?](https://github.com/TheJumpCloud/support/wiki/What-is-the-JumpCloud-PowerShell-Module%3F)
