@@ -11,17 +11,23 @@
 [What is PowerShell?](https://github.com/TheJumpCloud/support/wiki/What-is-PowerShell%3F)   |
 [What is the JumpCloud PowerShell Module?](https://github.com/TheJumpCloud/support/wiki/What-is-the-JumpCloud-PowerShell-Module%3F)
 
-|Current version: 1.2|
-| :------: | ----------- |
-|[Release Notes](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md#120)|
+##### Current version: **1.2**
+[Release Notes](https://github.com/TheJumpCloud/support/blob/master/PowerShell/ModuleChangelog.md#120)
 
 ### What are you trying to do?
 
-|Install it|Quickly install the module on Mac, Linux, or Windows [with a few clicks](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module#installing-the-jumpcloud-powershell-module)  
-| :------: | ----------- ||
-|Import Users| Watch the [Basic Import](https://youtu.be/WSE5_uGYcIc) and [Advanced Import](https://youtu.be/L2hP-XtUJH8) YouTube tutorials and learn how to use the commands [New-JCImportTemplate](https://github.com/TheJumpCloud/support/wiki/New-JCImportTemplate) and [Import-JCUsersFromCSV](https://github.com/TheJumpCloud/support/wiki/Import-JCUsersFromCSV)
-|See Examples| Find copy and pastable examples in the [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)  |
-|New to PowerShell?| Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics) |
+#### Install it
+Quickly install the module on Mac, Linux, or Windows [with a few clicks](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module#installing-the-jumpcloud-powershell-module)  
+
+#### Import Users
+ Watch the [Basic Import](https://youtu.be/WSE5_uGYcIc) and [Advanced Import](https://youtu.be/L2hP-XtUJH8) YouTube tutorials and learn how to use the commands [New-JCImportTemplate](https://github.com/TheJumpCloud/support/wiki/New-JCImportTemplate) and [Import-JCUsersFromCSV](https://github.com/TheJumpCloud/support/wiki/Import-JCUsersFromCSV)
+
+#### See Examples
+ Find copy and pastable examples in the [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
+
+
+#### New to PowerShell?
+Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics)
 
 
 
