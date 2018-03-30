@@ -16,7 +16,7 @@ The PowerShell command $PSVersionTable will show what version of PowerShell is i
 
 ```PowerShell
 
-PS C:\Users\buster> $PSVersionTable
+$PSVersionTable
 
 Name                           Value
 ----                           -----
@@ -79,7 +79,7 @@ PS /Users/scottd3v>
 From a Windows PowerShell window or a terminal window on Mac and Linux which you have launched PowerShell by calling **pwsh** run the command:
 
 ```PowerShell
-PS /Users/sreed> Install-Module JumpCloud -Scope CurrentUser
+Install-Module JumpCloud -Scope CurrentUser
 ```
 
 **Press Y at the prompt to install**
@@ -95,7 +95,7 @@ cmdlet. Are you sure you want to install the modules from 'PSGallery'?
 To see the available commands in the JumpCloud Module run:
 
 ```PowerShell
-PS /Users/sreed/Git/support> Get-Command -Module JumpCloud                                                       
+Get-Command -Module JumpCloud                                                       
 
 CommandType     Name                                               Version    Source                            
 -----------     ----                                               -------    ------                            
@@ -133,17 +133,17 @@ Function        Set-JCUser                                         1.1.0      Ju
 
 #### To learn about the commands
 
-PowerShell has a built in help system. To use this system type' Help 'The Command' -full' to see the full help inside the terminal
+PowerShell has a built-in help system. To use this system type' Help 'The Command' -full' to see the full help inside the terminal
 
 Example:
 ```PowerShell
-PS /Users/sreed> Help Get-JCUser -Full
+Help Get-JCUser -Full
 ```
 Or run Help 'The Command' -online' to see the help in a web browser
 
 Example:
 ```PowerShell
-PS /Users/sreed> Help Get-JCUser -Online
+Help Get-JCUser -Online
 ```
 
 If you get stuck inside the help press 'Q' to exit
