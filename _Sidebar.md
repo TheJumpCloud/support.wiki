@@ -4,6 +4,7 @@
 * [Installing the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
 * [PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
 * [JumpCloud Commands Gallery](https://github.com/TheJumpCloud/support/tree/master/PowerShell/JumpCloud%20Commands%20Gallery) 
+* [JumpCloud PowerShell YouTube Channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 
 ## Command Reference
 
