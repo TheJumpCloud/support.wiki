@@ -1,83 +1,72 @@
-# Connect-JCOnline
+# Get-JCCommand
 
 ## SYNOPSIS
 
-The Connect-JCOnline function sets the global variable $JCAPIKEY
+Returns all JumpCloud Commands within a JumpCloud tenant or a single JumpCloud Command using the -ByID Parameter.
 
 ## SYNTAX
 
-### Interactive (Default)
+### ReturnAll (Default)
 ```
-Connect-JCOnline [-JumpCloudAPIKey] <String> [<CommonParameters>]
+Get-JCCommand [<CommonParameters>]
 ```
 
-### force
+### ByID
 ```
-Connect-JCOnline [-JumpCloudAPIKey] <String> [-force] [<CommonParameters>]
+Get-JCCommand [-CommandID] <String[]> [-ByID] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 
-By calling the Connect-JConline function you are setting the variable $JCAPIKEY within the global scope. By setting this variable in the global scope the variable $JCAPIKEY can be reused by other functions in the JumpCloud module. If you wish to change the API key to connect to another JumpCloud org simply call the Connect-JConline function and enter the alternative API key.
-
-Introduced in JumpCloud module version 1.2 the Connect-JCOnline function will also check to ensure you are running the latest version of the JumpCloud PowerShell module and offer to update the module if there is an update avaliable.
-
-To prevent the module update check the '-force' paramter can be used.
+The Get-JCCommand function returns all information describing a JumpCloud command. To find the contents and payload of a specific command the -ByID Parameter must be used as this information is only accessible when using this Parameter.
 
 ## EXAMPLES
 
 ### Example 1
 
 ```PowerShell
-Connect-JCOnline lu8792c9d4y2398is1tb6h0b83ebf0e92s97t382
+PS C:\> Get-JCCommand
 ```
+
+Returns all JumpCloud Commands populated within the Commands section of the JumpCloud admin console.
 
 ### Example 2
 
 ```PowerShell
-Connect-JCOnline lu8792c9d4y2398is1tb6h0b83ebf0e92s97t382 -force
+PS C:\> Get-JCCommand -CommandID 5j09o6f23dan6f4n035601d5
 ```
 
-Using the "-Force" paramter the module update check is skipped. The '-Force' parameter should be used when using the JumpCloud module in scripts or other automation environments. 
+Returns a single JumpCloud command with CommandID '5j09o6f23dan6f4n035601d5'. Note that the contents of the command will be present in the output from this command.
+
+### Example 3
+
+```PowerShell
+PS C:\> Get-JCCommand | Get-JCCommand -ByID
+```
+
+Returns all information describing all JumpCloud commands by passing the -CommandID Parameter to the -ByID Parameter using the pipeline and Parameter Binding.
+
+Note that when running this command the time for the output to display will be directly proportionate to how many JumpCloud commands you have. The command 'Get-JCCommand -ByID' runs once for every JumpCloud command within your tenant.
+
+### Example 4
+
+```PowerShell
+PS C:\> Get-JCCommand | Where-Object launchType -EQ 'trigger' | Get-JCCommand -ByID
+```
+
+Returns all information describing all JumpCloud commands with a launchType of 'trigger' by passing the -CommandID Parameter to the -ByID Parameter using the pipeline and Parameter Binding.
+
+Note that when running this command the time for the output to display will be directly proportionate to how many JumpCloud commands you have with a launchType of 'trigger'. The command 'Get-JCCommand -ByID' runs once for every JumpCloud command within your tenant with a launchType of 'trigger'.
 
 ## PARAMETERS
 
-### -JumpCloudAPIKey
+### -ByID
 
-Your JumpCloud API key.
-This can be found in the JumpCloud admin console within 'API Settings' accessible from the drop down icon next to the admin email address in the top right corner of the JumpCloud admin console.
-Note that each administrator within a JumpCloud tenant has their own unique API key and can reset this API key from this settings page.
-
-```yaml
-Type: String
-Parameter Sets: Interactive
-Aliases:
-
-Required: True
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-```yaml
-Type: String
-Parameter Sets: force
-Aliases:
-
-Required: True
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -force
-A SwitchParameter which skips the module update check when setting the JCAPIKey and connecting to JumpCloud.
+Use the -ByID parameter when you want to query the contents of a specific command or if the -CommandID is being passed over the pipeline to return the full contents of a JumpCloud command. The -ByID SwitchParameter will set the ParameterSet to 'ByID' which queries one JumpCloud command at a time.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: force
+Parameter Sets: ByID
 Aliases:
 
 Required: False
@@ -87,13 +76,45 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -CommandID
+
+The _id of the JumpCloud command you wish to query.
+
+To find a JumpCloud CommandID run the command:
+
+
+
+PS C:\> Get-JCCommand | Select name, _id
+
+The CommandID will be the 24 character string populated for the _id field.
+
+CommandID has an Alias of _id. This means you can leverage the PowerShell pipeline to populate this field automatically using a function that returns the JumpCloud CommandID. This is shown in EXAMPLES  3 and 4.
+
+```yaml
+Type: String[]
+Parameter Sets: ByID
+Aliases: _id, id
+
+Required: True
+Position: 0
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
+### System.String[]
+
 ## OUTPUTS
+
+### System.Object
 
 ## NOTES
 
 ## RELATED LINKS
+
+[Online Help Get-JCCommand](https://github.com/TheJumpCloud/support/wiki/Get-JCCommand)
