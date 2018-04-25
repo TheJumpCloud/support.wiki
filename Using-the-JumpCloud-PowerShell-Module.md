@@ -1466,11 +1466,10 @@ Shows the command results including output for all commands with the name "Mac -
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss') | Export-Csv CommandResultsToday.csv
+Get-JCCommandResult | Get-JCCommandResult -byID | Export-Csv CommandResults.csv
 
 ```
-Returns all command results for command that were run on the current day and exports them to the CSV 'CommandResultsToday.csv'. Command OUTPUT not included.
-
+Returns all command results and exports them to the CSV 'CommandResults.csv'. Command OUTPUT included.
 
 ```PowerShell
 
