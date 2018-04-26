@@ -1,4 +1,3 @@
-
 # Set-JCUser
 
 ## SYNOPSIS
@@ -8,33 +7,31 @@ Updates an existing JumpCloud User
 ## SYNTAX
 
 ### Username (Default)
-
-```PowerShell
+```
 Set-JCUser [-Username] <String> [-email <String>] [-firstname <String>] [-lastname <String>]
- [-password <String>] [-allow_public_key <Boolean>] [-sudo <Boolean>] [-enable_managed_uid <Boolean>]
- [-unix_uid <Int32>] [-unix_guid <Int32>] [-account_locked <Boolean>] [-passwordless_sudo <Boolean>]
- [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>] [-enable_user_portal_multifactor <Boolean>]
- [-NumberOfCustomAttributes <Int32>]
+ [-password <String>] [-password_never_expires <Boolean>] [-allow_public_key <Boolean>] [-sudo <Boolean>]
+ [-enable_managed_uid <Boolean>] [-unix_uid <Int32>] [-unix_guid <Int32>] [-account_locked <Boolean>]
+ [-passwordless_sudo <Boolean>] [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>]
+ [-enable_user_portal_multifactor <Boolean>] [-NumberOfCustomAttributes <Int32>] [<CommonParameters>]
 ```
 
 ### RemoveAttribute
-
-```PowerShell
+```
 Set-JCUser [-Username] <String> [-email <String>] [-firstname <String>] [-lastname <String>]
- [-password <String>] [-allow_public_key <Boolean>] [-sudo <Boolean>] [-enable_managed_uid <Boolean>]
- [-unix_uid <Int32>] [-unix_guid <Int32>] [-account_locked <Boolean>] [-passwordless_sudo <Boolean>]
- [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>] [-enable_user_portal_multifactor <Boolean>]
- [-NumberOfCustomAttributes <Int32>] [-RemoveAttribute <String[]>]
+ [-password <String>] [-password_never_expires <Boolean>] [-allow_public_key <Boolean>] [-sudo <Boolean>]
+ [-enable_managed_uid <Boolean>] [-unix_uid <Int32>] [-unix_guid <Int32>] [-account_locked <Boolean>]
+ [-passwordless_sudo <Boolean>] [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>]
+ [-enable_user_portal_multifactor <Boolean>] [-NumberOfCustomAttributes <Int32>] [-RemoveAttribute <String[]>]
+ [<CommonParameters>]
 ```
 
 ### ByID
-
-```PowerShell
+```
 Set-JCUser -UserID <String> [-email <String>] [-firstname <String>] [-lastname <String>] [-password <String>]
- [-allow_public_key <Boolean>] [-sudo <Boolean>] [-enable_managed_uid <Boolean>] [-unix_uid <Int32>]
- [-unix_guid <Int32>] [-account_locked <Boolean>] [-passwordless_sudo <Boolean>]
- [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>] [-enable_user_portal_multifactor <Boolean>]
- [-NumberOfCustomAttributes <Int32>] [-ByID]
+ [-password_never_expires <Boolean>] [-allow_public_key <Boolean>] [-sudo <Boolean>]
+ [-enable_managed_uid <Boolean>] [-unix_uid <Int32>] [-unix_guid <Int32>] [-account_locked <Boolean>]
+ [-passwordless_sudo <Boolean>] [-externally_managed <Boolean>] [-ldap_binding_user <Boolean>]
+ [-enable_user_portal_multifactor <Boolean>] [-NumberOfCustomAttributes <Int32>] [-ByID] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -46,8 +43,7 @@ The Set-JCUser function updates an existing JumpCloud user account. Common use c
 ### Example 1
 
 ```PowerShell
- Set-JCUser -Username cclemons -account_locked $false
-
+PS C:\> Set-JCUser -Username cclemons -account_locked $false
 ```
 
 This example unlocks the account for the user with username cclemons by setting the value of the property -account_locked to $false.
@@ -55,8 +51,7 @@ This example unlocks the account for the user with username cclemons by setting 
 ### Example 2
 
 ```PowerShell
- Set-JCUser -Username cclemons -account_locked $true -email 'clarence@clemons.com'
-
+PS C:\> Set-JCUser -Username cclemons -account_locked $true -email 'clarence@clemons.com'
 ```
 
 This example locks the account for user with username cclemons by setting the value of the property -account_locked to $true and also updates the email address for this user to 'clarence@clemons.com'.
@@ -64,8 +59,7 @@ This example locks the account for user with username cclemons by setting the va
 ### Example 3
 
 ```PowerShell
- Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
-
+PS C:\> Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
 ```
 
 This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a calculated property. The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
@@ -73,8 +67,7 @@ This example updates the domain on the email addresses associated with every use
 ### Example 4
 
 ```PowerShell
- Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -NumberOfCustomAttributes 1 -Attribute1_name 'Department' -Attribute1_value 'Sales'
-
+PS C:\> Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -NumberOfCustomAttributes 1 -Attribute1_name 'Department' -Attribute1_value 'Sales'
 ```
 
 This example either updates or adds the Custom Attribute 'name = Department, value  = Sales' to all JumpCloud Users in the JumpCloud User Group 'Sales'
@@ -82,8 +75,7 @@ This example either updates or adds the Custom Attribute 'name = Department, val
 ### Example 5
 
 ```PowerShell
- Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -RemoveAttribute Department
-
+PS C:\> Get-JCUserGroupMember -GroupName 'Sales' | Set-JCUser -RemoveAttribute Department
 ```
 
 This example removes the Custom Attribute with the name 'Department' from all JumpCloud Users in the JumpCloud User Group 'Sales'
@@ -150,9 +142,7 @@ The _id of the User which you want to modify.
 
 To find a JumpCloud UserID run the command:
 
-```PowerShell
- Get-JCUser | Select username, _id
-```
+PS C:\> Get-JCUser | Select username, _id
 
 The UserID will be the 24 character string populated for the _id field.
 
@@ -188,7 +178,7 @@ Accept wildcard characters: False
 
 ### -account_locked
 
-A boolean $true/$false value to unlock or lock a users JumpCloud account
+ unlock or lock a users JumpCloud account
 
 ```yaml
 Type: Boolean
@@ -380,7 +370,7 @@ Accept wildcard characters: False
 
 ### -unix_guid
 
-The unix_guid for the user. Note this value must be an number.
+The unix_guid for the user. Note this value must be a number.
 
 ```yaml
 Type: Int32
@@ -409,6 +399,24 @@ Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### -password_never_expires
+A boolean $true/$false value for enabling password_never_expires
+
+```yaml
+Type: Boolean
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
