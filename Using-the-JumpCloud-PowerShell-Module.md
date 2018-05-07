@@ -393,7 +393,7 @@ Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled 
 
 ```
 
-After setting 'enable_user_portal_multifactor' to $true for a user the user will be asked to configure MFA during their next login to the user console. After successfully setting up MFA the parameter 'totp_enabled' will display $true. This command shows all user accounts with 'enable_user_portal_multifactor'enabled who have not logged into the user portal to complete MFA configuration as 'totp_enabled' is false for their accounts.
+After setting 'enable_user_portal_multifactor' to $true for a user, the user will be sent an email invite with a link to configure their TOTP token. After successfully setting up the MFA token and completing a successful user portal login with this token the parameter 'totp_enabled' will display $true. This command shows all user accounts with 'enable_user_portal_multifactor'enabled who have not logged into the user portal to complete MFA configuration as 'totp_enabled' is false for their accounts.lse for their accounts.
 
 ```PowerShell
 
