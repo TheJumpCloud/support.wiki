@@ -336,7 +336,7 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 
 ```PowerShell
 
-   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
+   Get-JCUser | Select-Object *, @{Name= 'Attributes'; Expression = { [string]::join(“;”, ($_.attributes))}} -ExcludeProperty attributes | Export-Csv JCUserInformation.csv
 
 ```
 Uses the pipeline and a calucated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to CSV format.
