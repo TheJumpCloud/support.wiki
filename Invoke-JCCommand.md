@@ -6,8 +6,14 @@ Triggers a JumpCloud Command to run by calling the trigger associated with the C
 
 ## SYNTAX
 
-```PowerShell
-Invoke-JCCommand [-trigger] <String>
+### NoVariables (Default)
+```
+Invoke-JCCommand [-trigger] <String> [<CommonParameters>]
+```
+
+### Variables
+```
+Invoke-JCCommand [-trigger] <String> [-NumberOfVariables <Int32>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -19,7 +25,7 @@ In order to use the Invoke-JCCommand the target JumpCloud command must have the 
 ### Example 1
 
 ```PowerShell
- Invoke-JCCommand -trigger 'GetJCAgentLog'
+Invoke-JCCommand -trigger 'GetJCAgentLog'
 ```
 
 Runs the command with a trigger of 'GetJCAgentLog' on all associated systems associated with this JumpCloud command.
@@ -27,17 +33,23 @@ Runs the command with a trigger of 'GetJCAgentLog' on all associated systems ass
 ### Example 2
 
 ```PowerShell
- Get-JCCommand | Where-Object launchType -EQ 'trigger' | Invoke-JCCommand
-
+Invoke-JCCommand -trigger 'InstallApp' -NumberOfVariables 1 -Variable1_name 'URL' -Variable1_value 'www.pathtoinstallfile.com'
 ```
 
-Runs all JumpCloud commands that can be run by the Invoke-JCCommand by passing the -Trigger Parameter over the pipeline using Parameter Binding.
+Runs the command with a trigger of 'GetJCAgentLog' and passes the variable 'URL' with value 'www.pathtoinstallfile.com' to the JumpCloud command. 
 
 ### Example 3
 
 ```PowerShell
- Get-JCCommand | Where-Object trigger -Like '*NewMacInstall*' | Invoke-JCCommand
+Get-JCCommand | Where-Object launchType -EQ 'trigger' | Invoke-JCCommand
+```
 
+Runs all JumpCloud commands that can be run by the Invoke-JCCommand by passing the -Trigger Parameter over the pipeline using Parameter Binding.
+
+### Example 4
+
+```PowerShell
+Get-JCCommand | Where-Object trigger -Like '*NewMacInstall*' | Invoke-JCCommand
 ```
 
 Runs all JumpCloud commands with a trigger that matches the expression -like '*NewMacInstall*'. Use this Example to run multiple commands that have a common trigger naming convention.
@@ -51,9 +63,7 @@ During command configuration a 'Trigger Name' is required. The value of this tri
 
 To find all JumpCloud Command triggers run:
 
-```PowerShell
- Get-JCCommand | Where-Object launchType -EQ 'trigger'  | Select-Object name, trigger
-```
+PS C:\> Get-JCCommand | Where-Object launchType -EQ 'trigger'  | Select-Object name, trigger
 
 You can leverage the pipeline and Parameter Binding to populate the -trigger Parameter. This is shown in EXAMPLES 2 and 3.
 
@@ -69,14 +79,20 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-## INPUTS
+### -NumberOfVariables
+Denotes the number of variables you wish to send to the JumpCloud command. This parameter creates two dynamic parameters for each variable added. -Variable_1Name = the variable name -Variable1_Value = the value to pass. See EXAMPLE 2 above for full syntax. 
+```yaml
+Type: Int32
+Parameter Sets: Variables
+Aliases:
 
-### System.String
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
-## OUTPUTS
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
 
-### System.Object
-
-## NOTES
-
-## RELATED LINKS
