@@ -1,9 +1,3 @@
----
-external help file: JumpCloud-help.xml
-Module Name: JumpCloud
-online version:
-schema: 2.0.0
----
 
 # Get-JCUser
 
@@ -38,7 +32,7 @@ The Get-JCUser function returns all information describing a JumpCloud user. By 
 ### Example 1
 
 ```PowerShell
-PS C:\> Get-JCUser
+Get-JCUser
 ```
 
 Returns all JumpCloud Users and the information describing these users.
