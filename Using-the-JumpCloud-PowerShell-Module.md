@@ -311,48 +311,46 @@ Displays all properties of a JumpCloud user object
 
 ```PowerShell
 
- Get-JCUser | Select username, email
+Get-JCUser -returnProperties username, email 
 
 ```
 
-Uses the pipeline and the alias 'Select' for the command Select-Object to return the username and email for all JumpCloud users in an organization
+Uses the pipeline and the parameter '-returnProperties' to return the username and email for all JumpCloud users in an organization
 
 ```PowerShell
 
- Get-JCUser | ? Activated -EQ $false | select username, created
-
+Get-JCUser -activated $false -returnProperties username, created 
 ```
 
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive users and returns their usernames and the date they were created.
+Using the boolean parameter '-activated' with the search filter $false this search returns all inactive users and their usernames and the date they were created.
 
 ```PowerShell
 
-Get-JCUser | ? created -gt (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select username, created
-
+Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties username, created
 ```
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users who were created in the last 30 days.
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 30 days and only returns their username and created date using the '-returnProperties' parameter. 
 
 #### Exporting User Information To CSV
 
 ```PowerShell
 
-   Get-JCUser | Select-Object *, @{Name= 'Attributes'; Expression = { [string]::join(“;”, ($_.attributes))}} -ExcludeProperty attributes | Export-Csv JCUserInformation.csv
+   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
 
 ```
-Uses the pipeline and a calucated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to CSV format.
+Uses the pipeline and a calculated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to a CSV format.
 
 ```PowerShell
 
- Get-JCUser | ? created -GT (Get-Date).AddDays(-7).ToString('yyy-MM-ddTHH:MM:ss') | select username, created, email | Export-CSV NewUsers.csv
+Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-7) -returnProperties username, created, email | Export-Csv NewUsers.csv
 
 ```
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all users that were created within the last 7 days and exports their usernames, creation date, and email to the CSV file NewUsers.csv
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 7 days and exports their 'username', 'created date', and 'email' to the CSV 'NewUsers.csv'.
 
 #### Gathering User Password Expiration Information
 
 ```PowerShell
 
- Get-JCUser | Select username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
+Get-JCUser -returnProperties username, password_expiration_date, password_expired | Select-Object username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
 
 ```
 
@@ -360,36 +358,37 @@ Uses the pipeline and a calculated field to display both the password expiration
 
 ```PowerShell
 
- Get-JCUser | Select username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
+ Get-JCUser -returnProperties username, password_expiration_date, password_expired | Select-Object username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
 
 ```
 Uses the pipeline and a calculated field to display only users whose passwords will expire on a weekend. It is no fun when the CFO's password expires on a Sunday.
 
 ```PowerShell
 
- Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $true -and $_.totp_enabled -eq $false} | select username, created, totp_enabled
-
+Get-JCUser -enable_user_portal_multifactor $true -totp_enabled $false -returnProperties username, enable_user_portal_multifactor, totp_enabled
 ```
+
+Returns all JumpCloud users who have user_portal_multifactor enabled but who have not logged into the user console to complete the configuration (totp_enabled flips from $false to $true during a users first successful login to the userportal with MFA)
 
 #### Enabling 2FA For The User Portal
 
 ```PowerShell
 
- Get-JCUser | ? enable_user_portal_multifactor -EQ $false | select username, enable_user_portal_multifactor, created
+Get-JCUser -enable_user_portal_multifactor $false -returnProperties username, enable_user_portal_multifactor, created
 
 ```
 Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled for the users portal.
 
 ```PowerShell
 
- Get-JCUser | ? enable_user_portal_multifactor -EQ $false | Set-JCUser -enable_user_portal_multifactor $True
+Get-JCUser -enable_user_portal_multifactor $false | Set-JCUser -enable_user_portal_multifactor $True
 
 ```
 Uses the pipeline to filter for all JumpCloud users who do not have MFA enabled and then enables MFA for these users.
 
 ```PowerShell
 
- Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $False} | Select username, totp_enabled
+Get-JCUser -enable_user_portal_multifactor $true -totp_enabled $false -returnProperties username, enable_user_portal_multifactor, totp_enabled
 
 ```
 
@@ -397,7 +396,7 @@ After setting 'enable_user_portal_multifactor' to $true for a user, the user wil
 
 ```PowerShell
 
- Get-JCUser | ? {$_.enable_user_portal_multifactor -eq $True -and $_.totp_enabled -eq $True} | Select username, totp_enabled
+Get-JCUser -enable_user_portal_multifactor $true -totp_enabled $true -returnProperties username, enable_user_portal_multifactor, totp_enabled
 
 ```
 This command shows all users who have completed the MFA configuration for the user portal.
@@ -437,14 +436,14 @@ Locks user bobby.boy's account. Note this would not lock the user out from their
 
 ```PowerShell
 
- Get-JCUser | ? account_locked -EQ $true | Set-JCUser -account_locked $False         
+Get-JCUser -account_locked $true | Set-JCUser -account_locked $false
 
 ```
 Unlocks all JumpCloud user accounts that are in a locked state by first filtering for locked accounts and then unlocking each account.
 
 ```PowerShell
 
- Get-JCUser | ? password_expired -EQ $true | Set-JCUser -password (New-RandomPassword)       
+Get-JCUser -password_expired $true | Set-JCUser -password (New-RandomPassword)       
 
 ```
 If the password for a JumpCloud user account expires and the user account is bound to either Office365 or G-Suite using the JumpCloud directory sync then this account will be suspended within the associated directory. Because the account is suspended even if the end user has configured a recovery method like an alternate email or cell phone they will not be able to recover their email account because it is in a suspended state. This example is a proof of concept for how to solve for this by reenabling the linked email account by simply setting a random password for the account. The user could then regain access to their account through their recovery method and then reset their JumpCloud user account.  
@@ -477,7 +476,7 @@ It takes ~ 1 minute for every 100 user modifications.
 
 ```PowerShell
 
- Get-JCUser | select username | Export-CSV JCUsers.csv
+Get-JCUser -returnProperties username | Export-CSV JCUsers.csv
 
 ```
 
@@ -487,14 +486,10 @@ Example output:
 
 ```CSV
 
-"username"
-"bobby.boy"
-"buster.brown"
-"john.doe"
-"cool.dude"
-"cool.dudet"
-"jim.jones"
-"doug.mcmaster"
+"username","_id"
+"Cat.Dog","59f88d88c714906566697323"
+"Brew.Tanya","5a01d805fd267ba07f6b6a60"
+"Bro.Hondo","5a01d80669ea1a637ea6a856"
 
 ```
 
@@ -505,15 +500,13 @@ Example updated CSV file:
 ```CSV
 
 "username","value"
-"bobby.boy","Sales"
-"buster.brown","Sales"
-"john.doe","Marketing"
-"jim.jones","Tech"
-"doug.mcmaster","Tech"
+"Cat.Dog","Sales"
+"Brew.Tanya","Sales"
+"Bro.Hondo","Marketing"
 
 ```
 
-In this example I've removed the users 'cool.dude' and 'cool.dudet' who I do not want to modify. I've also added a column named 'Value' and populated this for each user. If I wanted to add an additional custom attribute to my users I would add an additional column named 'value2'. If I wanted to specify the custom attribute name I would add in an additional column named 'name' and populate this for each user.
+In this example I've added a column named 'Value' and populated this for each user. If I wanted to add an additional custom attribute to my users I would add an additional column named 'value2'. If I wanted to specify the custom attribute name I would add in an additional column named 'name' and populate this for each user.
 
 
 Next I'll import this information using 'ForEach-Object' and 'Import-CSV'
@@ -855,10 +848,10 @@ Displays all the properties of a JumpCloud system object
 
 ```PowerShell
 
- Get-JCSystem | Select hostname, displayName, _id
+Get-JCSystem -returnProperties hostname,displayName
 
 ```
-Uses the pipeline and the alias 'Select' for the command Select-Object to return the hostname, displayName, and _id for all JumpCloud systems in an organization
+Uses the parameter '-returnProperties' to return the hostname, displayName, and _id for all JumpCloud systems in an organization
 
 ```PowerShell
 
@@ -866,22 +859,21 @@ Uses the pipeline and the alias 'Select' for the command Select-Object to return
 
 ```
 
-Uses the piple and the command 'Group-Object' to group JumpCloud systems and provide a breakdown of systems by operating system and os version.
+Uses the pipeline and the command 'Group-Object' to group JumpCloud systems and provide a breakdown of systems by operating system and os version.
 
 ```PowerShell
 
- Get-JCSystem | ? Active -EQ $false | select hostName, _id, lastContact | Sort-object lastContact
-
+Get-JCSystem -active $true -returnProperties hostname, remoteIP
 ```
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all inactive systems and returns their hostname, SystemID, and last contact date sorted by last contact date.
+Uses the boolean search parameter '-active' to return all active JumpCloud systems and the parameter '-returnProperties' to return only the hostname and remoteIP address. 
 
 
 ```PowerShell
 
-Get-JCSystem | ? lastContact -lT (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select hostname, _id, lastContact
+Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties hostname, active
 
 ```
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that have not connected to JumpCloud in the last 30 days. This command could be easily modifyed to return all systems that had not connected in the last 100 days by changing 'AddDays(-30)' to 'AddDays(-100)'.
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and only returns the hostname and active properties using the '-returnProperties' parameter. 
 
 
 #### Exporting System Information to CSV
@@ -891,15 +883,15 @@ Uses the pipeline and the alias '?' for the command 'Where-Object' to return all
 Get-JCSystem | Select-Object *, @{Name='networkInterfaces1'; Expression={$_.networkInterfaces | ConvertTo-Json}} -ExcludeProperty networkInterfaces,connectionHistory,sshdParams | Export-Csv JCSystems.CSV
 
 ```
-Exports all JumpCloud system information to the CSV file JCSystems.CSV using a calculated proprety and the pipeline. A calculated expression is used to expand the property 'networkInterfaces' into a JSON format so it can export to CSV correctly.
+Exports all JumpCloud system information to the CSV file JCSystems.CSV using a calculated property and the pipeline. A calculated expression is used to expand the property 'networkInterfaces' into a JSON format so it can export to CSV correctly.
 
 ```PowerShell
 
- Get-JCSystem| ? created -GT (Get-Date).AddDays(-30).ToString('yyy-MM-ddTHH:MM:ss') | select hostName, _id, os, version | Export-CSV NewSystemsPast30.csv
+ Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties hostname, os, version | Export-CSV NewSystemsPast30.csv
 
 ```
 
-Uses the pipeline and the alias '?' for the command 'Where-Object' to return all JumpCloud systems that were created within the last 30 days and exports their hostName, systemID, operating system and os version to the CSV file NewSystemsPast30.csv
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and returns the hostname, os, and version properties using the '-returnProperties' parameter and then exports this information to the CSV file 'NewSystemsPast30.csv'
 
 #### Updating system displayName to match system hostName
 
@@ -923,10 +915,10 @@ Enables MFA login for the system with systemID '5l733u59c244f2yr0oc55ks9'
 
 ```PowerShell
 
- Get-JCSystem | ? os -like *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
+Get-JCSystem -os *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
 
 ```
-Gets all JumpCloud Mac systems and enables MFA login for them using the pipeline and the alias '?' for the command Where-Object.
+Gets all JumpCloud Mac systems and enables MFA login for them using the search filter '-os' which takes wildcard input.
 
 
 ####
@@ -975,7 +967,7 @@ Returns all JumpCloud system users on JumpCloud Mac systems
  Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
 
 ```
-Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv' using the pipeline and a caluclated expression that enumerates the object 'BindGroups' so it exports correctly.
+Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv' using the pipeline and a calculated expression that enumerates the object 'BindGroups' so it exports correctly.
 
 #### Adding System Users
 
@@ -1152,7 +1144,7 @@ Adds all JumpCloud systems who are members of the System Group 'Developers' to t
 
 ```PowerShell
 
- Get-JCSystem | ? active  -eq 'true' | Add-JCSystemGroupMember -GroupName ActiveSystems
+Get-JCSystem -active $true | Add-JCSystemGroupMember -GroupName ActiveSystems
 
 ```
 
