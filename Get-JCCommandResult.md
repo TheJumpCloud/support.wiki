@@ -8,7 +8,7 @@ Returns all JumpCloud Command Results within a JumpCloud tenant or a single Jump
 
 ### ReturnAll (Default)
 ```
-Get-JCCommandResult [-skip <Int32>] [-limit <Int32>] [<CommonParameters>]
+Get-JCCommandResult [-Skip <Int32>] [-Limit <Int32>] [<CommonParameters>]
 ```
 
 ### ByID
@@ -19,6 +19,11 @@ Get-JCCommandResult [-CommandResultID] <String> [-ByID] [<CommonParameters>]
 ### TotalCount
 ```
 Get-JCCommandResult [-TotalCount] [<CommonParameters>]
+```
+
+### MaxResults
+```
+Get-JCCommandResult [-Skip <Int32>] [-Limit <Int32>] [-MaxResults <Int32>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -77,6 +82,13 @@ PS C:\> Get-JCCommandResult -Skip 100
 
 Skips returning the first 100 command results and only returns the results after 100. Command results are sorted by execution time. 
 
+### Example 6
+
+```PowerShell
+PS C:\> Get-JCCommandResult -Skip 100 -MaxResults 10
+```
+
+Skips returning the first 100 command results and only returns the 10 results after  the first 100 results. Command results are sorted by execution time. 
 
 ## PARAMETERS
 
@@ -113,42 +125,56 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-### -limit
-How many command results to return in each API call.
-
-
-```yaml
-Type: Int32
-Parameter Sets: ReturnAll
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -skip
-The number of command results to skip over before returning results. 
-```yaml
-Type: Int32
-Parameter Sets: ReturnAll
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -TotalCount
 A switch parameter to only return the number of command results.
 
 ```yaml
 Type: SwitchParameter
 Parameter Sets: TotalCount
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Limit
+How many command results to return in each API call.
+
+
+```yaml
+Type: Int32
+Parameter Sets: ReturnAll, MaxResults
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MaxResults
+The maximum number of results to return. 
+```yaml
+Type: Int32
+Parameter Sets: MaxResults
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Skip
+The number of command results to skip over before returning results. 
+```yaml
+Type: Int32
+Parameter Sets: ReturnAll, MaxResults
 Aliases:
 
 Required: False
