@@ -38,6 +38,9 @@
 * [[Invoke JCCommand]]
 * [[Get JCCommandResult]]
 * [[Remove JCCommandResult]]
+* [[Get JCCommandTarget]]
+* [[Add JCCommandTarget]]
+* [[Remove JCCommandTarget]]
 
 *Group Functions*
 * [[Get JCGroup]]
@@ -51,3 +54,4 @@
 * [[Get JCSystemGroupMember]]
 * [[Add JCSystemGroupMember]]
 * [[Remove JCSystemGroupMember]]
+* [[Set-JCUserGroupLDAP]]
