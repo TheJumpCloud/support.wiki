@@ -58,6 +58,16 @@ Removes all JumpCloud Systems that have a lastContact date greater then 30 days.
 
 Removes all JumpCloud Systems that have a displayName like 'Server10'. A warning message will not be presented to confirm each operation.
 
+### Example 4
+
+```PowerShell
+Get-JCSystem -displayName System101 -returnProperties lastContact | Sort-Object lastContact -Descending | Select * -Skip 1 | Remove-JCSystem -force  
+```
+
+Removes all but the last system to contact JumpCloud with the display name 'System101'. This can be used to clean up duplicate systems that may have the same name by replacing 'System101' with the name of the system that contains duplicates. 
+
+         
+
 ## PARAMETERS
 
 ### -SystemID
