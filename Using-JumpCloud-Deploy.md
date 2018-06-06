@@ -1,16 +1,17 @@
 ## Using JumpCloud Deploy
 
-**JumpCloud Deploy is in beta.. Contact your JumpCloud account manager if you are interested in learning more**
+**JumpCloud Deploy is in beta... Contact your JumpCloud account manager if you are interested in learning more**
 
-JumpCloud Deploy (JCDeploy) is an GUI driven tool built in PowerShell that leverages the [JumpCloud REST API](https://docs.jumpcloud.com/) to interact with JumpCloud commands, command results, systems and system groups. By modifying JumpCloud system group membership JumpCloud admins can add JumpCloud systems to exiting JumpCloud policies.
+JumpCloud Deploy (JCDeploy) is an GUI driven tool built in PowerShell that leverages the [JumpCloud REST API](https://docs.jumpcloud.com/) to interact with JumpCloud commands, command results, systems, and system groups. 
 
-JCDeploy can be used to deploy JumpCloud commands to targeted systems, create and update existing JumpCloud system groups and command targets, and create detailed reports on JumpCloud command deployments.
+JCDeploy can be used to deploy JumpCloud commands to targeted systems, create and update existing JumpCloud system groups and command targets, and create detailed reports on JumpCloud command deployments. Additionally, by modifying JumpCloud system group membership, JumpCloud admins can add JumpCloud systems to exiting JumpCloud policies.
+
 
 JCDeploy includes a 'Smart System Group Tool' which allows admins to filter and locate specific systems based on criteria like operating system, JumpCloud agent install date, displayName, remoteIP, and more.
 
 Once systems are targeted in JCDeploy the targeted systems can be added to or removed from specific JumpCloud system groups or have JumpCloud commands send to them.
 
-Find a high level overview of JumpCloud Deploy and its main use cases in the diagram below.
+Find a high-level overview of JumpCloud Deploy and its main use cases in the diagram below.
 
 JumpCloud deploy is launched by calling the single command in the PowerShell module JCDeploy 'Invoke-JCDeploy'.
 
@@ -42,7 +43,7 @@ Admins select a command from within their command library to deploy to the targe
 
 If deploying the command admins can choose to schedule the command to run it in the future or run the command on demand.
 
-If run on demand admins will be presented with a post deployment menu where they can choose to build detailed deployment reports or delete the successful deployment.
+If run on demand admins will be presented with a post-deployment menu where they can choose to build detailed deployment reports or delete the successful deployment.
 
 Deployments are created as JumpCloud commands and named 'JCDeploy_date: Target Command Name'.
 
@@ -56,7 +57,7 @@ Detailed reports contain both command results exitCodes and command result outpu
 
 Admins can search for past deployments run outside of JCDeploy using the name of the JumpCloud commands.
 
-Alternatively JumpCloud admins can specifically target and generate reports on deployments run in the past by entering the JumpCloud command trigger into the input field
+Alternatively, JumpCloud admins can specifically target and generate reports on deployments run in the past by entering the JumpCloud command trigger into the input field
 
 ```PowerShell
 ====== New Deployment Report =========== 
@@ -71,7 +72,7 @@ Once admins have located the command results they then decide if they want a det
 
 Detailed reports contain both exitCodes and command result output when basic reports only contain command result exitCodes.
 
-Note detailed reports can be time consuming as an API call must be completed for each result to locate the command result output.
+Note detailed reports can be time-consuming as an API call must be completed for each result to locate the command result output.
 
 Command result output is also limited to 1MB in size per command result. 
 
@@ -106,7 +107,7 @@ After a target list has been created admins are then presented with a list of op
 
 Admins are presented with a loading screen after making their selection. 
 
-Note large system group modifications can be time consuming as an API call must be completed for each system group modification.
+Note large system group modifications can be time-consuming as an API call must be completed for each system group modification.
 
 Admins are presented with a progress bar when making modifications.
 
@@ -142,7 +143,7 @@ If this search was run it would return all the 'Windows' systems within the orga
 
 Admins can add search criteria by selecting the search item to add from the 'Search Fields' numbered list and populating the requested information.
 
-For the fields **os, displayName, remoteIP, and version** the wild card character '*' can be used at the beginning or end of the search.
+For the fields **os, displayName, remoteIP, and version** the wildcard character '*' can be used at the beginning or end of the search.
 
 ```PowerShell
 ============ Current Search ============
@@ -221,7 +222,7 @@ Enter N to cancel and return to system search
 Enter Y or N: 
 ```
 
-If a search yields results admins can choose to add the systems to current target list.
+If a search yield results admins can choose to add the systems to the current target list.
 
 ```
 Do you want to add any additional systems to the target list?
