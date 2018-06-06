@@ -32,6 +32,7 @@ After selecting a deployment type admins then select the target systems for the 
 Options include:
 
 - System Search
+  - [Using the System Search Utility](https://github.com/TheJumpCloud/support/wiki/Using-JumpCloud-Deploy/_edit#using-the-system-search-utility)
 - Existing JumpCloud System Groups
 - Target Systems CSV File
 
@@ -84,7 +85,7 @@ After selecting MAIN MENU Option 3 admins are presented with the System Search t
 
 This tool can be used to generate a target list of systems that match certain criteria.
 
-See [Using the System Search Utility]()
+See [Using the System Search Utility](https://github.com/TheJumpCloud/support/wiki/Using-JumpCloud-Deploy/_edit#using-the-system-search-utility)
 
 After a target list has been created admins are then presented with a list of options.
 
