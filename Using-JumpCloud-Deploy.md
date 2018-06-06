@@ -1,6 +1,6 @@
 ## Using JumpCloud Deploy
 
-** JumpCloud Deploy is in beta.. Contact your JumpCloud account manager if you are interested in learning more**
+**JumpCloud Deploy is in beta.. Contact your JumpCloud account manager if you are interested in learning more**
 
 JumpCloud Deploy (JCDeploy) is an GUI driven tool built in PowerShell that leverages the [JumpCloud REST API](https://docs.jumpcloud.com/) to interact with JumpCloud commands, command results, systems and system groups. By modifying JumpCloud system group membership JumpCloud admins can add JumpCloud systems to exiting JumpCloud policies.
 
