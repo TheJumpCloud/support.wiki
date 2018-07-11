@@ -141,7 +141,8 @@ This command will save all JumpCloud user groups and the group members to a CSV 
 
 JumpCloud system group membership can be queried using the JumpCloud PowerShell module command [Get-JCSystemGroupMember](https://github.com/TheJumpCloud/support/wiki/Get-JCSystemGroupMember)
 
-
-Get-JCGroup -Type System | Get-JCSystemGroupMember | Export-CSV -Path "JumpCloudSystemGroupMembers_$(Get-Date -Format MMddyyyy).CSV" -NoTypeInformation 
+```PowerShell
+Get-JCGroup -Type System | Get-JCSystemGroupMember | Export-CSV -Path "JumpCloudSystemGroupMembers_$(Get-Date -Format MMddyyyy).CSV" -NoTypeInformation
+``` 
 
 This command will save all JumpCloud system groups and the group members to a CSV file named JumpCloudSystemGroupMember_CurrentDate.CSV created within the directory where the command is run.
