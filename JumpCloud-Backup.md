@@ -22,7 +22,7 @@ For example, this example would only backup users and user groups
 Invoke-JCBackup -Users -UserGroups 
 ```
 
-Find more information on how the [linked scripted](https://github.com/TheJumpCloud/support/blob/master/scripts/windows/JumpCloudCSVBackup.ps1) works in the following information which breaks down each of the PowerShell command used to back up items in the backup script.
+Find more information on how the [linked script](https://github.com/TheJumpCloud/support/blob/master/scripts/windows/JumpCloudCSVBackup.ps1) works with the following information which breaks down and explains each of the PowerShell commands used to back up items in the backup script.
 
 ### Backing up JumpCloud User Information
 
