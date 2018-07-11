@@ -1,14 +1,30 @@
 # Backing up JumpCloud Directory Information to CSV
 
-All JumpCloud Directory information can be accessed via the [JumpCloud API](https://docs.jumpcloud.com). The JumpCloud PowerShell module is a wrapper for this API that can be used to access JumpCloud Directory information not readily available within the JumpCloud Admin console. Admins can use the native PowerShell command "Export-CSV" to easily generate backup reports from the results generated from commands within the JumpCloud PowerShell module. Find copy and pastable examples for backing up JumpCloud User, System, and Group information to CSV files below. 
+All JumpCloud Directory information can be accessed via the [JumpCloud API](https://docs.jumpcloud.com). The JumpCloud PowerShell module is a wrapper for this API that can be used to access JumpCloud Directory information not readily available within the JumpCloud Admin console. Admins can use the native PowerShell command "Export-CSV" to easily generate backup reports from the results generated from commands within the JumpCloud PowerShell module.
 
 [This script](https://github.com/TheJumpCloud/support/blob/master/scripts/windows/JumpCloudCSVBackup.ps1) uses commands within the JumpCloud PowerShell module to export user, system user, system, system group, and user group information to CSV files.
 
 Need to install the JumpCloud PowerShell module? The module can be installed on Mac, Windows, and Linux in a [few quick steps](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module). 
 
-Find more information on how the linked scripted above works with the below information which breaks down the PowerShell command used to back up each item in the [backup script](https://github.com/TheJumpCloud/support/blob/master/scripts/windows/JumpCloudCSVBackup.ps1).
+By default the script will backup all users, system users, systems, user groups, system groups to seperate CSV files.
 
-## Backing up JumpCloud User Information
+If you wish to only back up specific items at the bottom of the script you will see this line
+
+```
+Invoke-JCBackup -Users -SystemUsers -Systems -UserGroups -SystemGroups
+```
+
+To remove an item from being backed up simply remove the parameter(s)
+
+For example, this example would only backup users and user groups
+
+```
+Invoke-JCBackup -Users -UserGroups 
+```
+
+Find more information on how the linked scripted works in the following information which breaks down each of the PowerShell command used to back up items in the [backup script](https://github.com/TheJumpCloud/support/blob/master/scripts/windows/JumpCloudCSVBackup.ps1).
+
+### Backing up JumpCloud User Information
 
 JumpCloud user information can be queried using the JumpCloud PowerShell module command [Get-JCUser](https://github.com/TheJumpCloud/support/wiki/Get-JCUser)
 
@@ -42,7 +58,7 @@ This means that if the objects are not expanded before exporting to CSV they wil
 
 To account for this find the below example which expands each nested object using PowerShell calculated properties and converts the objects to the JSON format. 
 
-**Note** the back tick '`' escape character is used to break this command into multiple lines for readability. 
+**Note** the backtick '`' escape character is used to break this command into multiple lines for readability. 
 
 ```PowerShell
 
@@ -57,7 +73,7 @@ Get-JCUser | Select-Object * , `
 
 This command will gather and format all JumpCloud user information and export it to a CSV file named JumpCloudUsers_CurrentDate.CSV created within the directory where the command is run. If you wish to exclude certain user properties you can append the '-ExcludeProperty' list with the properties you wish to exclude. 
 
-## Backing up JumpCloud System User Information
+### Backing up JumpCloud System User Information
 
 JumpCloud system user associations can be queried using the JumpCloud PowerShell module command [Get-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Get-JCUser)
 
@@ -78,7 +94,7 @@ Get-JCSystem | Get-JCSystemUser | Select-Object -Property * , @{Name = 'BindGrou
 ```
 This command will gather and format all JumpCloud system user associations and export them to a CSV file named JumpCloudSystemUsers_CurrentDate.CSV created within the directory where the command is run. 
 
-## Backing up JumpCloud System Information
+### Backing up JumpCloud System Information
 
 JumpCloud system information can be queried using the JumpCloud PowerShell module command [Get-JCSystem](https://github.com/TheJumpCloud/support/wiki/Get-JCSystemUser)
 
@@ -111,7 +127,7 @@ Get-JCSystem | Select-Object *, `
 This command will gather and format all JumpCloud system information and export it to a CSV file named JumpCloudSystems_CurrentDate.CSV created within the directory where the command is run. If you wish to exclude certain system properties you can append the '-ExcludeProperty' list with the properties you wish to exclude. 
 
 
-## Backing up JumpCloud User Groups
+### Backing up JumpCloud User Groups
 
 JumpCloud user group membership can be queried using the JumpCloud PowerShell module command [Get-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Get-JCUserGroupMember)
 
@@ -121,7 +137,7 @@ Get-JCGroup -Type User | Get-JCUserGroupMember | Export-CSV -Path "JumpCloudUser
 ```
 This command will save all JumpCloud user groups and the group members to a CSV file named JumpCloudUserGroupMember_CurrentDate.CSV created within the directory where the command is run.
 
-## Backing up JumpCloud System Groups
+### Backing up JumpCloud System Groups
 
 JumpCloud system group membership can be queried using the JumpCloud PowerShell module command [Get-JCSystemGroupMember](https://github.com/TheJumpCloud/support/wiki/Get-JCSystemGroupMember)
 
