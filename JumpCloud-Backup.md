@@ -6,7 +6,7 @@ All JumpCloud Directory information can be accessed via the [JumpCloud API](http
 
 Need to install the JumpCloud PowerShell module? The module can be installed on Mac, Windows, and Linux in a [few quick steps](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module). 
 
-By default the script will backup all users, system users, systems, user groups, system groups to seperate CSV files.
+By default the script will backup all users, system users, systems, user groups, system groups to separate CSV files.
 
 If you wish to only back up specific items at the bottom of the script you will see this line
 
