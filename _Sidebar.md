@@ -12,9 +12,10 @@
 *Connecting to JumpCloud* 
 * [[ Connect JCOnline]]
 
-*Importing Users*
+*Import and Backup*
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
+* [[Get JCBackup ]]
 
 *User Functions*
 * [[New JCUser]]
