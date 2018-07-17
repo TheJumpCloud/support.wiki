@@ -4,7 +4,6 @@
 - See the module in action for Importing Users from a CSV file with our [Basic Import](https://youtu.be/WSE5_uGYcIc) and [Advanced Import](https://youtu.be/L2hP-XtUJH8) YouTube tutorials
 - [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
 
-
 ### JumpCloud PowerShell Commands Example Library
 
 | Users  |  Groups  |   Systems and System Users | Commands and Command Results |
@@ -334,10 +333,12 @@ Uses the parameter '-filterDateProperty' which creates the two dynamic parameter
 
 ```PowerShell
 
-   Get-JCUser |  Select-Object *, @{Name= 'Attributes'; Expression = {$_.Attributes}} -ExcludeProperty Attributes, ssh_keys | Export-Csv JCUserInformation.csv
+Get-JCBackup -Users
 
 ```
-Uses the pipeline and a calculated field to export all JumpClod user information to the CSV file 'JCUserInformation.csv' excluding any SSH keys. A calculated field is used to enumerate the Attributes object so it can be exported to a CSV format.
+
+Backs up JumpCloud user information to CSV. A CSV backup file containing all user information will be created within the current working directory when this command is run.
+
 
 ```PowerShell
 
@@ -783,12 +784,11 @@ First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the gro
 
 ```PowerShell
 
-Get-JCGroup -Type User | Get-JCUserGroupMember | Export-Csv JCUserGroupMembers.csv
-
+Get-JCBackup -UserGroups
 
 ```
-This command will export all JumpCloud User Groups and User Group members to the CSV file 'JCUserGroupMembers.csv'
 
+Backs up JumpCloud user group membership to CSV. A CSV backup file containing all user group information will be created within the current working directory when this command is run.
 
 ```PowerShell
 
@@ -799,10 +799,12 @@ This command will export a single JumpCloud group membership to a CSV file. In t
 
 ```PowerShell
 
-Get-JCGroup -Type System | Get-JCSystemGroupMember | Export-Csv JCSystemGroupMembers.csv
+Get-JCBackup -SystemGroups
 
 ```
-This command will export all JumpCloud System Groups and System Group members to the CSV file 'JCSystemGroupMembers.csv'
+
+Backs up JumpCloud system group membership to CSV. A CSV backup file containing all system group information will be created within the current working directory when this command is run.
+
 
 ```PowerShell
 
@@ -880,10 +882,11 @@ Uses the parameter '-filterDateProperty' which creates the two dynamic parameter
 
 ```PowerShell
 
-Get-JCSystem | Select-Object *, @{Name='networkInterfaces1'; Expression={$_.networkInterfaces | ConvertTo-Json}} -ExcludeProperty networkInterfaces,connectionHistory,sshdParams | Export-Csv JCSystems.CSV
+Get-JCBackup -Systems
 
 ```
-Exports all JumpCloud system information to the CSV file JCSystems.CSV using a calculated property and the pipeline. A calculated expression is used to expand the property 'networkInterfaces' into a JSON format so it can export to CSV correctly.
+
+Backs up JumpCloud system information to CSV. A CSV backup file containing all system information will be created within the current working directory when this command is run.
 
 ```PowerShell
 
@@ -964,10 +967,11 @@ Returns all JumpCloud system users on JumpCloud Mac systems
 
 ```PowerShell
 
- Get-JCsystem | Get-JCsystemUser | Select displayName, hostname, systemID, username, administrator, directbind, @{Name= 'BindGroups'; Expression = {$_.BindGroups}} | Export-Csv SystemUsers.csv
+Get-JCBackup -SystemUsers
 
 ```
-Exports all JumpCloud  system user information to the CSV file 'SystemUsers.csv' using the pipeline and a calculated expression that enumerates the object 'BindGroups' so it exports correctly.
+
+Backs up JumpCloud system user information to CSV. A CSV backup file containing all system user information will be created within the current working directory when this command is run.
 
 #### Adding System Users
 
