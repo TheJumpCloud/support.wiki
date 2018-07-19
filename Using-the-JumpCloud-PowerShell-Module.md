@@ -451,6 +451,43 @@ If the password for a JumpCloud user account expires and the user account is bou
 
 The command 'New-RandomPassword' can be found within the module [RandomUser](https://www.powershellgallery.com/packages/RandomUser)
 
+#### Updating JumpCloud User Passwords in bulk using a CSV file
+
+#### Step 1: Create the CSV feil
+
+Create a CSV file with a two column headings *Username* and *Password*
+
+Then fill out the columns with an entry for each user to update. **Note usernames are case sensitive** 
+
+*Pro tip* user the follwing command to export all JumpCloud usernames to CSV. 
+
+```
+Get-JCUser -returnProperties username | Export-CSV JumpCloudUsers.csv
+```
+
+Example contents for a CSV file named *passwordupdate.csv*:
+
+```csv
+username,Password
+jcuser.one,Oneoneone1!
+jcuser.two,Twotwotwo2!
+jcuser.three,Threethreethree3!
+```
+
+#### Step 2: Import the CSV
+
+Example using the above file *passwordupdate.csv* to update three JumpCloud users passwords:
+
+*Be sure you provide the full file path to the CSV file or are within the directory of the file in your terminal when you attempt to run the below commands.*
+
+```PowerShell
+
+ Import-CSV ./passwordupdate.csv | Set-JCUser
+```
+
+This example takes the above file *passwordupdate.csv* as input for the command Set-JCUser and updates each users password in the CSV file.
+
+
 #### Adding and Modifying Custom Attributes
 
 ```PowerShell
