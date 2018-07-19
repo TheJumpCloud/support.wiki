@@ -482,7 +482,7 @@ Example using the above file *passwordupdate.csv* to update three JumpCloud user
 
 ```PowerShell
 
- Import-CSV ./passwordupdate.csv | Set-JCUser
+ Import-CSV ./passwordupdate.csv | % {Set-JCUser -username $_.username -password $_.password}
 ```
 
 This example takes the above file *passwordupdate.csv* as input for the command Set-JCUser and updates each users password in the CSV file.
