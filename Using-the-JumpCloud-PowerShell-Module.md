@@ -453,7 +453,7 @@ The command 'New-RandomPassword' can be found within the module [RandomUser](htt
 
 #### Updating JumpCloud User Passwords in bulk using a CSV file
 
-#### Step 1: Create the CSV feil
+#### Step 1: Create the CSV file
 
 Create a CSV file with a two column headings *Username* and *Password*
 
