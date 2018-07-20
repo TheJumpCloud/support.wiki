@@ -41,8 +41,6 @@ Set-ExecutionPolicy RemoteSigned
 
 **If you are on Mac or Linux** follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
 
-If you wish to install PowerShell via the command line find steps for competing this on Mac using Homebrew [here](https://github.com/PowerShell/PowerShell/blob/master/docs/installation/linux.md#macos-1012).
-
 Once PowerShell is installed PowerShell can be accessed within the terminal application on Mac or Linux system by typing: **pwsh**
 
 ```PowerShell
