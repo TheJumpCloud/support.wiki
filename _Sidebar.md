@@ -9,13 +9,16 @@
 
 ## Command Reference
 
-*Connecting to JumpCloud* 
+*Authentication*
 * [[ Connect JCOnline]]
+* [[Get JCOrganization]]
+* [[Set-JCOrganization]]
 
 *Import and Backup*
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
 * [[Get JCBackup ]]
+* [[Send JCPasswordReset]]
 
 *User Functions*
 * [[New JCUser]]
