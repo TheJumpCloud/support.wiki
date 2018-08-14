@@ -37,10 +37,13 @@
 
 *Command Functions*
 * [[New JCCommand]]
+* [[Get JCCommand]]
 * [[Import JCCommand]]
 * [[Remove JCCommand]]
 * [[Get JCCommand]]
 * [[Invoke JCCommand]]
+* [[New JCDeploymentTemplate]]
+* [[Invoke JCDeployment]]
 * [[Get JCCommandResult]]
 * [[Remove JCCommandResult]]
 * [[Get JCCommandTarget]]
