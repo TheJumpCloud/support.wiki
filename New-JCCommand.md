@@ -68,8 +68,7 @@ The launch type for the new command. The default is manual.
 Type: String
 Parameter Sets: (All)
 Aliases:
-Accepted values: trigger, manual, repeated, one-time
-
+Accepted values: trigger, manual
 Required: False
 Position: 3
 Default value: None
@@ -126,18 +125,4 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable.
-For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
-
-## INPUTS
-
-### System.String
-
-
-## OUTPUTS
-
-### System.Object
-
-## NOTES
-
-## RELATED LINKS
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
