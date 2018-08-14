@@ -40,7 +40,7 @@
 * [[Get JCCommand]]
 * [[Import JCCommand]]
 * [[Remove JCCommand]]
-* [[Get JCCommand]]
+* [[Set JCCommand]]
 * [[Invoke JCCommand]]
 * [[New JCDeploymentTemplate]]
 * [[Invoke JCDeployment]]
