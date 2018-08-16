@@ -17,7 +17,7 @@
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)                                | [Adding Systems To Groups](#adding-systems-to-groups)                                                                                 | [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)                                                                                       |                                                                                                       |
 | [Exporting User Information To CSV](#exporting-user-information-to-csv)                           | [Removing System From Groups](#removing-system-from-groups)                                                                           | [Exporting System Information to CSV](#exporting-system-information-to-csv)                                                                                                                       |                                                                                                       |
 | [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)             | [Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)            | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups) |                                                                                                       |
-|                                                                                                   | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       |                                                                                                                                                                                                   |
+|                                                                                                   | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       | [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)                                                                                     |
 |                                                                                                   | [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file) |                                                                                                                                                                                                   |
 |                                                                                                   | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     |                                                                                                                                                                                                   |
 
@@ -1576,3 +1576,39 @@ Get-JCUser -activated $false -filterDateProperty created -dateFilter after -date
 ```
 
 Sends an activation email to all JumpCloud users who are in an inactive state and were created in the last seven days. Users that are inactive have not yet set their JumpCloud user passwords.
+
+#### Modifying JumpCloud Systems In Bulk Using a CSV File
+
+#### Step 1: Create the CSV
+
+The commands [Set-JCSystem](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem) has one mandatory parameter 'SystemID' and five optional parameters. Locate the name of the parameter you wish to modify in the [Set-JCSystem parameter documentation](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem#parameters).
+
+Create a CSV file that has a column named SystemID and columns for the parameters you wish to modify in bulk.
+
+For this example we will update the displayName parameter. 
+
+Then fill out the columns with an entry for each JumpCloud system you wish to modify and input a value for the parameter being modified.
+
+Example contents for a CSV file named *systemupdate.csv*:
+
+```csv
+SystemID, displayName
+69dbdbe7f940954c24cea846, bobs.system
+5a4969e671ce91367a22c4c4, bruce.system
+5b194a5c86d0293dbee0ee07, mary.system
+```
+
+#### Step 2: Import the CSV
+
+In PowerShell navigate to the location of the CSV file (using cd "path to csv")  and pipe "Import-CSV -path "csvname" into the Set-JCSystem command.
+
+Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
+
+Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html). 
+
+Example using above file *systemupdate.csv* and the command [Set-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
+
+```PowerShell
+Import-Csv -Path ./systemupdate.csv | % {Set-JCSystem -SystemID $_.SystemID -displayName $_.DisplayName}
+
+```
