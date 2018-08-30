@@ -7,7 +7,7 @@
 ### JumpCloud PowerShell Commands Example Library
 
 | Users                                                                                             | Groups                                                                                                                                | Systems and System Users                                                                                                                                                                          | Commands and Command Results                                                                          |
-|:--------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------|
+| :------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
 | [Querying User Information](#querying-user-information)                                           | [Querying User Groups](#querying-user-groups)                                                                                         | [Querying System Information](#querying-system-information)                                                                                                                                       | [Importing JumpCloud Commands](#importing-jumpcloud-commands)                                         |
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information) | [Creating User Groups](#creating-user-groups)                                                                                         | [Enabling systems for MFA login](#enabling-systems-for-mfa-login)                                                                                                                                 | [Invoking JumpCloud Commands](#invoking-jumpcloud-commands)                                           |
 | [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)                             | [Adding Users To Groups](#adding-users-to-groups)                                                                                     | [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)                                                                                     | [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)                             |
@@ -19,7 +19,7 @@
 | [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)             | [Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)            | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups) |                                                                                                       |
 |                                                                                                   | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       | [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)                                                                                     |                                                                                                       |
 |                                                                                                   | [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file) | [Adding or Removing JumpCloud User System Bindings In Bulk Using a CSV File](#adding-or-removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)                                         |                                                                                                       |
-|                                                                                                   | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     |                                                                                                                                                                                                   |                                                                                                       |
+|                                                                                                   | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     | [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)                                                                                                       |                                                                                                       |
 
 ### Jump To
 - [Examples for Managing Users](#managing-jumpcloud-users)
@@ -1688,3 +1688,37 @@ Example using above file *systemusers.csv.csv* and the command [Remove-JCSystemU
 ```PowerShell
 Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -SystemID $_.SystemID -force}  
 ```
+
+#### Reporting on and Removing Duplicate Systems
+
+```PowerShell
+Get-JCSystem | Group-object serialNumber
+```
+This will display all JumpCloud systems grouped by serialNumber. Any entry with a count greater then 1 contains an duplicate.
+
+```PowerShell
+Get-JCSystem | Group-object serialNumber | Where-Object Count -GT 1 
+```
+This will only display JumpCloud systems that have duplicate entries.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id | Format-Table }
+```
+This example will show the details of all duplicate systems.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -First 1}
+```
+This example will show the systems that have duplicate entries but only reveal the system that has checked in most recently. This would be the system to not remove and preserve when doing duplicate clean ups.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1}
+```
+This example will show all the duplicate systems that should be cleaned up or deleted. The system that has checked in most recently is skipped in this output.
+
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1 | Remove-JCSystem -force} 
+```
+**BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
+
