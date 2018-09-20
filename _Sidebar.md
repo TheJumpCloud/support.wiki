@@ -17,6 +17,7 @@
 *Import and Backup*
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
+* [[Update JCUsersFromCSV]]
 * [[Get JCBackup ]]
 * [[Send JCPasswordReset]]
 
