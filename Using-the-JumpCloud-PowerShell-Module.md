@@ -17,7 +17,7 @@
 | [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)                                | [Adding Systems To Groups](#adding-systems-to-groups)                                                                                 | [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)                                                                                       |                                                                                                       |
 | [Exporting User Information To CSV](#exporting-user-information-to-csv)                           | [Removing System From Groups](#removing-system-from-groups)                                                                           | [Exporting System Information to CSV](#exporting-system-information-to-csv)                                                                                                                       |                                                                                                       |
 | [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)             | [Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)            | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups) |                                                                                                       |
-|                                                                                                   | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       | [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)                                                                                     |                                                                                                       |
+| [Report On Users Password Set Date](#report-on-users-password-set-date)                           | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       | [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)                                                                                     |                                                                                                       |
 |                                                                                                   | [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file) | [Adding or Removing JumpCloud User System Bindings In Bulk Using a CSV File](#adding-or-removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)                                         |                                                                                                       |
 |                                                                                                   | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     | [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)                                                                                                       |                                                                                                       |
 
@@ -1722,3 +1722,33 @@ Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {
 ```
 **BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
 
+#### Report On Users Password Set Date
+
+The below examples are only applicable for orgs that have a default password expiration date set and enforced. To enable this login to the JumpCloud admin console and navigate to the "Settings" and "Security" tab. Under the header "Password Aging" on the "Settings/Security" tab check the box and enter a value in the field for "Password expires after ' ' days" and then save the settings page.
+
+By setting a value for this field each JumpCloud user object will have a new field "password_expiration_date".
+
+Until this value is set this field will not be present on user objects over the JumpCloud API.
+
+You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enfore the expiration policy for your users.
+
+The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with exiting passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
+
+By default all JumpCloud console dates are set in UTC.
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {(Get-Date($_.password_expiration_date)).AddDays(-90)}} | Sort-Object password_set_date -Descending
+```
+This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days. Update  "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45).
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending
+```
+
+This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours. Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending | Export-Csv "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv"
+```
+
+This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
