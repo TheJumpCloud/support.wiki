@@ -639,7 +639,7 @@ Accept wildcard characters: False
 ```
 
 ### -jobTitle
-Specifies the user's home number. The LDAP displayName of this property is title.
+Specifies the user's job title. The LDAP displayName of this property is title.
 
 ```yaml
 Type: String
