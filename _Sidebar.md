@@ -21,6 +21,13 @@
 * [[Get JCBackup ]]
 * [[Send JCPasswordReset]]
 
+*RADIUS Reply Attributes*
+* [[Add JCRadiusReplyAttribute]]
+* [[Get JCRadiusReplyAttribute]]
+* [[Update JCUsersFromCSV]]
+* [[Set JCRadiusReplyAttribute]]
+* [[Remove JCRadiusReplyAttribute]]
+
 *User Functions*
 * [[New JCUser]]
 * [[Get JCUser]]
