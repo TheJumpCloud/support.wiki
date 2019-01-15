@@ -200,7 +200,7 @@ To use this function load it into the memory of a PowerShell terminal and then c
 
 ## Updating Users With Duplicate UID and GUID Values
 
-Three functions must be loaded into the memory of a PowerShell terminal.
+Three functions must be loaded into the memory of a PowerShell terminal to complete this process. Find the three functions to load below.
 
 1. [Find-DupUIDandGUIDUsersToUpdate](#finding-users-to-update-with-duplicate-uid-and-guid-values)
 2. [Find-AvailableUIDandGUIDValues](#finding-available-uid-and-guid-values-to-use-to-update-duplicate-users)
