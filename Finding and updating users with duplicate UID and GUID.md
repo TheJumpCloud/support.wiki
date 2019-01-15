@@ -1,16 +1,13 @@
-# Finding and updating users with duplicate UID and GUID using the JumpCloud PowerShell module
-
 To use these functions the JumpCloud PowerShell module must be installed.
 
 [Find steps to install this module here.](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module).
 
 Table of Contents:
-- [Finding and updating users with duplicate UID and GUID using the JumpCloud PowerShell module](#finding-and-updating-users-with-duplicate-uid-and-guid-using-the-jumpcloud-powershell-module)
-  - [Finding Duplicate UID and GUID values](#finding-duplicate-uid-and-guid-values)
-  - [Finding Users With Duplicate UID and GUID values](#finding-users-with-duplicate-uid-and-guid-values)
-  - [Finding Users To Update With Duplicate UID and GUID Values](#finding-users-to-update-with-duplicate-uid-and-guid-values)
-  - [Finding Available UID and GUID Values To Use To Update Duplicate Users](#finding-available-uid-and-guid-values-to-use-to-update-duplicate-users)
-  - [Updating Users With Duplicate UID and GUID Values](#updating-users-with-duplicate-uid-and-guid-values)
+- [Finding Duplicate UID and GUID values](#finding-duplicate-uid-and-guid-values)
+- [Finding Users With Duplicate UID and GUID values](#finding-users-with-duplicate-uid-and-guid-values)
+- [Finding Users To Update With Duplicate UID and GUID Values](#finding-users-to-update-with-duplicate-uid-and-guid-values)
+- [Finding Available UID and GUID Values To Use To Update Duplicate Users](#finding-available-uid-and-guid-values-to-use-to-update-duplicate-users)
+- [Updating Users With Duplicate UID and GUID Values](#updating-users-with-duplicate-uid-and-guid-values)
 
 ## Finding Duplicate UID and GUID values
 
