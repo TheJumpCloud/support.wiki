@@ -1,4 +1,3 @@
-
 # Remove-JCUser
 
 ## SYNOPSIS
@@ -7,16 +6,14 @@ Removes a JumpCloud User
 
 ## SYNTAX
 
-### warn (Default)
-
-```PowerShell
-Remove-JCUser -Username <String> [-UserID <String>] [-ByID]
+### Username (Default)
+```
+Remove-JCUser -Username <String> [-force] [<CommonParameters>]
 ```
 
-### force
-
-```PowerShell
-Remove-JCUser [-Username <String>] [-UserID <String>] [-force] [-ByID]
+### UserID
+```
+Remove-JCUser -UserID <String> [-ByID] [-force] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -28,7 +25,7 @@ The Remove-JCUser function will remove a JumpCloud user from the JumpCloud organ
 ### Example 1
 
 ```PowerShell
- Remove-JCUser cclemons
+PS C:\> Remove-JCUser cclemons
 ```
 
 Removes the JumpCloud User with Username 'cclemons'. A warning message will be presented to confirm this operation.
@@ -36,7 +33,7 @@ Removes the JumpCloud User with Username 'cclemons'. A warning message will be p
 ### Example 2
 
 ```PowerShell
- Remove-JCUser cclemons -Force
+PS C:\> Remove-JCUser cclemons -Force
 ```
 
 Removes the JumpCloud User with Username 'cclemons' using the -Force Parameter. A warning message will not be presented to confirm this operation.
@@ -49,7 +46,7 @@ Use the -ByID parameter when the UserID is passed over the pipeline to the Remov
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: UserID
 Aliases:
 
 Required: False
@@ -65,9 +62,9 @@ The _id of the User which you want to delete.
 
 To find a JumpCloud UserID run the command:
 
-```PowerShell
- Get-JCUser | Select username, _id
-```
+
+
+PS C:\> Get-JCUser | Select username, _id
 
 The UserID will be the 24 character string populated for the _id field.
 
@@ -75,10 +72,10 @@ UserID has an Alias of _id. This means you can leverage the PowerShell pipeline 
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: UserID
 Aliases: _id
 
-Required: False
+Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByPropertyName)
@@ -91,22 +88,10 @@ The Username of the JumpCloud user you wish to remove.
 
 ```yaml
 Type: String
-Parameter Sets: warn
+Parameter Sets: Username
 Aliases:
 
 Required: True
-Position: Named
-Default value: None
-Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
-```
-
-```yaml
-Type: String
-Parameter Sets: force
-Aliases:
-
-Required: False
 Position: Named
 Default value: None
 Accept pipeline input: True (ByPropertyName)
@@ -119,7 +104,7 @@ A SwitchParameter which suppresses the warning message when removing a JumpCloud
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: force
+Parameter Sets: (All)
 Aliases:
 
 Required: False
@@ -128,6 +113,9 @@ Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
+
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
@@ -138,5 +126,3 @@ Accept wildcard characters: False
 ### System.Object
 
 ## NOTES
-
-## RELATED LINKS
