@@ -71,3 +71,9 @@
 * [[Add JCSystemGroupMember]]
 * [[Remove JCSystemGroupMember]]
 * [[Set-JCUserGroupLDAP]]
+
+*Policy Functions*
+* [[Get JCPolicy]]
+* [[Get JCPolicyResult]]
+* [[Get JCPolicyTargetSystem]]
+* [[Get JCPolicyTargetGroup]]
