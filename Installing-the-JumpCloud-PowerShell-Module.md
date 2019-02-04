@@ -39,7 +39,7 @@ On Windows Machines the 'Execution Policy' must be set to at least 'RemoteSigned
 Set-ExecutionPolicy RemoteSigned
 ```
 
-**If you are on Mac or Linux** follow [this link](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
+[**If you are on Mac or Linux follow this link**](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
 
 Once PowerShell is installed PowerShell can be accessed within the terminal application on Mac or Linux system by typing: **pwsh**
 
