@@ -1,45 +1,96 @@
-## Installing PowerShell (Mac and Linux only)
-[On Windows and already have PowerShell installed? Click here to jump straight to the instructions for installing the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module#installing-the-jumpcloud-powershell-module)
-#### Visual learner?
 
-| YouTube Installation Tutorials | 
-| ------------- | 
-|[Windows - Installing the JumpCloud PowerShell Module](https://youtu.be/bWYTcMwQFgw)|
-|[Mac - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/d0SHQ2Ji4HY)|
-|[Linux - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/K4cSyXUOwlE)|
+## Installing the JumpCloud PowerShell Module
 
-If you're on a Windows machine Windows PowerShell comes preinstalled and can be accessed by typing 'PowerShell' into the Windows search bar and selecting the PowerShell application.
+- [Installing the JumpCloud PowerShell Module](#installing-the-jumpcloud-powershell-module)
+    - [Authenticating the JumpCloud PowerShell Module](#authenticating-the-jumpcloud-powershell-module)
+    - [Usage Examples](#usage-examples)
+    - [Built In Help](#built-in-help)
+- [Installing PowerShell on Mac and Linux](#installing-powershell-on-mac-and-linux)
+- [Windows Troubleshooting Tips](#windows-troubleshooting-tips)
+- [Visual learner? Navigate To Our YouTube JumpCloud PowerShell Module Installation Tutorials](#visual-learner-navigate-to-our-youtube-jumpcloud-powershell-module-installation-tutorials)
 
-In order to install the JumpCloud module from the PowerShell gallery on Windows, you must be running Windows Powershell version 5.0 or greater and have your Execution Policy set to at least RemoteSigned. 
+Installing the JumpCloud PowerShell module can be done by running a single command.
 
-The PowerShell command $PSVersionTable will show what version of PowerShell is installed on a local machine. The 'PSVersion' will reveal the version number when using this command.
+From a Windows PowerShell window **launched as administrator**, or a terminal window on Mac and Linux which you have launched in PowerShell by running the command **pwsh**, enter the command:
 
 ```PowerShell
+Install-Module JumpCloud -Scope CurrentUser
+```
 
-$PSVersionTable
+When prompted **Press Y**  to install the JumpCloud PowerShell module
 
-Name                           Value
-----                           -----
-PSVersion                      5.1.16299.64
-PSEdition                      Desktop
-PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}
-BuildVersion                   10.0.16299.64
-CLRVersion                     4.0.30319.42000
-WSManStackVersion              3.0
-PSRemotingProtocolVersion      2.3
-SerializationVersion           1.1.0.1
+```PowerShell
+Untrusted repository
+You are installing the modules from an untrusted repository. If you trust this repository, change its InstallationPolicy value by running the Set-PSRepository
+cmdlet. Are you sure you want to install the modules from 'PSGallery'?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "N"):
 
+```
+#### Authenticating the JumpCloud PowerShell Module
 
+After the JumpCloud module is installed you will authenticate the module to the JumpCloud API using a JumpCloud API key and the function [Connect-JCOnline](https://github.com/TheJumpCloud/support/wiki/Connect-JCOnline).
+
+Locate your JumpCloud API key within the JumpCloud admin console. Need help finding your JumpCloud API key? [Follow this link](https://support.jumpcloud.com/customer/en/portal/articles/2429680-jumpcloud-apis#configuration).
+
+After locating your JumpCloud API key enter the command Connect-JCOnline and enter your API key when prompted.
+
+Example:
+
+```PowerShell
+/Users/buster> Connect-JCOnline
+
+cmdlet Connect-JCOnline at command pipeline position 1
+Supply values for the following parameters:
+(Type !? for Help.)
+JumpCloudAPIKey: 
+```
+
+A success message will indicate that you have successfully connected to the module.
+
+If there is an update available for the module you will be asked if you would like to update.
+
+#### Usage Examples
+
+Find a matrix of copy and pastable real work PowerShell examples that have been crowd sourced from JumpCloud customers within the [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library).
+
+To see all of the available commands within in the JumpCloud Module run:
+
+```PowerShell
+Get-Command -Module JumpCloud
 
 ```
 
-On Windows Machines the 'Execution Policy' must be set to at least 'RemoteSigned' in order to load the module. The module will install if the Execution Policy is set to 'Unrestricted' or 'ByPass' as well. To see the Execution Policy run the command 'Get-ExecutionPolicy'. To set the Execution Policy run the following command in a Windows PowerShell session launched with Administrator permissions:
+#### Built In Help
 
+PowerShell has a built-in help system. To use this system type' Help 'The Command' -full' to see the full help inside the terminal
+
+Example:
+```PowerShell
+Help Get-JCUser -Full
 ```
-Set-ExecutionPolicy RemoteSigned
+Or run Help 'The Command' -online' to see the help in a web browser
+
+Example:
+```PowerShell
+Help Get-JCUser -Online
 ```
 
-[**If you are on Mac or Linux follow this link**](https://github.com/PowerShell/PowerShell#get-powershell) to download the installation package for your desired platform by clicking on the hyperlink for the installation media under the 'Downloads' header of the linked table.
+If you get stuck inside the help press 'Q' to exit
+
+```PowerShell
+<U+FEFF>
+(END)
+```
+
+## Installing PowerShell on Mac and Linux
+
+[**If you are on Mac or Linux follow this link**](https://github.com/PowerShell/PowerShell#get-powershell) and locate the PowerShell package for your operating system.
+
+Download the installation media by clicking on the hyperlink next to your operating system under the **'Downloads (stable)' header** of the linked table.
+
+Install the PowerShell application on your target system using the downloaded installation media.
+
+Need more help? Navigate to the **'How to Install'** instruction link for your operating system in the linked table.
 
 Once PowerShell is installed PowerShell can be accessed within the terminal application on Mac or Linux system by typing: **pwsh**
 
@@ -72,49 +123,40 @@ After
 PS /Users/scottd3v> 
 ```
 
-## Installing the JumpCloud PowerShell Module
+## Windows Troubleshooting Tips
 
-From a Windows PowerShell window or a terminal window on Mac and Linux which you have launched PowerShell by calling **pwsh** run the command:
+In order to install the JumpCloud module from the PowerShell gallery on Windows, you must be running Windows Powershell version 5.0 or greater and have your Execution Policy set to at least RemoteSigned. 
 
-```PowerShell
-Install-Module JumpCloud -Scope CurrentUser
-```
-
-**Press Y at the prompt to install**
+The PowerShell command $PSVersionTable will show what version of PowerShell is installed on a local machine. The 'PSVersion' will reveal the version number when using this command.
 
 ```PowerShell
-Untrusted repository
-You are installing the modules from an untrusted repository. If you trust this repository, change its InstallationPolicy value by running the Set-PSRepository
-cmdlet. Are you sure you want to install the modules from 'PSGallery'?
-[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "N"):
+
+$PSVersionTable
+
+Name                           Value
+----                           -----
+PSVersion                      5.1.16299.64
+PSEdition                      Desktop
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}
+BuildVersion                   10.0.16299.64
+CLRVersion                     4.0.30319.42000
+WSManStackVersion              3.0
+PSRemotingProtocolVersion      2.3
+SerializationVersion           1.1.0.1
+
 
 ```
 
-To see the available commands in the JumpCloud Module run:
+On Windows Machines the 'Execution Policy' must be set to at least 'RemoteSigned' in order to load the module. The module will install if the Execution Policy is set to 'Unrestricted' or 'ByPass' as well. To see the Execution Policy run the command 'Get-ExecutionPolicy'. To set the Execution Policy run the following command in a Windows PowerShell session launched with Administrator permissions:
 
-```PowerShell
-Get-Command -Module JumpCloud                                                       
+```
+Set-ExecutionPolicy RemoteSigned
 ```
 
-#### To learn about the commands
+## Visual learner? Navigate To Our YouTube JumpCloud PowerShell Module Installation Tutorials
 
-PowerShell has a built-in help system. To use this system type' Help 'The Command' -full' to see the full help inside the terminal
-
-Example:
-```PowerShell
-Help Get-JCUser -Full
-```
-Or run Help 'The Command' -online' to see the help in a web browser
-
-Example:
-```PowerShell
-Help Get-JCUser -Online
-```
-
-If you get stuck inside the help press 'Q' to exit
-
-```PowerShell
-<U+FEFF>
-(END)
-```
-### [Using the JumpCloud PowerShell module](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module)
+| YouTube Installation Tutorials                                                                    |
+|---------------------------------------------------------------------------------------------------|
+| [Windows - Installing the JumpCloud PowerShell Module](https://youtu.be/bWYTcMwQFgw)              |
+| [Mac - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/d0SHQ2Ji4HY)   |
+| [Linux - Installing PowerShell AND the JumpCloud PowerShell Module](https://youtu.be/K4cSyXUOwlE) |
