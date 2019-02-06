@@ -11,6 +11,8 @@
 
 Installing the JumpCloud PowerShell module can be done by running a single command.
 
+- On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](#installing-powershell-on-mac-and-linux)
+
 From a Windows PowerShell window **launched as administrator**, or a terminal window on Mac and Linux which you have launched in PowerShell by running the command **pwsh**, enter the command:
 
 ```PowerShell
