@@ -1785,7 +1785,7 @@ Get-JCUser -returnProperties password_expiration_date, username | Select-Object 
 
 This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
 
-#### Using Calculated PowerShell Fields For Bespoke Usecases
+#### Using Calculated PowerShell Fields For Custom Usecases
 
 The function [Select-Object](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-6) can be used to create [calculated PowerShell properties](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-powershell-1.0/ff730948(v=technet.10)).
 
@@ -1796,7 +1796,7 @@ Example:
 Get-ChildItem C:\Test | Select-Object Name, @{Name="upperCaseName"; Expression={$_.Name.ToUpper()}
 ```
 
-Calculated fields allow you to nest PowerShell commands within one another for bespoke usecases.
+Calculated fields allow you to nest PowerShell commands within one another for custom usecases.
 
 These fields can be used in tandem with the PowerShell pipeline as the input used to link PowerShell commands together or  to add additional values to objects exported to a CSV file.
 
@@ -1812,7 +1812,7 @@ Find some examples for using calculated propertiews with the JumpCloud moulde be
 
 Prior to running this command users primary email addresses should be updated on the opposite of the directory sync, Office 365, G Suite, or both, **prior** to running the above update command.
 
-This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-bespoke-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
+This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-custom-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
 
 To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
 
@@ -1823,14 +1823,14 @@ To customize this command to only take action on specfic users apply this filter
 Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} 
 ```
 
-Creates and adds a [calculated property](#using-calculated-powershell-fields-for-bespoke-usecases) to the results of the Get-JCUserGroupMember command named `UserDetails` which contains the users firstname, lastname, email and _id.
+Creates and adds a [calculated property](#using-calculated-powershell-fields-for-custom-usecases) to the results of the Get-JCUserGroupMember command named `UserDetails` which contains the users firstname, lastname, email and _id.
 
 
 ```PowerSHell
 Get-JCGroup -type User | ? name -Like "*Sales*" | Get-JCUserGroupMember | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} | Select-Object GroupName, Username, @{Name = "firstname"; Expression = {$_.UserDetails.firstname}}, @{Name = "lastname"; Expression = {$_.UserDetails.lastname}}, @{Name = "email"; Expression = {$_.UserDetails.email}} | Export-Csv GroupAndUserDetails.csv -NoTypeInformation
 ```
 
-Expands on the previous example above and exports all JumpCloud user groups with names like "Sales" using the wild card character `*` and their group members to a CSV file where each sub property of the [calculated property](#using-calculated-powershell-fields-for-bespoke-usecases) `UserDetails` is expanded into an isolated property and creates a csv with the resulting columns:
+Expands on the previous example above and exports all JumpCloud user groups with names like "Sales" using the wild card character `*` and their group members to a CSV file where each sub property of the [calculated property](#using-calculated-powershell-fields-for-custom-usecases) `UserDetails` is expanded into an isolated property and creates a csv with the resulting columns:
 
 ```CSV
 "GroupName","Username","firstname","lastname","email"
