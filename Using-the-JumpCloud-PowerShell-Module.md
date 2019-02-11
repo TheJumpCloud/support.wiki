@@ -1836,4 +1836,4 @@ Expands on the previous example above and exports all JumpCloud user groups with
 "GroupName","Username","firstname","lastname","email"
 ```
 
-With an entry for each group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
+With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
