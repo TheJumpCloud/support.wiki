@@ -1812,6 +1812,8 @@ Find some examples for using calculated propertiews with the JumpCloud moulde be
 
 Prior to running this command users primary email addresses should be updated on the opposite of the directory sync, Office 365, G Suite, or both, **prior** to running the above update command.
 
+Keep the directorty sync active and **do not** deactiavte associated directory syncs when making changes to users on the opposite of the directory sync.
+
 This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-custom-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
 
 To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
