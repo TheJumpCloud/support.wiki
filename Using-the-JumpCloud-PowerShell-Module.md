@@ -387,6 +387,17 @@ Get-JCUser -password_expired $false -filterDateProperty password_expiration_date
 
 Uses the pipeline and a calculated field to display only users whose passwords will expire in the number of days specified for the `$NumberOfDays` variable. In this example 5 days is the threshold. Modify this variable to widen or narrow down the scope of the search.
 
+
+```PowerShell
+[int]$UTCOffset = '-6' # Update with your locations timezone offset to UTC. 8 = Singapore Standard Time, -5 = EST, - 8 = PST, -6 = MDT
+$GroupName = "Exec" # Update with the name of the JumpCloud user group to query. 
+
+Get-JCUserGroupMember -GroupName $GroupName  |% { Get-JCUser -userid $_.UserID | Select-Object username, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset)}},  @{name ="day of week";expression = {(($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek}}, password_expired | Sort-Object password_expiration_date}
+
+```
+
+Queries all the password expiration dates for users in the user group specified for the value of the variable `$GroupName` and calculates the date of the week their password will expire.
+
 #### Enabling 2FA For The User Portal
 
 ```PowerShell
