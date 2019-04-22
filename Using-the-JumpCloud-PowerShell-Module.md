@@ -7,7 +7,7 @@
 ### JumpCloud PowerShell Commands Example Library
 
 | Users                                                                                                                             | Groups                                                                                                                                | Systems and System Users                                                                                                                                                                          | Commands and Command Results                                                                          |
-| :-------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
+|:----------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------|
 | [Querying User Information](#querying-user-information)                                                                           | [Querying User Groups](#querying-user-groups)                                                                                         | [Querying System Information](#querying-system-information)                                                                                                                                       | [Importing JumpCloud Commands](#importing-jumpcloud-commands)                                         |
 | [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)                                 | [Creating User Groups](#creating-user-groups)                                                                                         | [Enabling systems for MFA login](#enabling-systems-for-mfa-login)                                                                                                                                 | [Invoking JumpCloud Commands](#invoking-jumpcloud-commands)                                           |
 | [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)                                                             | [Adding Users To Groups](#adding-users-to-groups)                                                                                     | [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)                                                                                     | [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)                             |
@@ -351,7 +351,9 @@ Uses the parameter '-filterDateProperty' which creates the two dynamic parameter
 
 ```PowerShell
 
-Get-JCUser -returnProperties username, password_expiration_date, password_expired | Select-Object username, password_expiration_date, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}},password_expired | Sort-Object password_expiration_date
+[int]$UTCOffset = '-6' # Update with your locations timezone offset to UTC. 8 = Singapore Standard Time, -5 = EST, - 8 = PST, -6 = MDT
+
+Get-JCUser -returnProperties username, password_expiration_date, password_expired | Select-Object username, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset)}},  @{name ="day of week";expression = {(($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek}} | Sort-Object password_expiration_date
 
 ```
 
@@ -359,17 +361,31 @@ Uses the pipeline and a calculated field to display both the password expiration
 
 ```PowerShell
 
- Get-JCUser -returnProperties username, password_expiration_date, password_expired | Select-Object username, @{name ="day of week";expression = {($_.password_expiration_date).DayOfWeek}}, password_expiration_date, password_expired | Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday' -and $_.password_expired -eq $false }
+Get-JCUser -password_expired $false -returnProperties  username, password_expiration_date, password_expired | Select-Object username, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset)}},  @{name ="day of week";expression = {(($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek}} | Sort-Object password_expiration_date| Where-Object {$_.'day of week' -EQ 'Sunday'-or $_.'day of week' -eq 'Saturday'}
 
 ```
 Uses the pipeline and a calculated field to display only users whose passwords will expire on a weekend. It is no fun when the CFO's password expires on a Sunday.
 
 ```PowerShell
 
-Get-JCUser -enable_user_portal_multifactor $true -totp_enabled $false -returnProperties username, enable_user_portal_multifactor, totp_enabled
+[int]$UTCOffset = '-6' # Update with your locations timezone offset to UTC. 8 = Singapore Standard Time, -5 = EST, - 8 = PST, -6 = MDT
+[DateTime]$Date = "05/20/2019" # Modify this value to specify the date
+
+Get-JCUser -password_expired $false -filterDateProperty password_expiration_date -dateFilter before -date $Date -returnProperties username, email, password_expiration_date | Select-Object username, email, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset)}}, @{name ="day of week";expression = {(($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek}}
+
 ```
 
-Returns all JumpCloud users who have user_portal_multifactor enabled but who have not logged into the user console to complete the configuration (totp_enabled flips from $false to $true during a users first successful login to the userportal with MFA)
+Uses the pipeline and a calculated field to display only users whose passwords will expire before the date specified for in the `$Date` variable.
+
+
+```PowerShell
+[int]$UTCOffset = '-6' # Update with your locations timezone offset to UTC. 8 = Singapore Standard Time, -5 = EST, - 8 = PST, -6 = MDT
+[int]$NumberOfDays = "5" # Modify this variable to widen or narrow down the scope of the search
+[DateTime]$Date = (Get-Date).AddDays($NumberOfDays)
+Get-JCUser -password_expired $false -filterDateProperty password_expiration_date -dateFilter before -date $Date -returnProperties username, email, password_expiration_date | Select-Object username, email, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset) } }, @{name = "day of week"; expression = { (($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek } }
+```
+
+Uses the pipeline and a calculated field to display only users whose passwords will expire in the number of days specified for the `$NumberOfDays` variable. In this example 5 days is the threshold. Modify this variable to widen or narrow down the scope of the search.
 
 #### Enabling 2FA For The User Portal
 
