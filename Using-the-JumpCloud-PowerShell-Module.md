@@ -21,6 +21,8 @@
 | [Updating The Email Address Domain For All JumpCloud Users](#updating-the-email-address-domain-for-all-jumpcloud-users)           | [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file) | [Adding or Removing JumpCloud User System Bindings In Bulk Using a CSV File](#adding-or-removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)                                         |                                                                                                       |
 | [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results) | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     | [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)                                                                                                       |                                                                                                       |
 |                                                                                                                                   |                                                                                                                                       | [Remove systems after X days of inactivity](#Remove-systems-after-X-days-of-inactivity)                                                                                                           |                                                                                                       |
+|                                                                                                                                   |                                                                                                                                       | [Enable MFA for a Group of Systems](#enable-mfa-for-a-group-of-systems)                                                                                                                           |                                                                                                       |
+
 ### Jump To
 - [Examples for Managing Users](#managing-jumpcloud-users)
 - [Examples for Managing System Users](#managing-jumpcloud-system-users)
@@ -1866,3 +1868,11 @@ Expands on the previous example above and exports all JumpCloud user groups with
 ```
 
 With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
+
+#### Enable MFA for a Group of Systems
+
+```PowerShell
+Get-JCSystemGroupMember -GroupName "MFA Enabled" | Set-JCSystem -allowMultiFactorAuthentication $true
+```
+
+This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA authenticaion for all users that have multifactor authenticaion enabled on the target machines in the JumpCloud system group `MFA Enabled`. **Note** that this command enabled this value for existing members of the JumpCloud system group. To enable MFA for future members of the system group this command will need to re-run. 
