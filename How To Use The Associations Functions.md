@@ -255,7 +255,7 @@ The `-IncludeNames` switch parameter can be used with the `Get-JCAssociations` c
 
 Adding the `-IncludeNames` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command.
 
-```
+```PowerShell
 Get-JCAssociation -Type:system -Id:5c9b95f84cbd1376318c5148 -IncludeNames
 
 action          : get
