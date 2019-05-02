@@ -84,7 +84,7 @@ After an object type is specified a `name` or `id` value must be entered to iden
 
 ## Specify Object Name
 
-```
+```PowerShell
 Get-JCAssociation -Type:user_group -Name:employee
 ```
 *This example will return all the associations for the user group "employee"*
