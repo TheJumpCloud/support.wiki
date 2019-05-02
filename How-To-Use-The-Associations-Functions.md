@@ -190,6 +190,7 @@ paths           : {System.Object[]}
 ```
 
 This object by default will return seven fields. 
+
 | Field Name         | Description                                                                               |
 |--------------------|-------------------------------------------------------------------------------------------|
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
