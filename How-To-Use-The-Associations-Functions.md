@@ -1,4 +1,5 @@
- [What Are Associations?](#what-are-associations)
+{Look for "NOTE"}
+- [What Are Associations?](#what-are-associations)
   - [Direct Associations](#direct-associations)
   - [Indirect Associations](#indirect-associations)
 - [Using Get-JCAssociation](#using-get-jcassociation)
@@ -13,27 +14,28 @@
     - [Get-JCAssociation -IncludeNames Parameter](#get-jcassociation--includenames-parameter)
     - [Get-JCAssociation -IncludeVisualPath Parameter](#get-jcassociation--includevisualpath-parameter)
     - [Get-JCAssociation -IncludeInfo Parameter](#get-jcassociation--includeinfo-parameter)
-# What Are Associations?
+# What is a JumpCloud object?
 
-Any discrete item within a JumpCloud tenant is a JumpCloud object with a unique JumpCloud `id` value.
+Any discrete item within a JumpCloud tenant is a JumpCloud object with a unique JumpCloud `id`.
+
+JumpCloud object can be of the following types: `active_directory, application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
 
 As a JumpCloud tenant is configured objects are created.
 
-JumpCloud object can be of the following types: `active_directory, command, ldap_server, policy, system, user, application, g_suite, office_365, radius_server, system_group, and user_group`.
+Typically, object types are what you see on the left-hand pane of the admin console; where as a specific object is what you see in the main page of the admin console after you click on the object type.
+{NOTE: Show image of console. Highlight users on side bar and highlight a specific user record.}
 
-Objects in JumpCloud are linked to one another via associations between object `id` values.
+# What Are Associations?
 
-When an object is created in JumpCloud by default it is created without any associations.
+An association is when you create a link between one JumpCloud object to another JumpCloud object. By default, when an object is created in JumpCloud it is created without any associations. An association can be configured and represented by using the checkboxes within the JumpCloud admin console. Checking the box then then creates an association between the two object's `id`s, which can then traverse to other objects.
 
-Associations are configured and represented in the JumpCloud admin portal UI using checkboxes.
-
-Objects can be associated either **directly** or **indirectly** with one another.
+There are two types of associations. Objects can be associated either **directly** or **indirectly** with one another.
 
 ## Direct Associations
 
-Direct associations are specific 1:1 links between objects in JumpCloud.
+Direct associations are a one-to-one relationship between two objects in JumpCloud.
 
-In the JumpCloud admin console a direct link between two objects occurs when a checkbox is selected and saved on an object to associate it directly with a target object.
+In the JumpCloud admin console a direct link between two objects occurs when a checkbox is selected and then saved on an object which then associates it directly with the target object.
 
 
 ![Direct Checkbox](https://s3.amazonaws.com/jumpcloud-kb/Knowledge+Base+Photos/Getting+Started/NewUserGroupUsers.png)
@@ -42,21 +44,18 @@ In the JumpCloud admin console a direct link between two objects occurs when a c
 
 ## Indirect Associations
 
-Indirect associations are 1:many associations between the individual members of a JumpCloud group and the object directly bound to the group.
+Indirect associations are a one-to-many relationship between the individual members of a JumpCloud group and the objects that are directly bound to a group.
 
-Indirect associations allow members of JumpCloud groups to inherit and become indirectly associated with all the direct associations of the group.
+Indirect associations allow members of JumpCloud groups to inherit attributes from their parent and to become indirectly associated with all the direct associations of that group.
 
-Indirect associations can be used to map systems to JumpCloud system groups, JumpCloud user groups, commands, and policies.
+Indirect associations can be used to map a `system` to a JumpCloud `system_group`, `user_group`, `command`, or `policy`.
 
-Indirect associations can be used to map users to JumpCloud user groups, JumpCloud system groups, applications, directories, and RADIUS servers.
+Indirect associations can be used to map a `user` to a JumpCloud `user_group`, `system_ group`, `application`, `directory`, or ` radius_server`.
 
-Because JumpCloud user and system groups can be associated directly to one another indirect associations between users and systems can occur that create indirect links that span more then one indirect hop.
+Because a JumpCloud `user_group` and `system_group` can be associated directly to one another indirect associations between a `user` and `system` can occur that create indirect links that span more then one indirect hop. {NOTE I think this can be more clear but not sure how}
 
-`"user" -> "user_group" -> "system_group" -> "system"`
-
-or
-
-`"system" -> "system_group" -> "user_group" -> "user"`
+**EXAMPLE:** `"user" -> "user_group" -> "system_group" -> "system"`
+**EXAMPLE:** `"system" -> "system_group" -> "user_group" -> "user"`
 
 In the JumpCloud admin console indirect associations are represented by obfuscated checkboxes.
 
@@ -66,18 +65,16 @@ In the JumpCloud admin console indirect associations are represented by obfuscat
 
 # Using Get-JCAssociation
 
-The function **Get-JCAssociation** can be used to query an objects association and provide information on how objects are associated with one another.
+The function **Get-JCAssociation** can be used to query an object’s associations and then provide information about how objects are associated with one another.
 
 ## Specify Object Type
 
 When using **Get-JCAssocitaion** you must specify an object type.
 
 Object types include:
-
+{NOTE link or refer to table above for object types}
 ```PowerShell
- Get-JCAssociation -Type:
-active_directory  command           ldap_server       policy            system            user              
-application       g_suite           office_365        radius_server     system_group      user_group 
+ Get-JCAssociation -Type:user_group
 ```
 
 After an object type is specified a `name` or `id` value must be entered to identify the object to query.
@@ -90,6 +87,7 @@ Get-JCAssociation -Type:user_group -Name:employee
 *This example will return all the associations for the user group "employee"*
 
 **Note** that if `-Type:user` is specified the alias `-username` is created for the `-name` property and can be used instead of `-name`.
+{NOTE I would leave out mentioning the aliases and leave that only in the powershell help files}
 
 ```PowerShell
 Get-JCAssociation -Type:user -username:holly.flax
@@ -157,14 +155,16 @@ paths           : {System.Object[]}
 
 ```
 
-*This example will return all the **system_group** associations for the system with an id value of "5c9b95f84cbd1376318c5148"*
+*This example will return all the `system_group` associations for the system with an id value of "5c9b95f84cbd1376318c5148"*
 
 To see available target types for an input type "intellisense" and tab complete can be used to populate the available 
+{NOTE this sounds confusing}
 
 ## Get-JCAssociation Output
 
 ### Default Output
 
+(NOTE This might be changing if we add the status column}
 The default output of the `Get-JCAssociation` command will return a formatted object that includes all associations for a given input object.
 
 ```PowerShell
@@ -198,7 +198,7 @@ paths           : {System.Object[]}
 ```
 
 This object by default will return seven fields. 
-
+{NOTE the action description should change once we include “add” and “remove”}
 | Field Name         | Description                                                                               |
 |--------------------|-------------------------------------------------------------------------------------------|
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
@@ -210,6 +210,7 @@ This object by default will return seven fields.
 | compiledAttributes | Attributes (if any) of the associated target object                                       |
 | paths*             | The path(s) to the target object                                                          |
 
+{NOTE Not true. Sometimes this will look populated. We should leave out everything after this.}
 * A path of "`paths              : {  }`" on indirect associates appears blank but when expanded using `-expandProperty` or `ConvertTo-Json -Depth 5` using the pipeline will reveal full path information.
 
 ```PowerShell
@@ -253,7 +254,7 @@ Get-JCAssociation -Type:system -Id:5c9a95f84tdo1376318g5148 -Indirect | Select-O
 
 The `-IncludeNames` switch parameter can be used with the `Get-JCAssociations` command to include the names of objects in the formatted output.
 
-Adding the `-IncludeNames` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command.
+_Adding the `-IncludeNames` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command._
 
 ```PowerShell
 Get-JCAssociation -Type:system -Id:5c9b95f84cbd1376318c5148 -IncludeNames
@@ -296,7 +297,7 @@ paths           : {System.Object[]}
 
 The `-IncludeVisualPath` switch parameter can be used with the `Get-JCAssociations` command to include output which represents a visual depiction of associations in the formatted output.
 
-Adding the `-IncludeVisualPath` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command.
+_Adding the `-IncludeVisualPath` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command._
 
 ```PowerShell
 Get-JCAssociation -Type:system -Id:5c9b95f84cbd1376318c5148 -IncludeVisualPath
@@ -341,7 +342,7 @@ paths            : {System.Object[]}
 
 The `-IncludeInfo` switch parameter can be used with the `Get-JCAssociations` command to include output that contains all attributes of the input and target objects in the formatted output.
 
-Adding the `-IncludeInfo` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command.
+_Adding the `-IncludeInfo` increases the number of API requests the `Get-JCAssociations` command runs which will increase the time it takes to gather the results of the command._
 
 ```PowerShell
 Get-JCAssociation -Type:system -Id:5c9b95f84cbd1376318c5148 -IncludeInfo
