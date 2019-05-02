@@ -24,7 +24,7 @@ As a JumpCloud tenant is configured objects are created.
 
 Typically, object types are what you see on the left-hand pane of the admin console; where as a specific object is what you see in the main page of the admin console after you click on the object type.
 
-![Example Object](https://s3.amazonaws.com/jumpcloud-kb/Knowledge+Base+Photos/Getting+Started/UserPanel.png)
+![Example Object](https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Files/Objects.png?raw=true)
 
 # What Are Associations?
 
@@ -192,7 +192,7 @@ paths           : {System.Object[]}
 This object by default will return seven fields. 
 
 | Field Name         | Description                                                                               |
-|--------------------|-------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------- |
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
 | associationType    | Returns [indirect](#indirect-associations) or [direct](#direct-associations)              |
 | id                 | The JumpCloud id for the input object                                                     |
