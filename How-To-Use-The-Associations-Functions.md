@@ -1,4 +1,4 @@
-{Look for "NOTE"}
+- [What is a JumpCloud object?](#what-is-a-jumpcloud-object)
 - [What Are Associations?](#what-are-associations)
   - [Direct Associations](#direct-associations)
   - [Indirect Associations](#indirect-associations)
@@ -23,7 +23,8 @@ JumpCloud object can be of the following types: `active_directory, application, 
 As a JumpCloud tenant is configured objects are created.
 
 Typically, object types are what you see on the left-hand pane of the admin console; where as a specific object is what you see in the main page of the admin console after you click on the object type.
-{NOTE: Show image of console. Highlight users on side bar and highlight a specific user record.}
+
+![Example Object](https://s3.amazonaws.com/jumpcloud-kb/Knowledge+Base+Photos/Getting+Started/UserPanel.png)
 
 # What Are Associations?
 
@@ -52,7 +53,7 @@ Indirect associations can be used to map a `system` to a JumpCloud `system_group
 
 Indirect associations can be used to map a `user` to a JumpCloud `user_group`, `system_ group`, `application`, `directory`, or ` radius_server`.
 
-Because a JumpCloud `user_group` and `system_group` can be associated directly to one another indirect associations between a `user` and `system` can occur that create indirect links that span more then one indirect hop. {NOTE I think this can be more clear but not sure how}
+Because a JumpCloud `user_group` and `system_group` can be associated directly to one another indirect associations between a `user` and `system` can occur which creates indirect links that span more then one object. 
 
 **EXAMPLE:** `"user" -> "user_group" -> "system_group" -> "system"`
 **EXAMPLE:** `"system" -> "system_group" -> "user_group" -> "user"`
@@ -71,11 +72,7 @@ The function **Get-JCAssociation** can be used to query an object’s associatio
 
 When using **Get-JCAssocitaion** you must specify an object type.
 
-Object types include:
-{NOTE link or refer to table above for object types}
-```PowerShell
- Get-JCAssociation -Type:user_group
-```
+JumpCloud object can be of the following types: `active_directory, application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
 
 After an object type is specified a `name` or `id` value must be entered to identify the object to query.
 
@@ -87,7 +84,6 @@ Get-JCAssociation -Type:user_group -Name:employee
 *This example will return all the associations for the user group "employee"*
 
 **Note** that if `-Type:user` is specified the alias `-username` is created for the `-name` property and can be used instead of `-name`.
-{NOTE I would leave out mentioning the aliases and leave that only in the powershell help files}
 
 ```PowerShell
 Get-JCAssociation -Type:user -username:holly.flax
@@ -157,14 +153,10 @@ paths           : {System.Object[]}
 
 *This example will return all the `system_group` associations for the system with an id value of "5c9b95f84cbd1376318c5148"*
 
-To see available target types for an input type "intellisense" and tab complete can be used to populate the available 
-{NOTE this sounds confusing}
-
 ## Get-JCAssociation Output
 
 ### Default Output
 
-(NOTE This might be changing if we add the status column}
 The default output of the `Get-JCAssociation` command will return a formatted object that includes all associations for a given input object.
 
 ```PowerShell
@@ -198,7 +190,6 @@ paths           : {System.Object[]}
 ```
 
 This object by default will return seven fields. 
-{NOTE the action description should change once we include “add” and “remove”}
 | Field Name         | Description                                                                               |
 |--------------------|-------------------------------------------------------------------------------------------|
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
@@ -208,47 +199,7 @@ This object by default will return seven fields.
 | targetId           | The JumpCloud id of the associated target object                                          |
 | targetType         | The type of the associated target object                                                  |
 | compiledAttributes | Attributes (if any) of the associated target object                                       |
-| paths*             | The path(s) to the target object                                                          |
-
-{NOTE Not true. Sometimes this will look populated. We should leave out everything after this.}
-* A path of "`paths              : {  }`" on indirect associates appears blank but when expanded using `-expandProperty` or `ConvertTo-Json -Depth 5` using the pipeline will reveal full path information.
-
-```PowerShell
-Get-JCAssociation -Type:system -Id:5c9a95f84tdo1376318g5148 -Indirect | Select-Object paths |  ConvertTo-Json -Depth 5
-{
-  "paths": [
-    [
-      {
-        "attributes": null,
-        "to": {
-          "attributes": null,
-          "id": "5c8a81131f24752158a420a4",
-          "type": "system_group"
-        }
-      },
-      {
-        "attributes": null,
-        "to": {
-          "attributes": {
-            "ldapGroups": ""
-          },
-          "id": "5c8a8103232e1164e95c7abc",
-          "type": "user_group"
-        }
-      },
-      {
-        "attributes": null,
-        "to": {
-          "attributes": null,
-          "id": "5c75d403ee8df27f82a8051a",
-          "type": "user"
-        }
-      }
-    ]
-  ]
-}
-
-```
+| paths              | The path(s) to the target object                                                          |
 
 ### Get-JCAssociation -IncludeNames Parameter
 
