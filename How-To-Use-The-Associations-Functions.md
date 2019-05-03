@@ -24,7 +24,7 @@ As a JumpCloud tenant is configured objects are created.
 
 Typically, object types are what you see on the left-hand pane of the admin console; where as a specific object is what you see in the main page of the admin console after you click on the object type.
 
-![Example Object](https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Files/Objects.png?raw=true)
+![Example Object](https://s3.amazonaws.com/jumpcloud-kb/Knowledge+Base+Photos/Getting+Started/UserPanel.png)
 
 # What Are Associations?
 
@@ -53,7 +53,8 @@ Indirect associations can be used to map a `system` to a JumpCloud `system_group
 
 Indirect associations can be used to map a `user` to a JumpCloud `user_group`, `system_ group`, `application`, `directory`, or ` radius_server`.
 
-Because a JumpCloud `user_group` and `system_group` can be associated directly to one another indirect associations between a `user` and `system` can occur which creates indirect links that span more then one object. 
+Because a JumpCloud `user_group` and `system_group` can be associated directly to one another indirect associations can span more than one object.
+
 
 **EXAMPLE:** `"user" -> "user_group" -> "system_group" -> "system"`
 **EXAMPLE:** `"system" -> "system_group" -> "user_group" -> "user"`
@@ -192,7 +193,7 @@ paths           : {System.Object[]}
 This object by default will return seven fields. 
 
 | Field Name         | Description                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------------- |
+|--------------------|-------------------------------------------------------------------------------------------|
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
 | associationType    | Returns [indirect](#indirect-associations) or [direct](#direct-associations)              |
 | id                 | The JumpCloud id for the input object                                                     |
