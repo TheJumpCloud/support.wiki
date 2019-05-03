@@ -47,7 +47,7 @@ curl \
 
 The JumpCloud PowerShell module contains logic that automatically implements pagination when working with endpoints that contain large (> 100) data sets.
 
-Using the `-verbose` parameter when calling a PowerShell function you can see the API calls that are sent to the API when a command is run.
+Using the `-verbose` parameter when calling a PowerShell function you can see the API calls that are sent to the API when the command is run.
 
 PowerShell example:
 
@@ -96,7 +96,7 @@ Measure-Command { Get-JCSystem | Where-Object hostname -like "win7x64tpm" }
 TotalSeconds      : 6.5811725
 ```
 
-In this example `Where-Object` is used to search all systems returned after calling `Get-JCSystem`. PowerShell searches through all `1420` objects using the pipeline and `Where-Objet` to find only the objects whose hostname equal `win7x64tpm`. This operation takes `6.5 seconds`.
+In this example `Where-Object` is used to search all systems returned after calling `Get-JCSystem`. PowerShell searches through all `1420` objects using the pipeline and `Where-Objet` is used to find only the objects where the hostname is equal `win7x64tpm`. This operation takes `6.5 seconds`.
 
 
 ### The Right Way to Search
@@ -106,19 +106,19 @@ Measure-Command { Get-JCSystem -hostname "win7x64tpm" }
 TotalSeconds      : 0.3000114
 ```
 
-In this example the `-hostname` parameter of [Get-JCSystem](https://github.com/TheJumpCloud/support/wiki/Get-JCSystem#get-jcsystem) is populated to search for only systems with a hostname of `win7x64tpm`. This operation leverages the JumpCloud search API which requests only systems that match the query from the API.
+In this example the `-hostname` parameter of [Get-JCSystem](https://github.com/TheJumpCloud/support/wiki/Get-JCSystem#get-jcsystem) is populated to search for only systems with a hostname of `win7x64tpm`. This operation leverages the JumpCloud search API which requests only systems that match query string send to  the API (`{"limit":1000,"filter":[{"hostname":"win7x64tpm"}],"skip":0}`).
 
 In this case because there is only one system out of the `1420` systems with a hostname of `win7x64tpm` only one API call is needed to return the results.
 
-This operation takes `.3` seconds which is **drastically** faster then `6.5` seconds to generate the same results using `where-object`.
+This operation takes `.3` seconds which is **drastically** faster then `6.5` seconds it takes to generate the same results using `Where-Object` and the pipeline.
 
 ### Using the -ReturnProperties Parameter
 
-The functions `Get-JCSystem` and `Get-JCUser` contain a parameter named `-returnProperties`.  `-returnProperties` allows admins to specify specific attributes to return when requesting user or system information from the API.
+The functions `Get-JCSystem` and `Get-JCUser` contain a parameter named `-returnProperties`.  This parameter allows admins to specify specific attributes to return when requesting user or system information from the API.
 
-Using `-returnProperties` speeds up the time it takes to return data from the API because it decreases the size of the data set returned by only returning the requested fields.
+Using `-returnProperties` speeds up the time it takes to return data from the API because it decreases the size of the data set returned and only returns the requested fields.
 
-**The JumpCloud `id` value will always be returned regardless of what properties are requested with `-returnProperties`.**
+**The JumpCloud `id` value will always be returned regardless of what properties are requested when using `-returnProperties`.**
 
 See the below example.
 
@@ -134,7 +134,7 @@ Measure-Command { Get-JCUser }
 TotalSeconds      : 6.7468863
 ```
 
-When calling `Get-JCUser` to return all user information this command takes `6.7` seconds to return the requested data.
+When calling `Get-JCUser` to return all user information for `3125` users this command takes `6.7` seconds.
 
 Each JumpCloud users has `28` properties so this request returns `28 * 3125 = 87500` total pieces of user information.
 
@@ -147,7 +147,7 @@ When calling `Get-JCUser -returnProperties username` only two fields `id` and `u
 
 This command takes `3.6` seconds to return the requested data because only `2 * 3125 = 6250` total pieces of user information need to be returned.
 
-Using `-returnProperties` can also improve the readability of the output within the PowerShell terminal, and [exporting to CSV](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-6), as objects returned with less then 5 properties by default return in a table view.
+Using `-returnProperties` can also improve the readability of the output within the PowerShell terminal, and be very useful when trying to export specific information to a CSV file using the [exporting to CSV](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-6) command. PowerShell objects returned with less then 5 properties by default return in a table view.
 
 ```PowerShell
 Get-JCUser -returnProperties email, username, firstname
