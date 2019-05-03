@@ -143,11 +143,11 @@ Measure-Command { Get-JCUser -returnProperties username }
 TotalSeconds      : 3.6268449
 ```
 
-When calling `Get-JCUser -returnProperties username` only two fields `id` and `username` are returned for all users.
+When calling `Get-JCUser -returnProperties username` only two fields, `id` and `username`, are returned for all `3125` users.
 
 This command takes `3.6` seconds to return the requested data because only `2 * 3125 = 6250` total pieces of user information need to be returned.
 
-Using `-returnProperties` can also improve the readability of the output within the PowerShell terminal, and be very useful when trying to export specific information to a CSV file using the [exporting to CSV](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-6) command. PowerShell objects returned with less then 5 properties by default return in a table view.
+Using `-returnProperties` can also improve the readability of the output within the PowerShell terminal, and be very useful when trying to export specific information to a CSV file using the [Export-CSV](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-6) command. PowerShell objects returned with less then 5 properties by default return in a table view.
 
 ```PowerShell
 Get-JCUser -returnProperties email, username, firstname
@@ -174,7 +174,7 @@ By default the command [Set-JCUser](https://github.com/TheJumpCloud/support/wiki
 
 This allows admins to interact with users via the API without having to know the JumpCloud `id` value of the user.
 
-This parameter set converts a JumpCloud username to a JumpCloud `id` value and executes two API calls to complete the command.
+This parameter set converts a JumpCloud username to a JumpCloud `id` value and executes additional API for this functionality.
 
 See the below example.
 
