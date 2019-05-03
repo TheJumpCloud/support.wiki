@@ -71,7 +71,7 @@ The function **Get-JCAssociation** can be used to query an object’s associatio
 
 ## Get-JCAssociation Input
 
-| Parameter Name       | IsMandatory                                                                                | Description | Aliases                             | ParameterType |
+| Parameter Name       | Description                                                                                | IsMandatory | Aliases                             | ParameterType |
 | -------------------- | ------------------------------------------------------------------------------------------ | ----------- | ----------------------------------- | ------------- |
 | `-Type`              | The type of the object.                                                                    | Yes         |                                     | `string`      |
 | `-Id`                | The unique id of the object.                                                               | Yes         | `_id`                               | `string[]`    |
