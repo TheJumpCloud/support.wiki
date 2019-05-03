@@ -18,7 +18,8 @@ Get-JCAssociation [-Type] <String> [-Name] <String[]> [-TargetType] <String[]> [
 ```
 
 ## DESCRIPTION
-The Get-JCAssociation function allows you to view the associations of a specific object to a target object.
+
+The function Get-JCAssociation can be used to query an object’s associations and then provide information about how objects are associated with one another.
 
 ## EXAMPLES
 

@@ -1,5 +1,5 @@
 
-- [What is a large data set?](#what-is-a-large-data-set)
+- [What is a Large Data Set?](#what-is-a-large-data-set)
 - [Understanding Pagination](#understanding-pagination)
 - [Searching Efficiently](#searching-efficiently)
   - [The Wrong Way to Search](#the-wrong-way-to-search)
@@ -9,7 +9,7 @@
   - [Using the -ById Parameter and the Pipeline](#using-the--byid-parameter-and-the-pipeline)
   - [Using the -ById Parameter and Using a CSV file](#using-the--byid-parameter-and-using-a-csv-file)
 
-## What is a large data set?
+## What is a Large Data Set?
 
 A large data set within JumpCloud is any endpoint that contains over 100 objects. When an endpoint contains more then 100 objects multiple API calls must be made to paginate and return all data when using a `GET` method with the JumpCloud API.
 
