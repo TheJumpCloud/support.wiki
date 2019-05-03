@@ -197,22 +197,24 @@ TotalSeconds      : 0.7209635
 
 Users can also be updated by specifying a users `id` value.
 
+When modifying users using the `id` value a single API call is run.
+
 ```PowerShell
 Measure-Command -expression {Set-JCUser -id "5c7d92fb92040061adb77951" -middlename "super"}
 TotalSeconds      : 0.3216719
 ```
 
-When modifying users using the `id` value a single API call is run.
+This command takes `.3` seconds to complete.
 
 Updating users using the `id` value is the fastest way to update users.
 
-Users can be updated in bulk using `Get-JCUser` and `Set-JCUser` using the `-byID` switch parameter.
+Users can be updated in bulk efficiently using `Get-JCUser` and `Set-JCUser` using the `-byID` switch parameter.
 
 ### Using the -ById Parameter and the Pipeline
 
-The `-ByID` parameter set is designed to be used when piping information with `Get-JCUser` into `Set-JCUser` to increase performance.
+The `-ByID` parameter set is designed to be used when piping information from `Get-JCUser` into `Set-JCUser` to increase performance.
 
-This will ensure that the `ById` parameter set is used and reduce then number of API calls made by the `Set-JCUser` command.
+This will ensure that the `ById` parameter set is used which reduces then number of API calls made by the `Set-JCUser` command.
 
 Example:
 
