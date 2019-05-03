@@ -71,18 +71,18 @@ The function **Get-JCAssociation** can be used to query an object’s associatio
 
 ## Get-JCAssociation Input
 
-| Parameter Name    | IsMandatory                                                                                | Description | Aliases                             | ParameterType |
-| ----------------- | ------------------------------------------------------------------------------------------ | ----------- | ----------------------------------- | ------------- |
-| Type              | The type of the object.                                                                    | Yes         |                                     | `string`      |
-| Id                | The unique id of the object.                                                               | Yes         | `_id`                               | `string[]`    |
-| Name              | The name of the object.                                                                    | Yes         | `domain`, `displayName`, `username` | `string[]`    |
-| TargetType        | The target object type.                                                                    | Yes         |                                     | `string[]`    |
-| Raw               | Returns the raw and unedited output from the api endpoint.                                 | No          |                                     | `switch`      |
-| Direct            | Returns only "Direct" associations.                                                        | No          |                                     | `switch`      |
-| Indirect          | Returns only "Indirect" associations.                                                      | No          |                                     | `switch`      |
-| IncludeInfo       | Appends "Info" and "TargetInfo" properties to output.                                      | No          |                                     | `switch`      |
-| IncludeNames      | Appends "Name" and "TargetName" properties to output.                                      | No          |                                     | `switch`      |
-| IncludeVisualPath | Appends "visualPathById", "visualPathByName", and "visualPathByType" properties to output. | No          |                                     | `switch`      |
+| Parameter Name       | IsMandatory                                                                                | Description | Aliases                             | ParameterType |
+| -------------------- | ------------------------------------------------------------------------------------------ | ----------- | ----------------------------------- | ------------- |
+| `-Type`              | The type of the object.                                                                    | Yes         |                                     | `string`      |
+| `-Id`                | The unique id of the object.                                                               | Yes         | `_id`                               | `string[]`    |
+| `-Name`              | The name of the object.                                                                    | Yes         | `domain`, `displayName`, `username` | `string[]`    |
+| `-TargetType`        | The target object type.                                                                    | Yes         |                                     | `string[]`    |
+| `-Raw`               | Returns the raw and unedited output from the api endpoint.                                 | No          |                                     | `switch`      |
+| `-Direct`            | Returns only "Direct" associations.                                                        | No          |                                     | `switch`      |
+| `-Indirect`          | Returns only "Indirect" associations.                                                      | No          |                                     | `switch`      |
+| `-IncludeInfo`       | Appends "Info" and "TargetInfo" properties to output.                                      | No          |                                     | `switch`      |
+| `-IncludeNames`      | Appends "Name" and "TargetName" properties to output.                                      | No          |                                     | `switch`      |
+| `-IncludeVisualPath` | Appends "visualPathById", "visualPathByName", and "visualPathByType" properties to output. | No          |                                     | `switch`      |
 
 ## Get-JCAssociation Output
 
