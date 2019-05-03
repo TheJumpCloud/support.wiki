@@ -69,6 +69,70 @@ In the JumpCloud admin console indirect associations are represented by obfuscat
 
 The function **Get-JCAssociation** can be used to query an object’s associations and then provide information about how objects are associated with one another.
 
+## Get-JCAssociation Input
+
+| Parameter Name    | IsMandatory                                                                                | Description | Aliases                     | ParameterType |
+| ----------------- | ------------------------------------------------------------------------------------------ | ----------- | --------------------------- | ------------- |
+| Type              | The type of the object.                                                                    | Yes         | TypeNameSingular            | `string`      |
+| Id                | The unique id of the object.                                                               | Yes         | _id                         | `string[]`    |
+| Name              | The name of the object.                                                                    | Yes         | domain,displayName,username | `string[]`    |
+| TargetType        | The target object type.                                                                    | Yes         | TargetSingular              | `string[]`    |
+| Raw               | Returns the raw and unedited output from the api endpoint.                                 | No          |                             | `switch`      |
+| Direct            | Returns only "Direct" associations.                                                        | No          |                             | `switch`      |
+| Indirect          | Returns only "Indirect" associations.                                                      | No          |                             | `switch`      |
+| IncludeInfo       | Appends "Info" and "TargetInfo" properties to output.                                      | No          |                             | `switch`      |
+| IncludeNames      | Appends "Name" and "TargetName" properties to output.                                      | No          |                             | `switch`      |
+| IncludeVisualPath | Appends "visualPathById", "visualPathByName", and "visualPathByType" properties to output. | No          |                             | `switch`      |
+
+## Get-JCAssociation Output
+
+### Default Output
+
+The default output of the `Get-JCAssociation` command will return a formatted object that includes all associations for a given input object.
+
+```PowerShell
+Get-JCAssociation -Type:system -Id:5c9a95f84tdo1376318g5148
+
+
+action          : get
+associationType : direct
+id              : 5c9a95f84tdo1376318g5148
+type            : system
+targetId        : 5c75cbcebfe8c0429a816d56
+targetType      : user
+paths           : {System.Object[]}
+
+action             : get
+associationType    : indirect
+id                 : 5c9a95f84tdo1376318g5148
+type               : system
+targetId           : 5c75d403ee8df27f82a8051a
+targetType         : user
+compiledAttributes : @{ldapGroups=System.Object[]}
+paths              : {  }
+
+action          : get
+associationType : direct
+id              : 5c9a95f84tdo1376318g5148
+type            : system
+targetId        : 5c8a81131f24752158a420a4
+targetType      : system_group
+paths           : {System.Object[]}
+```
+
+This object by default will return seven fields. 
+
+| Field Name         | Description                                                                               |
+|--------------------|-------------------------------------------------------------------------------------------|
+| action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
+| associationType    | Returns [indirect](#indirect-associations) or [direct](#direct-associations)              |
+| id                 | The JumpCloud id for the input object                                                     |
+| type               | The type of the input object                                                              |
+| targetId           | The JumpCloud id of the associated target object                                          |
+| targetType         | The type of the associated target object                                                  |
+| compiledAttributes | Attributes (if any) of the associated target object                                       |
+| paths              | The path(s) to the target object                                                          |
+
 ## Specify Object Type
 
 When using **Get-JCAssocitaion** you must specify an object type.
@@ -153,55 +217,6 @@ paths           : {System.Object[]}
 ```
 
 *This example will return all the `system_group` associations for the system with an id value of "5c9b95f84cbd1376318c5148"*
-
-## Get-JCAssociation Output
-
-### Default Output
-
-The default output of the `Get-JCAssociation` command will return a formatted object that includes all associations for a given input object.
-
-```PowerShell
-Get-JCAssociation -Type:system -Id:5c9a95f84tdo1376318g5148
-
-
-action          : get
-associationType : direct
-id              : 5c9a95f84tdo1376318g5148
-type            : system
-targetId        : 5c75cbcebfe8c0429a816d56
-targetType      : user
-paths           : {System.Object[]}
-
-action             : get
-associationType    : indirect
-id                 : 5c9a95f84tdo1376318g5148
-type               : system
-targetId           : 5c75d403ee8df27f82a8051a
-targetType         : user
-compiledAttributes : @{ldapGroups=System.Object[]}
-paths              : {  }
-
-action          : get
-associationType : direct
-id              : 5c9a95f84tdo1376318g5148
-type            : system
-targetId        : 5c8a81131f24752158a420a4
-targetType      : system_group
-paths           : {System.Object[]}
-```
-
-This object by default will return seven fields. 
-
-| Field Name         | Description                                                                               |
-|--------------------|-------------------------------------------------------------------------------------------|
-| action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
-| associationType    | Returns [indirect](#indirect-associations) or [direct](#direct-associations)              |
-| id                 | The JumpCloud id for the input object                                                     |
-| type               | The type of the input object                                                              |
-| targetId           | The JumpCloud id of the associated target object                                          |
-| targetType         | The type of the associated target object                                                  |
-| compiledAttributes | Attributes (if any) of the associated target object                                       |
-| paths              | The path(s) to the target object                                                          |
 
 ### Get-JCAssociation -IncludeNames Parameter
 
