@@ -3,14 +3,15 @@
   - [Direct Associations](#direct-associations)
   - [Indirect Associations](#indirect-associations)
 - [Using Get-JCAssociation](#using-get-jcassociation)
+  - [Get-JCAssociation Input](#get-jcassociation-input)
+  - [Get-JCAssociation Output](#get-jcassociation-output)
+    - [Default Output](#default-output)
   - [Specify Object Type](#specify-object-type)
   - [Specify Object Name](#specify-object-name)
   - [Specify Object Id](#specify-object-id)
     - [Get-JCAssociation -Direct Parameter](#get-jcassociation--direct-parameter)
     - [Get-JCAssociation -Indirect Parameter](#get-jcassociation--indirect-parameter)
     - [Get-JCAssociation -TargetType Parameter](#get-jcassociation--targettype-parameter)
-  - [Get-JCAssociation Output](#get-jcassociation-output)
-    - [Default Output](#default-output)
     - [Get-JCAssociation -IncludeNames Parameter](#get-jcassociation--includenames-parameter)
     - [Get-JCAssociation -IncludeVisualPath Parameter](#get-jcassociation--includevisualpath-parameter)
     - [Get-JCAssociation -IncludeInfo Parameter](#get-jcassociation--includeinfo-parameter)
@@ -122,7 +123,7 @@ paths           : {System.Object[]}
 This object by default will return seven fields. 
 
 | Field Name         | Description                                                                               |
-|--------------------|-------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------- |
 | action             | Describes the action the command is executing. Get-JCAssociation will always return `Get` |
 | associationType    | Returns [indirect](#indirect-associations) or [direct](#direct-associations)              |
 | id                 | The JumpCloud id for the input object                                                     |
