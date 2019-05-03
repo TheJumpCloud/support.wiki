@@ -96,7 +96,7 @@ Measure-Command { Get-JCSystem | Where-Object hostname -like "win7x64tpm" }
 TotalSeconds      : 6.5811725
 ```
 
-In this example `Where-Object` is used to search all systems returned after calling `Get-JCSystem`. PowerShell searches through all `1420` objects using the pipeline and `Where-Objet` is used to find only the objects where the hostname is equal `win7x64tpm`. This operation takes `6.5 seconds`.
+In this example `Where-Object` is used to search all systems returned after calling `Get-JCSystem`. PowerShell searches through all `1420` objects using the pipeline and `Where-Object` is used to find only the objects where the hostname is equal `win7x64tpm`. This operation takes `6.5 seconds`.
 
 
 ### The Right Way to Search
