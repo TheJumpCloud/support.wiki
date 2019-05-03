@@ -24,6 +24,7 @@ Check our the command [[Get JCBackup]] which can be used to backup User, System,
 #### See Examples
  Find copy and pastable examples in the [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
 
+Are you working with a large data set? [See how to do this in the most efficient manner](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets).
 
 #### New to PowerShell?
 Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics) and learn how to use the commands and navigate the built in help system
