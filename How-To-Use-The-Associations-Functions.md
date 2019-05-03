@@ -24,7 +24,7 @@ As a JumpCloud tenant is configured objects are created.
 
 Typically, object types are what you see on the left-hand pane of the admin console; where as a specific object is what you see in the main page of the admin console after you click on the object type.
 
-![Example Object](https://s3.amazonaws.com/jumpcloud-kb/Knowledge+Base+Photos/Getting+Started/UserPanel.png)
+![Example Object](https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Files/JCObject_Description.png)
 
 # What Are Associations?
 
