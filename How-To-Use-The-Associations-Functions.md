@@ -19,7 +19,7 @@
 
 Any discrete item within a JumpCloud tenant is a JumpCloud object with a unique JumpCloud `id`.
 
-JumpCloud object can be of the following types: `active_directory, application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
+JumpCloud object can be of the following types: `application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
 
 As a JumpCloud tenant is configured objects are created.
 
@@ -137,7 +137,7 @@ This object by default will return seven fields.
 
 When using **Get-JCAssocitaion** you must specify an object type.
 
-JumpCloud object can be of the following types: `active_directory, application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
+JumpCloud object can be of the following types: `application, command, g_suite, ldap_server, office_365, policy, radius_server, system_group, system, user_group, user, directory`.
 
 After an object type is specified a `name` or `id` value must be entered to identify the object to query.
 
