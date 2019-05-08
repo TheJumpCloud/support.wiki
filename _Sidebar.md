@@ -11,6 +11,7 @@
 
 *Authentication*
 * [[ Connect JCOnline]]
+* [[Get JCAssociation]]
 * [[Get JCOrganization]]
 * [[Set-JCOrganization]]
 
