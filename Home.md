@@ -19,12 +19,15 @@ Quickly install the module on Mac, Linux, or Windows [with a few clicks](https:/
 
 Users can be updated in bulk, added to groups in mass, and bound to systems using the command [[Update JCUsersFromCSV]].
 
-Check our the command [[Get JCBackup]] which can be used to backup User, System, and Group directory information to CSV files. 
+Check our the command [[Get JCBackup]] which can be used to backup User, System, and Group directory information to CSV files.
+
+Use [Get-JCAssociation](https://github.com/TheJumpCloud/support/wiki/How-To-Use-The-Associations-Functions) to backup other directory information.
 
 #### See Examples
  Find copy and pastable examples in the [JumpCloud PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
 
 Are you working with a large data set? [See how to do this in the most efficient manner](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets).
+
 
 #### New to PowerShell?
 Take five minutes to read the [JumpCloud PowerShell module command basics](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#command-basics) and learn how to use the commands and navigate the built in help system
