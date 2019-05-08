@@ -11,11 +11,11 @@
 
 *Authentication*
 * [[ Connect JCOnline]]
-* [[Get JCAssociation]]
 * [[Get JCOrganization]]
-* [[Set-JCOrganization]]
+* [[Set JCOrganization]]
 
 *Import and Backup*
+* [[Get JCAssociation]]
 * [[New JCImportTemplate]]
 * [[Import JCUsersFromCSV]]
 * [[Update JCUsersFromCSV]]
