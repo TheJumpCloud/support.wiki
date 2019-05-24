@@ -1,4 +1,4 @@
-| **QUICK LINKS**                                                                                                                                   |
+| **REFERENCES**                                                                                                                                    |
 |:--------------------------------------------------------------------------------------------------------------------------------------------------|
 | [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)             |
 | [JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)                |
