@@ -1,47 +1,79 @@
-### Quick Links
-- [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
-- [Get started by learning the JumpCoud PowerShell module command basics](#command-basics)
-- See the module in action for Importing Users from a CSV file with our [Basic Import](https://youtu.be/WSE5_uGYcIc) and [Advanced Import](https://youtu.be/L2hP-XtUJH8) YouTube tutorials
-- [Check out the JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
-- [Using the PowerShell module with large data sets](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets)
+| **QUICK LINKS**                                                                                                                                   |
+|:--------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)             |
+| [JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)                |
+| [Using the PowerShell module with large data sets](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets) |
+| [How to use the associations functions](https://github.com/TheJumpCloud/support/wiki/How-To-Use-The-Associations-Functions)                       |
 
-### JumpCloud PowerShell Commands Example Library
+Navigate to copy and pastable PowerShell examples and usage explanations using the below links.
 
-| Users                                                                                                                             | Groups                                                                                                                                | Systems and System Users                                                                                                                                                                          | Commands and Command Results                                                                          |
-|:----------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------|
-| [Querying User Information](#querying-user-information)                                                                           | [Querying User Groups](#querying-user-groups)                                                                                         | [Querying System Information](#querying-system-information)                                                                                                                                       | [Importing JumpCloud Commands](#importing-jumpcloud-commands)                                         |
-| [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)                                 | [Creating User Groups](#creating-user-groups)                                                                                         | [Enabling systems for MFA login](#enabling-systems-for-mfa-login)                                                                                                                                 | [Invoking JumpCloud Commands](#invoking-jumpcloud-commands)                                           |
-| [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)                                                             | [Adding Users To Groups](#adding-users-to-groups)                                                                                     | [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)                                                                                     | [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)                             |
-| [Password Changes And Unlocks](#password-changes-and-unlocks)                                                                     | [Removing Users From Groups](#removing-users-from-groups)                                                                             | [Querying System User Information](#querying-system-user-information)                                                                                                                             | [Querying the Output of JumpCloud Command Results](#querying-the-output-of-jumpcloud-command-results) |
-| [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)                                                 | [Querying System Groups](#querying-system-groups)                                                                                     | [Adding System Users](#adding-system-users)                                                                                                                                                       | [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)             |
-| [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)                                                             | [Creating System Groups](#creating-system-groups)                                                                                     | [Removing System Users](#removing-system-users)                                                                                                                                                   | [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)                             |
-| [ Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)                                                                | [Adding Systems To Groups](#adding-systems-to-groups)                                                                                 | [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)                                                                                       |                                                                                                       |
-| [Exporting User Information To CSV](#exporting-user-information-to-csv)                                                           | [Removing System From Groups](#removing-system-from-groups)                                                                           | [Exporting System Information to CSV](#exporting-system-information-to-csv)                                                                                                                       |                                                                                                       |
-| [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)                                             | [Exporting JumpCloud User and System Groups With Group Members To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)            | [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups) |                                                                                                       |
-| [Report On Users Password Set Date](#report-on-users-password-set-date)                                                           | [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)       | [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)                                                                                     |                                                                                                       |
-| [Updating The Email Address Domain For All JumpCloud Users](#updating-the-email-address-domain-for-all-jumpcloud-users)           | [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file) | [Adding or Removing JumpCloud User System Bindings In Bulk Using a CSV File](#adding-or-removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)                                         |                                                                                                       |
-| [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results) | [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)                     | [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)                                                                                                       |                                                                                                       |
-|                                                                                                                                   |                                                                                                                                       | [Remove systems after X days of inactivity](#Remove-systems-after-X-days-of-inactivity)                                                                                                           |                                                                                                       |
-|                                                                                                                                   |                                                                                                                                       | [Enable MFA for a Group of Systems](#enable-mfa-for-a-group-of-systems)                                                                                                                           |                                                                                                       |
+- [JumpCloud PowerShell Module Command Basics](#jumpcloud-powershell-module-command-basics)
+  - [New & Add commands](#new--add-commands)
+  - [Get commands](#get-commands)
+  - [Set commands](#set-commands)
+  - [Remove commands](#remove-commands)
+- [Managing JumpCloud Users](#managing-jumpcloud-users)
+  - [Querying User Information](#querying-user-information)
+  - [Exporting User Information To CSV](#exporting-user-information-to-csv)
+  - [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)
+  - [Report On Users Password Set Date](#report-on-users-password-set-date)
+  - [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)
+  - [Password Changes And Unlocks](#password-changes-and-unlocks)
+  - [Updating JumpCloud User Passwords in bulk using a CSV file](#updating-jumpcloud-user-passwords-in-bulk-using-a-csv-file)
+  - [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
+  - [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
+  - [Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)
+  - [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)
+  - [Updating The Email Address Domain For All JumpCloud Users](#updating-the-email-address-domain-for-all-jumpcloud-users)
+- [Managing JumpCloud User Groups](#managing-jumpcloud-user-groups)
+  - [Creating User Groups](#creating-user-groups)
+  - [Querying User Groups](#querying-user-groups)
+  - [Adding Users To Groups](#adding-users-to-groups)
+  - [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)
+  - [Removing Users From Groups](#removing-users-from-groups)
+  - [Exporting JumpCloud User and System Groups To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)
+- [Managing JumpCloud Systems](#managing-jumpcloud-systems)
+  - [Querying System Information](#querying-system-information)
+  - [Exporting System Information to CSV](#exporting-system-information-to-csv)
+  - [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)
+  - [Enabling systems for MFA login](#enabling-systems-for-mfa-login)
+  - [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)
+  - [Remove systems after X days of inactivity](#remove-systems-after-x-days-of-inactivity)
+- [Managing JumpCloud System Users](#managing-jumpcloud-system-users)
+  - [Querying System User Information](#querying-system-user-information)
+  - [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)
+  - [Adding System Users](#adding-system-users)
+  - [Removing System Users](#removing-system-users)
+  - [Adding JumpCloud User System Bindings In Bulk Using a CSV File](#adding-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
+  - [Removing JumpCloud User System Bindings In Bulk Using a CSV File](#removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
+  - [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)
+- [Managing JumpCloud System Groups](#managing-jumpcloud-system-groups)
+  - [Creating System Groups](#creating-system-groups)
+  - [Querying System Groups](#querying-system-groups)
+  - [Adding Systems To Groups](#adding-systems-to-groups)
+  - [Removing System From Groups](#removing-system-from-groups)
+  - [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file)
+  - [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)
+  - [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)
+  - [Enable MFA for a Group of Systems](#enable-mfa-for-a-group-of-systems)
+- [Commands and Command Results](#commands-and-command-results)
+  - [Importing JumpCloud Commands](#importing-jumpcloud-commands)
+  - [Invoking JumpCloud Commands](#invoking-jumpcloud-commands)
+  - [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)
+  - [Querying the Output of JumpCloud Command Results](#querying-the-output-of-jumpcloud-command-results)
+  - [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)
+  - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
+- [Advanced Usage](#advanced-usage)
+  - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
+  - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
 
-### Jump To
-- [Examples for Managing Users](#managing-jumpcloud-users)
-- [Examples for Managing System Users](#managing-jumpcloud-system-users)
-- [Examples for Managing Systems](#managing-jumpcloud-systems)
-- [Examples for Managing User Groups](#managing-jumpcloud-user-groups)
-- [Examples for Managing System Groups](#managing-jumpcloud-system-groups)
-- [Examples for Managing Commands and Command Results](#commands-and-command-results)
-
-
-<!-- /TOC -->
-
-### Command Basics
+# JumpCloud PowerShell Module Command Basics
 
 PowerShell commands are all created with a 'verb-noun' syntax. The verb defines the action and the noun defines the object or objects that the action will apply to. It is best practice for all commands to be written with a singular noun though many commands return multiple objects.
 
 Each set of JumpCloud user commands contain four general functions.
 
-#### New/Add commands
+## New & Add commands
 
 'New/Add' commands create new objects like JumpCloud users of JumpCloud user groups.
 
@@ -50,8 +82,7 @@ Commands that start with 'New/Add' have mandatory values that must be specified 
 Example:
 
 ```PowerShell
-
- New-JCUser
+New-JCUser
 
 cmdlet New-JCUser at command pipeline position 1
 Supply values for the following parameters:
@@ -59,17 +90,16 @@ firstname: Cool
 lastname: Dude
 username: cool.dude
 email: cool.dude@sup.com
+```
 
-  ```
-  In the above example the mandatory parameters for the command New-JCUser were not populated and the shell prompted for each mandatory parameter before executing the command.
+In the above example the mandatory parameters for the command New-JCUser were not populated and the shell prompted for each mandatory parameter before executing the command.
 
-  ```PowerShell
+```PowerShell
 
-   New-JCUser -firstname Cool -lastname Dude -username cool.dude -email cool.dude@sup.com
+ New-JCUser -firstname Cool -lastname Dude -username cool.dude -email cool.dude@sup.com
 
-  ```
+```
 In this example each of the mandatory fields for the New-JCUser command are populated.
-
 
 In addition to mandatory fields there are also optional fields that can be used when using New/Add commands. To find all available optional parameters navigate to the help documentation for the command.
 
@@ -79,11 +109,11 @@ PowerShell has a built in help system that can be access by typing 'Help' and th
 
 Example:
 
-  ```PowerShell
+```PowerShell
 
-   Help New-JCUser
+ Help New-JCUser
 
-  ```
+```
  To exit out of the help system and return back to the shell press *Q*
 
 You can also access online help directly from the shell by adding the '-online' flag to the help command.
@@ -92,7 +122,7 @@ Example:
 
 ```PowerShell
 
- Help New-JCUser -Online
+Help New-JCUser -Online
 
 ```
 
@@ -129,11 +159,11 @@ Default value: None
 Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 
-
 ```
+
 The above examples shows two parameters for the 'New-JCUser' command. The parameter 'email' is required which can be seen as 'Required: True'. The parameter 'enable_user_portal_multifactor' is optional which can be seen as 'Required: False'.
 
-#### Get commands
+## Get commands
 
 Get commands return information describing a specific JumpCloud object or group of objects.
 
@@ -204,7 +234,7 @@ _id                            : 5a565e5d275828e303a71139
 
 This example uses the Get-JCUser command to lookup a specific user by specifying the '-Username'. Note that 'Username' is a case specific field.
 
-#### Set commands
+## Set commands
 
 Set commands update existing objects within JumpCloud. Set commands can be used to modify all the parameters of JumpCloud objects that are not immutable. To locate the parameters that can be modified for a given Set command lookup the commands available parameters. Reference how to locate parameters on a JumpCloud command as described in the New/ADD commands section above.
 
@@ -248,7 +278,7 @@ _id                            : 5a565e5d275828e303a71139
 ```
 This example updates the user cool.dude and changes the users firstname from 'cool' to 'coolest' and the users lastname from 'dude' to 'dudet'
 
-#### Remove commands
+## Remove commands
 
 Remove commands remove objects or associations between objects. Remove commands by default will show a warning prompt with the associated action when called.
 
@@ -275,10 +305,9 @@ cool.dude Deleted
 ```
 **Be very careful when using the '-force' parameter there is no undo button**
 
+# Managing JumpCloud Users
 
-### Managing JumpCloud Users
-
-#### Querying User Information
+## Querying User Information
 
 ```PowerShell
 
@@ -332,7 +361,7 @@ Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDay
 ```
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 30 days and only returns their username and created date using the '-returnProperties' parameter. 
 
-#### Exporting User Information To CSV
+## Exporting User Information To CSV
 
 ```PowerShell
 
@@ -350,7 +379,7 @@ Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDay
 ```
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 7 days and exports their 'username', 'created date', and 'email' to the CSV 'NewUsers.csv'.
 
-#### Gathering User Password Expiration Information
+## Gathering User Password Expiration Information
 
 ```PowerShell
 
@@ -401,7 +430,39 @@ Get-JCUserGroupMember -GroupName $GroupName  |% { Get-JCUser -userid $_.UserID |
 
 Queries all the password expiration dates for users in the user group specified for the value of the variable `$GroupName` and calculates the date of the week their password will expire.
 
-#### Enabling 2FA For The User Portal
+## Report On Users Password Set Date
+
+The below examples are only applicable for orgs that have a default password expiration date set and enforced. To enable this login to the JumpCloud admin console and navigate to the "Settings" and "Security" tab. Under the header "Password Aging" on the "Settings/Security" tab check the box and enter a value in the field for "Password expires after ' ' days" and then save the settings page.
+
+By setting a value for this field each JumpCloud user object will have a new field "password_expiration_date".
+
+Until this value is set this field will not be present on user objects over the JumpCloud API.
+
+You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enfore the expiration policy for your users.
+
+The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with exiting passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
+
+By default all JumpCloud console dates are set in UTC.
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {(Get-Date($_.password_expiration_date)).AddDays(-90)}} | Sort-Object password_set_date -Descending
+```
+This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days. Update  "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45).
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending
+```
+
+This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours. Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
+
+```PowerShell
+Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending | Export-Csv "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv"
+```
+
+This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
+
+
+## Enabling 2FA For The User Portal
 
 ```PowerShell
 
@@ -440,7 +501,7 @@ This command shows all users who have completed the MFA configuration for the us
 ```
  This command will enable user portal MFA for all users within the JumpCloud User Group 'Sales'.
 
-#### Password Changes And Unlocks
+## Password Changes And Unlocks
 
 ```PowerShell
 
@@ -481,9 +542,9 @@ If the password for a JumpCloud user account expires and the user account is bou
 
 The command 'New-RandomPassword' can be found within the module [RandomUser](https://www.powershellgallery.com/packages/RandomUser)
 
-#### Updating JumpCloud User Passwords in bulk using a CSV file
+## Updating JumpCloud User Passwords in bulk using a CSV file
 
-#### Step 1: Create the CSV file
+**Step 1: Create the CSV file**
 
 Create a CSV file with a two column headings *Username* and *Password*
 
@@ -504,7 +565,7 @@ jcuser.two,Twotwotwo2!
 jcuser.three,Threethreethree3!
 ```
 
-#### Step 2: Import the CSV
+**Step 2: Import the CSV**
 
 Example using the above file *passwordupdate.csv* to update three JumpCloud users passwords:
 
@@ -518,7 +579,7 @@ Example using the above file *passwordupdate.csv* to update three JumpCloud user
 This example takes the above file *passwordupdate.csv* as input for the command Set-JCUser and updates each users password in the CSV file.
 
 
-#### Adding and Modifying Custom Attributes
+## Adding and Modifying Custom Attributes
 
 ```PowerShell
 
@@ -532,7 +593,7 @@ For each custom attribute specified there are two parameters that populate, the 
 
 If an attribute exists on the user being modified with a matching Attribute_name then the value for this attribute will be updated. If an attribute does not exist for the 'Attribute_name' then a new attribute will be added for the user.
 
-#### Adding Custom Attributes in Bulk
+## Adding Custom Attributes in Bulk
 
 Custom attributes can be added to existing users in bulk using a .CSV file.
 
@@ -587,7 +648,7 @@ Next I'll import this information using 'ForEach-Object' and 'Import-CSV'
 
 This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute.
 
-### Releasing Users From AD Bridge
+## Releasing Users From AD Bridge
 
 ```PowerShell
 
@@ -612,10 +673,50 @@ Releases all users in the JumpCloud user group 'Dev' from AD Bridge so their use
 ```
 Releases all JumpCloud users from AD Bridge so their user accounts can be fully managed by JumpCloud.
 
+## Send Activation or Password Reset Emails
 
-### Managing JumpCloud user groups
+```powershell
+Send-JCPasswordReset -username jcuser.one
+```
 
-#### Creating User Groups
+Sends an activation or reset email to JumpCloud user with username 'jcuser.one'
+
+```powershell
+Get-JCUserGroupMember -GroupName NewUsers | Send-JCPasswordReset
+```
+
+Sends an activation or reset email to all members of the JumpCloud user group 'NewUsers'. 
+
+```powershell
+Get-JCUser -activated $false | Send-JCPasswordReset
+```
+
+Sends an activation email to all JumpCloud users who are in an inactive state. Users that are inactive have not yet set their JumpCloud user passwords.
+
+```powershell
+Get-JCUser -activated $false -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-7) -returnProperties username | Send-JCPasswordReset
+```
+
+Sends an activation email to all JumpCloud users who are in an inactive state and were created in the last seven days. Users that are inactive have not yet set their JumpCloud user passwords.
+
+## Updating The Email Address Domain For All JumpCloud Users
+
+```PowerShell
+ Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
+```
+
+Prior to running this command users primary email addresses should be updated on the opposite of the directory sync, Office 365, G Suite, or both, **prior** to running the above update command.
+
+Keep the directorty sync active and **do not** deactiavte associated directory syncs when making changes to users on the opposite of the directory sync.
+
+This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-custom-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
+
+To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
+
+
+# Managing JumpCloud User Groups
+
+## Creating User Groups
 
 ```PowerShell
 
@@ -640,7 +741,7 @@ Admin     5a57e509c9118062fb6a0217 Created
 
 Creates four JumpCloud user groups by first creating an array of the new groups and then using 'Foreach' to create a group for each object in the array.
 
-#### Querying User Groups
+## Querying User Groups
 
 ```PowerShell
 
@@ -691,7 +792,7 @@ Exports all JumpCloud users within JumpCloud user groups that contain the word '
 
 Returns all the JumpCloud groups that the user 'bobby.boy' is a member of
 
-#### Adding Users To Groups
+## Adding Users To Groups
 
 ```PowerShell
 
@@ -735,9 +836,9 @@ Adds all JumpCloud users that have the custom attribute 'Department' set with a 
 
 Adds the oldest 10 JumpCloud user accounts to the JumpCloud group 'FirstTen'
 
-#### Modifying JumpCloud Group Membership In Bulk Using a CSV File
+## Modifying JumpCloud Group Membership In Bulk Using a CSV File
 
-#### Step 1: Create the CSV
+ **Step 1: Create the CSV**
 
 The commands [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember) and [Remove-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-RemoveUserGroupMember) have two mandatory parameters: **GroupName** and **UserName**
 
@@ -760,7 +861,7 @@ All Users, max.weinberg
 
 **Note: The JumpCloud user groups in this CSV must already exist and both GroupNames and Usernames are case sensitive**
 
-#### Step 2: Import the CSV
+**Step 2: Import the CSV**
 
 Example using above file *groupimport.csv* and the command [Add-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
 
@@ -818,7 +919,7 @@ All Users       max.weinberg      6a68boba4464ea0903d2ba88 {"message":"Not Found
 If a user is not a member of the Group the output will display "{"message":"Not Found"}"
 
 
-#### Removing Users From Groups
+## Removing Users From Groups
 
 ```PowerShell
 
@@ -847,7 +948,7 @@ PS > Get-JCUserGroupMember $RemoveGroup | ForEach-Object { Get-JCUser -Username 
 
 First the variable '$RemoveGroup' is set to 'Sales'. Next each member of the group 'Sales' is queried to see if the user account is locked. If the user account is locked the user is removed from the 'Sales' group.
 
-#### Exporting JumpCloud User and System Groups To CSV
+## Exporting JumpCloud User and System Groups To CSV
 
 ```PowerShell
 
@@ -881,8 +982,9 @@ Get-JCGroup -Type System -Name 'Mac Systems' | Get-JCSystemGroupMember | Export-
 
 This command will export a single JumpCloud system group membership to a CSV file. In this example, the JumpCloud System Group named 'Mac Systems' is exported to the CSV file 'MacSystems.CSV'.    
 
-### Managing JumpCloud Systems
-#### Querying System Information
+# Managing JumpCloud Systems
+
+## Querying System Information
 
 ```PowerShell
 
@@ -945,7 +1047,7 @@ Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddD
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and only returns the hostname and active properties using the '-returnProperties' parameter. 
 
 
-#### Exporting System Information to CSV
+## Exporting System Information to CSV
 
 ```PowerShell
 
@@ -963,7 +1065,7 @@ Backs up JumpCloud system information to CSV. A CSV backup file containing all s
 
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and returns the hostname, os, and version properties using the '-returnProperties' parameter and then exports this information to the CSV file 'NewSystemsPast30.csv'
 
-#### Updating system displayName to match system hostName
+## Updating system displayName to match system hostName
 
 ```PowerShell
 
@@ -972,7 +1074,7 @@ Uses the parameter '-filterDateProperty' which creates the two dynamic parameter
 ```
 If a systems hostName changes the 'displayName' for the system will not be updated in the JumpCloud UI. The above command will set the JumpCloud displayName to the current system hostname for all systems in a JumpCloud tenant.
 
-#### Enabling systems for MFA login
+## Enabling systems for MFA login
 
 ```PowerShell
 
@@ -990,13 +1092,75 @@ Get-JCSystem -os *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
 ```
 Gets all JumpCloud Mac systems and enables MFA login for them using the search filter '-os' which takes wildcard input.
 
+## Reporting on and Removing Duplicate Systems
 
-####
+```PowerShell
+Get-JCSystem | Group-object serialNumber
+```
+This will display all JumpCloud systems grouped by serialNumber. Any entry with a count greater then 1 contains an duplicate.
+
+```PowerShell
+Get-JCSystem | Group-object serialNumber | Where-Object Count -GT 1 
+```
+This will only display JumpCloud systems that have duplicate entries.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id | Format-Table }
+```
+This example will show the details of all duplicate systems.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -First 1}
+```
+This example will show the systems that have duplicate entries but only reveal the system that has checked in most recently. This would be the system to not remove and preserve when doing duplicate clean ups.
+
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1}
+```
+This example will show all the duplicate systems that should be cleaned up or deleted. The system that has checked in most recently is skipped in this output.
 
 
-### Managing JumpCloud System Users
+```PowerShell
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1 | Remove-JCSystem -force} 
+```
+**BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
 
-#### Querying System User Information
+## Remove systems after X days of inactivity
+
+This script will find all systems which have not been in contact with JumpCloud for X days back, then prompt the user for confirmation, and will then remove the systems from the JumpCloud console. Populate the variable `$DaysOlderThan` with how many days back to filter on, in this example `100` is used.
+
+```PowerShell
+$DaysOlderThan = '100'
+$SystemsToRemove = Get-JCSystem | Where-Object {$_.lastContact -lt ((Get-Date).AddDays(-$DaysOlderThan)).ToUniversalTime()}
+If ($SystemsToRemove)
+{
+    $SystemsToRemove | Format-Table -Property HostName, DisplayName, LastContact
+    Do
+    {
+        $response = Read-Host -Prompt:('Are you sure you want to remove these systems? [Y/N]')
+        If ($response.ToUpper() -eq 'Y')
+        {
+            $SystemsToRemove | Remove-JCSystem -force
+        }
+        If ($response.ToUpper() -eq 'N')
+        {
+            Write-Host ('Not performing any action.')
+        }
+    }
+    Until ($response.ToUpper() -in ('Y', 'N'))
+}
+Else
+{
+    Write-Error ('No systems found to remove!')
+}
+```
+
+**BE VERY CAREFUL** this command will remove systems from JumpCloud.
+
+
+# Managing JumpCloud System Users
+
+## Querying System User Information
 
 ```PowerShell
 
@@ -1030,7 +1194,7 @@ Returns all JumpCloud managed systems that the user 'shane.tune' is bound to by 
 ```
 Returns all JumpCloud system users on JumpCloud Mac systems
 
-#### Export all JumpCloud system user information to CSV
+## Export all JumpCloud system user information to CSV
 
 ```PowerShell
 
@@ -1040,7 +1204,7 @@ Get-JCBackup -SystemUsers
 
 Backs up JumpCloud system user information to CSV. A CSV backup file containing all system user information will be created within the current working directory when this command is run.
 
-#### Adding System Users
+## Adding System Users
 
 ```PowerShell
 
@@ -1057,7 +1221,7 @@ Get-JCSystemUser -SystemID '5a0795nnie7127f4ev2erb154a' | Add-JCSystemUser -Syst
 ```
 Adds all JumpCloud users that are bound to JumpCloud system with SystemID '5a0795nnie7127f4ev2erb154a' to JumpCloud system '6a0795nnie7127f4ev2erb154b' with administrator permissions.
 
-#### Removing System Users
+## Removing System Users
 
 ```PowerShell
 
@@ -1074,8 +1238,81 @@ Removes the JumpCloud user with username 'cclemons' from the system with SystemI
 ```
 Removes all JumpCloud users from system with SystemID '5a0795nnie7127f4ev2erb154a' who do not have admin rights on the machine. A warning will not display because the '-force' parameter is used.
 
+## Adding JumpCloud User System Bindings In Bulk Using a CSV File
 
-#### Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups
+**Step 1: Create the CSV**
+
+The commands [Add-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Add-JCSystemUser) has three parameters, SystemID (The ID of the system to modify), username (The user to add to the system), and Administrator (A True/False value to set the user as admin on the system.).
+
+Create a CSV file that has a columns named  *username*, *SystemID*, and *Administrator*.
+
+Then fill out the columns with an entry for each JumpCloud system you wish to modify and input the username of the user to add to the systema and a 'True/False' value to denote if the user should be an administrator on the system.
+
+Example contents for a CSV file named *systemusers.csv*:
+
+```csv
+username,SystemID,Administrator
+cool.dude,5b2a6a7e318d48746c4d88b6,True
+bro.hondo,5b2a78ba4a768f6ba1c3fe77,False
+cat.dog,5b2a8b2862cab80d13da15f2,False
+cool.dude,5b2a78ba4a768f6ba1c3fe77,True
+bro.hondo,5b2a8b2862cab80d13da15f2,False
+```
+
+**Step 2: Import the CSV**
+
+In PowerShell navigate to the location of the CSV file (using cd "path to csv").
+
+Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
+
+The '-Administrator' parameter is expecting a boolen True/False value and a string/boolean conversion is done to satisfy this requirement. 
+
+Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
+
+Example using above file *systemusers.csv.csv* and the command [Add-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Add-JCSystemUser):
+
+```PowerShell
+Import-Csv ./systemusers.csv | % {Add-JCSystemUser -Username $_.username -SystemID $_.SystemID -Administrator ([System.Convert]::ToBoolean($_.Administrator))}
+```
+
+## Removing JumpCloud User System Bindings In Bulk Using a CSV File
+
+*Removing JumpCloud users from JumpCloud systems with disable the local account* **Removing permissions does not delete local accounts**
+
+**Step 1: Create the CSV**
+
+The commands [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser) has two parameters, SystemID (The ID of the system to modify) and username (The user to remove from the system).
+
+Create a CSV file that has a columns named  *username* and *SystemID*. 
+
+Then fill out the columns with an entry for each JumpCloud system you wish to modify and input the username of the user to remove from the system.
+
+Example contents for a CSV file named *systemusers.csv*:
+
+```csv
+username,SystemID,
+cool.dude,5b2a6a7e318d48746c4d88b6
+bro.hondo,5b2a78ba4a768f6ba1c3fe77
+cat.dog,5b2a8b2862cab80d13da15f2
+cool.dude,5b2a78ba4a768f6ba1c3fe77
+bro.hondo,5b2a8b2862cab80d13da15f2
+```
+
+**Step 2: Import the CSV**
+
+In PowerShell navigate to the location of the CSV file (using cd "path to csv").
+
+Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
+
+Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
+
+Example using above file *systemusers.csv.csv* and the command [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser):
+
+```PowerShell
+Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -SystemID $_.SystemID -force}  
+```
+
+## Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups
 
 By default when associating a JumpCloud system group to a JumpCloud user group all of the JumpCloud users within the JumpCloud user group will be created as standard users and not be granted administrative permissions to the systems within the JumpCloud system group. Only JumpCloud users configured as Global Administrators (Sudo=$true) will be given administrative permissions on these systems.
 
@@ -1108,8 +1345,9 @@ Get-JCSystemGroupMember -GroupName $SystemGroup | Get-JCSystemUser | Where-Objec
 In this example the JumpCloud users within the JumpCloud user group 'SalesUsers' are set as standard users on all systems within the JumpCloud system group 'SalesMachines'. The command 'Set-JCSystem' is used to modify the system permissions.
 
 
-### Managing JumpCloud System Groups
-#### Creating System Groups
+# Managing JumpCloud System Groups
+
+## Creating System Groups
 
 ```PowerShell
 
@@ -1134,7 +1372,7 @@ AdminMachines     5a85f57e45886d7d22a3676d Created
 
 Creates four JumpCloud System Groups by first creating an array of the new groups and then using 'Foreach' to create a group for each object in the array.
 
-#### Querying System Groups
+## Querying System Groups
 
 ```PowerShell
 
@@ -1185,7 +1423,7 @@ Exports all JumpCloud systems within all JumpCloud System Groups that contain th
 
 Returns all the JumpCloud groups that the system with SystemID '5l733u59c244f2yr0oc55ks9' is a member of using the pipeline and the alias '?' for the command Where-Object
 
-#### Adding Systems To Groups
+## Adding Systems To Groups
 
 ```PowerShell
 
@@ -1229,7 +1467,7 @@ Adds all JumpCloud systems that are active to the JumpCloud System Group ActiveS
 
 Adds the oldest 10 JumpCloud systems to the JumpCloud System Group 'FirstTen'
 
-#### Removing System From Groups
+## Removing System From Groups
 
 ```PowerShell
 
@@ -1249,9 +1487,9 @@ PS > Get-JCSystemGroupMember $RemoveGroup | ForEach-Object { Get-JCSystem -Syste
 
 First the variable '$RemoveGroup' is set to 'MFA_disabled'. Next each system member of the group 'MFA_disabled' is queried to see if MFA has been configured. If MFA has been enabled the system is removed from the 'MFA_disabled' group.
 
-#### Creating JumpCloud User or System Groups in Bulk from a CSV file
+## Creating JumpCloud User or System Groups in Bulk from a CSV file
 
-#### Step 1: Create the CSV
+**Step 1: Create the CSV**
 
 The commands [New-JCUserGroup](https://github.com/TheJumpCloud/support/wiki/New-JCUserGroup) and [New-JCSystemGroup](https://github.com/TheJumpCloud/support/wiki/New-JCSystemGroup) both have a single mandatory parameter: **GroupName**
 
@@ -1270,7 +1508,7 @@ Group4
 Group5
 ```
 
-#### Step 2: Import the CSV
+**Step 2: Import the CSV**
 
 Example using the above file *groupimport.csv* to create JumpCloud user groups:
 
@@ -1321,9 +1559,44 @@ Group4 5suhh00e232e110d42375e94 Created
 Group5 5suhh00e1f24757f6e06fa71 Created
 
 ```
+## Modifying JumpCloud Systems In Bulk Using a CSV File
+
+**Step 1: Create the CSV**
+
+The commands [Set-JCSystem](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem) has one mandatory parameter 'SystemID' and five optional parameters. Locate the name of the parameter you wish to modify in the [Set-JCSystem parameter documentation](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem#parameters).
+
+Create a CSV file that has a column named SystemID and columns for the parameters you wish to modify in bulk.
+
+For this example we will update the displayName parameter. 
+
+Then fill out the columns with an entry for each JumpCloud system you wish to modify and input a value for the parameter being modified.
+
+Example contents for a CSV file named *systemupdate.csv*:
+
+```csv
+SystemID, displayName
+69dbdbe7f940954c24cea846, bobs.system
+5a4969e671ce91367a22c4c4, bruce.system
+5b194a5c86d0293dbee0ee07, mary.system
+```
+
+**Step 2: Import the CSV**
+
+In PowerShell navigate to the location of the CSV file (using cd "path to csv")  and pipe "Import-CSV -path "csvname" into the Set-JCSystem command.
+
+Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
+
+Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html). 
+
+Example using above file *systemupdate.csv* and the command [Set-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
+
+```PowerShell
+Import-Csv -Path ./systemupdate.csv | % {Set-JCSystem -SystemID $_.SystemID -displayName $_.DisplayName}
+
+```
 
 
-#### Enabling MFA for all members of a JumpCloud user group
+## Enabling MFA for all members of a JumpCloud user group
 
 ```PowerShell
 
@@ -1339,10 +1612,17 @@ Get-JCUserGroupMember -GroupName 'Students' | Set-JCUser -enable_user_portal_mul
 
 This command will trigger an MFA invite for all members of the JumpCloud user group 'Students' and enforce MFA login for the JumpCloud user portal for their accounts. If MFA is enabled for any existing members of the group they will not receive the invite.  To modify this command for your organization change 'Students' to the name of the JumpCloud group you wish to enable MFA for.
 
+## Enable MFA for a Group of Systems
 
-### Commands and Command Results
+```PowerShell
+Get-JCSystemGroupMember -GroupName "MFA Enabled" | Set-JCSystem -allowMultiFactorAuthentication $true
+```
 
-#### Importing JumpCloud Commands
+This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA authenticaion for all users that have multifactor authenticaion enabled on the target machines in the JumpCloud system group `MFA Enabled`. **Note** that this command enabled this value for existing members of the JumpCloud system group. To enable MFA for future members of the system group this command will need to re-run.
+
+# Commands and Command Results
+
+## Importing JumpCloud Commands
 
 [Import-JCCommand](https://github.com/TheJumpCloud/support/wiki/Import-JCCommand) imports curated JumpCloud commands crafted by JumpCloud Admins into a JumpCloud tenant.  
 
@@ -1360,7 +1640,7 @@ This can be found under the **Import This Command** header for each command with
 
 Example for command [Mac - List All Users](https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Mac%20Commands/Mac%20-%20List%20All%20Users.md)
 
-#### *Import This Command*
+**Import This Command**
 
 To import this command into your JumpCloud tenant run the below command using the [JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)
 
@@ -1371,7 +1651,7 @@ Import-JCCommand -URL 'https://git.io/jccg-Mac-ListAllUsers'
 
 ```
 
-#### Invoking JumpCloud Commands
+## Invoking JumpCloud Commands
 
 JumpCloud commands that are configured run on a 'trigger(webhook)' can be run using the command [Invoke-JCCommand](https://github.com/TheJumpCloud/support/wiki/Invoke-JCCommand).
 
@@ -1418,7 +1698,7 @@ Get-JCCommand | Where-object trigger -Like *macimage* | Invoke-JCCommand
 This command runs all commands configured to 'Run on trigger(webhook)' and configured with trigger names that contain *macimage* on all online the systems associated with the commands.
 
 
-#### Querying JumpCloud Command Results
+## Querying JumpCloud Command Results
 
 ```PowerShell
 
@@ -1475,7 +1755,7 @@ Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).AddDays(-7).ToStri
 
 Return all command results for commands that were run in the past 7 days and displays the name, requestTime, system, and exitCode for each result.
 
-#### Querying the Output of JumpCloud Command Results
+## Querying the Output of JumpCloud Command Results
 
 Within the JumpCloud UI in order to see the 'output' of a command you must click into a specific command result.
 
@@ -1525,7 +1805,7 @@ Get-JCCommandResult | Where-Object Name -eq "Mac - List All Users | v1.0 JCCG" |
 Shows the command results including output for all commands with the name "Mac - List All Users | v1.0 JCCG". 'Format-Table -Wrap' is used to show output in the terminal
 
 
-#### Exporting JumpCloud Command Results to CSV
+## Exporting JumpCloud Command Results to CSV
 
 ```PowerShell
 
@@ -1548,7 +1828,7 @@ Get-JCCommandResult | Where-Object exitCode -NE 0| Get-JCCommandResult -ByID | S
 ```
 Exports the command results including output for all commands that do not have exitCode of '0' to the CSV file 'FailedCommand.csv'
 
-#### Removing JumpCloud Command Results
+## Removing JumpCloud Command Results
 
 ```PowerShell
 
@@ -1581,241 +1861,9 @@ Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-d
 
 Removes all JumpCloud command results run on the current day. Because the '-force' parameter is used a confirm prompt will not display.
 
-#### Send Activation or Password Reset Emails
+# Advanced Usage
 
-```powershell
-Send-JCPasswordReset -username jcuser.one
-```
-
-Sends an activation or reset email to JumpCloud user with username 'jcuser.one'
-
-```powershell
-Get-JCUserGroupMember -GroupName NewUsers | Send-JCPasswordReset
-```
-
-Sends an activation or reset email to all members of the JumpCloud user group 'NewUsers'. 
-
-```powershell
-Get-JCUser -activated $false | Send-JCPasswordReset
-```
-
-Sends an activation email to all JumpCloud users who are in an inactive state. Users that are inactive have not yet set their JumpCloud user passwords.
-
-```powershell
-Get-JCUser -activated $false -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-7) -returnProperties username | Send-JCPasswordReset
-```
-
-Sends an activation email to all JumpCloud users who are in an inactive state and were created in the last seven days. Users that are inactive have not yet set their JumpCloud user passwords.
-
-#### Modifying JumpCloud Systems In Bulk Using a CSV File
-
-#### Step 1: Create the CSV
-
-The commands [Set-JCSystem](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem) has one mandatory parameter 'SystemID' and five optional parameters. Locate the name of the parameter you wish to modify in the [Set-JCSystem parameter documentation](https://github.com/TheJumpCloud/support/wiki/Set-JCSystem#parameters).
-
-Create a CSV file that has a column named SystemID and columns for the parameters you wish to modify in bulk.
-
-For this example we will update the displayName parameter. 
-
-Then fill out the columns with an entry for each JumpCloud system you wish to modify and input a value for the parameter being modified.
-
-Example contents for a CSV file named *systemupdate.csv*:
-
-```csv
-SystemID, displayName
-69dbdbe7f940954c24cea846, bobs.system
-5a4969e671ce91367a22c4c4, bruce.system
-5b194a5c86d0293dbee0ee07, mary.system
-```
-
-#### Step 2: Import the CSV
-
-In PowerShell navigate to the location of the CSV file (using cd "path to csv")  and pipe "Import-CSV -path "csvname" into the Set-JCSystem command.
-
-Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
-
-Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html). 
-
-Example using above file *systemupdate.csv* and the command [Set-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
-
-```PowerShell
-Import-Csv -Path ./systemupdate.csv | % {Set-JCSystem -SystemID $_.SystemID -displayName $_.DisplayName}
-
-```
-
-#### Adding or Removing JumpCloud User System Bindings In Bulk Using a CSV File
-
-#### Adding JumpCloud User System Bindings In Bulk Using a CSV File
-
-#### Step 1: Create the CSV
-
-The commands [Add-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Add-JCSystemUser) has three parameters, SystemID (The ID of the system to modify), username (The user to add to the system), and Administrator (A True/False value to set the user as admin on the system.).
-
-Create a CSV file that has a columns named  *username*, *SystemID*, and *Administrator*.
-
-Then fill out the columns with an entry for each JumpCloud system you wish to modify and input the username of the user to add to the systema and a 'True/False' value to denote if the user should be an administrator on the system.
-
-Example contents for a CSV file named *systemusers.csv*:
-
-```csv
-username,SystemID,Administrator
-cool.dude,5b2a6a7e318d48746c4d88b6,True
-bro.hondo,5b2a78ba4a768f6ba1c3fe77,False
-cat.dog,5b2a8b2862cab80d13da15f2,False
-cool.dude,5b2a78ba4a768f6ba1c3fe77,True
-bro.hondo,5b2a8b2862cab80d13da15f2,False
-```
-
-#### Step 2: Import the CSV
-
-In PowerShell navigate to the location of the CSV file (using cd "path to csv").
-
-Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
-
-The '-Administrator' parameter is expecting a boolen True/False value and a string/boolean conversion is done to satisfy this requirement. 
-
-Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
-
-Example using above file *systemusers.csv.csv* and the command [Add-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Add-JCSystemUser):
-
-```PowerShell
-Import-Csv ./systemusers.csv | % {Add-JCSystemUser -Username $_.username -SystemID $_.SystemID -Administrator ([System.Convert]::ToBoolean($_.Administrator))}
-```
-
-#### Removing JumpCloud User System Bindings In Bulk Using a CSV File
-
-*Removing JumpCloud users from JumpCloud systems with disable the local account* **Removing permissions does not delete local accounts**
-
-#### Step 1: Create the CSV
-
-The commands [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser) has two parameters, SystemID (The ID of the system to modify) and username (The user to remove from the system).
-
-Create a CSV file that has a columns named  *username* and *SystemID*. 
-
-Then fill out the columns with an entry for each JumpCloud system you wish to modify and input the username of the user to remove from the system.
-
-Example contents for a CSV file named *systemusers.csv*:
-
-```csv
-username,SystemID,
-cool.dude,5b2a6a7e318d48746c4d88b6
-bro.hondo,5b2a78ba4a768f6ba1c3fe77
-cat.dog,5b2a8b2862cab80d13da15f2
-cool.dude,5b2a78ba4a768f6ba1c3fe77
-bro.hondo,5b2a8b2862cab80d13da15f2
-```
-
-#### Step 2: Import the CSV
-
-In PowerShell navigate to the location of the CSV file (using cd "path to csv").
-
-Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
-
-Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
-
-Example using above file *systemusers.csv.csv* and the command [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser):
-
-```PowerShell
-Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -SystemID $_.SystemID -force}  
-```
-
-#### Reporting on and Removing Duplicate Systems
-
-```PowerShell
-Get-JCSystem | Group-object serialNumber
-```
-This will display all JumpCloud systems grouped by serialNumber. Any entry with a count greater then 1 contains an duplicate.
-
-```PowerShell
-Get-JCSystem | Group-object serialNumber | Where-Object Count -GT 1 
-```
-This will only display JumpCloud systems that have duplicate entries.
-
-```PowerShell
-Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id | Format-Table }
-```
-This example will show the details of all duplicate systems.
-
-```PowerShell
-Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -First 1}
-```
-This example will show the systems that have duplicate entries but only reveal the system that has checked in most recently. This would be the system to not remove and preserve when doing duplicate clean ups.
-
-```PowerShell
-Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1}
-```
-This example will show all the duplicate systems that should be cleaned up or deleted. The system that has checked in most recently is skipped in this output.
-
-
-```PowerShell
-Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1 | Remove-JCSystem -force} 
-```
-**BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
-
-#### Remove systems after X days of inactivity
-
-This script will find all systems which have not been in contact with JumpCloud for X days back, then prompt the user for confirmation, and will then remove the systems from the JumpCloud console. Populate the variable `$DaysOlderThan` with how many days back to filter on, in this example `100` is used.
-
-```PowerShell
-$DaysOlderThan = '100'
-$SystemsToRemove = Get-JCSystem | Where-Object {$_.lastContact -lt ((Get-Date).AddDays(-$DaysOlderThan)).ToUniversalTime()}
-If ($SystemsToRemove)
-{
-    $SystemsToRemove | Format-Table -Property HostName, DisplayName, LastContact
-    Do
-    {
-        $response = Read-Host -Prompt:('Are you sure you want to remove these systems? [Y/N]')
-        If ($response.ToUpper() -eq 'Y')
-        {
-            $SystemsToRemove | Remove-JCSystem -force
-        }
-        If ($response.ToUpper() -eq 'N')
-        {
-            Write-Host ('Not performing any action.')
-        }
-    }
-    Until ($response.ToUpper() -in ('Y', 'N'))
-}
-Else
-{
-    Write-Error ('No systems found to remove!')
-}
-```
-
-**BE VERY CAREFUL** this command will remove systems from JumpCloud.
-
-#### Report On Users Password Set Date
-
-The below examples are only applicable for orgs that have a default password expiration date set and enforced. To enable this login to the JumpCloud admin console and navigate to the "Settings" and "Security" tab. Under the header "Password Aging" on the "Settings/Security" tab check the box and enter a value in the field for "Password expires after ' ' days" and then save the settings page.
-
-By setting a value for this field each JumpCloud user object will have a new field "password_expiration_date".
-
-Until this value is set this field will not be present on user objects over the JumpCloud API.
-
-You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enfore the expiration policy for your users.
-
-The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with exiting passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
-
-By default all JumpCloud console dates are set in UTC.
-
-```PowerShell
-Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {(Get-Date($_.password_expiration_date)).AddDays(-90)}} | Sort-Object password_set_date -Descending
-```
-This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days. Update  "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45).
-
-```PowerShell
-Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending
-```
-
-This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours. Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
-
-```PowerShell
-Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending | Export-Csv "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv"
-```
-
-This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
-
-#### Using Calculated PowerShell Fields For Custom Usecases
+## Using Calculated PowerShell Fields For Custom Usecases
 
 The function [Select-Object](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-6) can be used to create [calculated PowerShell properties](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-powershell-1.0/ff730948(v=technet.10)).
 
@@ -1834,22 +1882,9 @@ Using calculated fields may increase the time it takes to return the results of 
 
 Find some examples for using calculated propertiews with the JumpCloud moulde below:
 
-#### Updating The Email Address Domain For All JumpCloud Users
-
-```PowerShell
- Get-JCUser | Select-Object _id, @{ Name = 'email'; Expression = { ($_.email).replace('olddomain.com','newdomain.com') }} | foreach {Set-JCUser -ByID -UserID $_._id -email $_.email}
-```
-
-Prior to running this command users primary email addresses should be updated on the opposite of the directory sync, Office 365, G Suite, or both, **prior** to running the above update command.
-
-Keep the directorty sync active and **do not** deactiavte associated directory syncs when making changes to users on the opposite of the directory sync.
-
-This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-custom-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
-
-To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
 
 
-#### Adding Additional User Attribute Details To User Group Results
+## Adding Additional User Attribute Details To User Group Results
 
 ```PowerShell
 Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} 
@@ -1870,10 +1905,4 @@ Expands on the previous example above and exports all JumpCloud user groups with
 
 With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
 
-#### Enable MFA for a Group of Systems
 
-```PowerShell
-Get-JCSystemGroupMember -GroupName "MFA Enabled" | Set-JCSystem -allowMultiFactorAuthentication $true
-```
-
-This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA authenticaion for all users that have multifactor authenticaion enabled on the target machines in the JumpCloud system group `MFA Enabled`. **Note** that this command enabled this value for existing members of the JumpCloud system group. To enable MFA for future members of the system group this command will need to re-run. 
