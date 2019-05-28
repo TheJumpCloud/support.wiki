@@ -29,7 +29,7 @@ Typically, object types are what you see on the left-hand pane of the admin cons
 
 # What Are Associations?
 
-An association is when you create a link between one JumpCloud object to another JumpCloud object. By default, when an object is created in JumpCloud it is created without any associations. An association can be configured and represented by using the checkboxes within the JumpCloud admin console. Checking the box then then creates an association between the two object's `id`s, which can then traverse to other objects.
+An association is when you create a link between one JumpCloud object to another JumpCloud object. By default, when an object is created in JumpCloud it is created without any associations. An association can be configured and represented by using the checkboxes within the JumpCloud admin console. Checking the box then creates an association between the two object's `id`s, which can then traverse to other objects.
 
 There are two types of associations. Objects can be associated either **directly** or **indirectly** with one another.
 
