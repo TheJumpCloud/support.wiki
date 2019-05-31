@@ -1316,7 +1316,7 @@ Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -Sys
 
 By default when associating a JumpCloud system group to a JumpCloud user group all of the JumpCloud users within the JumpCloud user group will be created as standard users and not be granted administrative permissions to the systems within the JumpCloud system group. Only JumpCloud users configured as Global Administrators (Sudo=$true) will be given administrative permissions on these systems.
 
-The below commands can be used to modify the system permisisons for JumpCloud users granted permissions to JumpCloud systems via JumpCloud user group associations.
+The below commands can be used to modify the system permissions for JumpCloud users granted permissions to JumpCloud systems via JumpCloud user group associations.
 
 **Note** these commands are not dynamic and only apply to the JumpCloud users and systems that are members of the groups when the commands are run.
 
