@@ -7,8 +7,7 @@ Adds Radius reply attributes to a JumpCloud user group.
 ## SYNTAX
 
 ```
-Add-JCRadiusReplyAttribute [-GroupName] <String> [-VLAN <String>] [-NumberOfAttributes <Int32>]
- [<CommonParameters>]
+-Attribute1_name <String> -Attribute1_value <String> -Attribute2_name <String> -Attribute2_value <String> [-VLANTag <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION

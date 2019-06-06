@@ -1,8 +1,10 @@
-﻿## about_JumpCloud
+﻿# about_JumpCloud
+
+## about_JumpCloud
 
 ## SHORT DESCRIPTION
 
-Administrate a JumpCloud organization using PowerShell functions that interact with the JumpCloud API.
+PowerShell functions to configure, audit, automate, and manage a JumpCloud DaaS
 
 ## LONG DESCRIPTION
 
