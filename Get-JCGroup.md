@@ -1,63 +1,71 @@
 # Get-JCGroup
 
 ## SYNOPSIS
-
 Returns all JumpCloud System and User Groups.
 
 ## SYNTAX
 
 ### ReturnAll (Default)
 ```
-Get-JCGroup [<CommonParameters>]
+Get-JCGroup [-Name <String>] [<CommonParameters>]
 ```
 
 ### Type
 ```
-Get-JCGroup [[-Type] <String>] [<CommonParameters>]
+Get-JCGroup [[-Type] <String>] [-Name <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-
 The Get-JCGroup function by default will return all JumpCloud System and User groups. By using the -Type Parameter you can choose to return either System or User groups.
 
 ## EXAMPLES
 
 ### Example 1
-
-```PowerShell
- Get-JCGroup
+```powershell
+PS C:\> Get-JCGroup
 ```
 
 Returns all JumpCloud User and System groups
 
 ### Example 2
-
-```PowerShell
- Get-JCGroup -Type User
+```powershell
+PS C:\> Get-JCGroup -Type User
 ```
 
 Returns all JumpCloud User groups
 
 ### Example 3
-
-```PowerShell
- Get-JCGroup -Type System
+```powershell
+PS C:\> Get-JCGroup -Type System
 ```
 
 Returns all JumpCloud System groups
 
 ### Example 4
-
-```PowerShell
- Get-JCGroup -Type User -Name 'The Band'
+```powershell
+PS C:\> Get-JCGroup -Type User -Name 'The Band'
 ```
 
 Returns the JumpCloud user group 'The Band' and the posixGroups information descripting this group
 
 ## PARAMETERS
 
-### -Type
+### -Name
+Enter the group name
 
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
+### -Type
 The type of JumpCloud group you want to return.
 Note there are only two options - User and System.
 
@@ -74,32 +82,15 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Name
-
-The name of the specific group you want to query. Use this to find group attribues or to lookup posixGroups information. The 'Type' paramter must be set to use the '-Name' paramter. This is a dynamic paramter.
-
-```yaml
-Type: String
-Parameter Sets: Type
-
-
-Required: False
-Default value: None
-Accept pipeline input: True
-Accept wildcard characters: False
-```
-
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
-### None
-
+### System.String
 ## OUTPUTS
 
 ### System.Object
-
 ## NOTES
 
 ## RELATED LINKS

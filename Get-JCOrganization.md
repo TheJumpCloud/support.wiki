@@ -1,8 +1,7 @@
 # Get-JCOrganization
 
 ## SYNOPSIS
-
-Returns all JumpCloud organizations associated with the authenticated JumpCloud admins account. 
+Returns all JumpCloud organizations associated with the authenticated JumpCloud admins account.
 
 ## SYNTAX
 
@@ -11,8 +10,7 @@ Get-JCOrganization [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-
-The Get-JCOrganization command displays all JumpCloud organizations associated with the authenticated JumpCloud admins. JumpCloud admins configured for multi tenant administration can see the Organizations they have access to and the displayName and OrgID for these accounts. 
+The Get-JCOrganization command displays all JumpCloud organizations associated with the authenticated JumpCloud admins. JumpCloud admins configured for multi tenant administration can see the Organizations they have access to and the displayName and OrgID for these accounts.
 
 ## EXAMPLES
 
@@ -26,18 +24,14 @@ Displays the JumpCloud organizations associated with the authenticated JumpCloud
 ## PARAMETERS
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable.
-For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ### None
-
-
 ## OUTPUTS
 
 ### System.Object
-
 ## NOTES
 
 ## RELATED LINKS

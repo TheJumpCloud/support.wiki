@@ -1,7 +1,6 @@
 # Get-JCCommandTarget
 
 ## SYNOPSIS
-
 Returns the JumpCloud systems or system groups associated with a JumpCloud command.
 
 ## SYNTAX
@@ -17,7 +16,6 @@ Get-JCCommandTarget [-CommandID] <String> [-Groups] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-
 Using the CommandID parameter the Get-JCCommandTarget command will return all the systems associated with a JumpCloud command. If the '-Groups' parameter is used the Get-JCCommandTarget command will return all the system groups associated with a JumpCloud command.
 
 ## EXAMPLES
@@ -26,15 +24,15 @@ Using the CommandID parameter the Get-JCCommandTarget command will return all th
 ```powershell
 Get-JCCommandTarget -CommandID '5a99777710p3690onylo3e1g'
 ```
+
 Retrieves the JumpCloud system targets that are associated the JumpCloud command with the Command ID '5a99777710p3690onylo3e1g'
 
 ### Example 2
 ```powershell
 Get-JCCommandTarget -CommandID '5a99777710p3690onylo3e1g' -Groups
 ```
+
 Retrieves the JumpCloud system group targets that are associated the JumpCloud command with the Command ID '5a99777710p3690onylo3e1g'
-
-
 ## PARAMETERS
 
 ### -CommandID
@@ -55,7 +53,6 @@ Accept wildcard characters: False
 ### -Groups
 A switch parameter to display any System Groups associated with a command.
 
-
 ```yaml
 Type: SwitchParameter
 Parameter Sets: Groups
@@ -69,18 +66,14 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable.
-For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ### System.String
-
-
 ## OUTPUTS
 
 ### System.Object
-
 ## NOTES
 
 ## RELATED LINKS

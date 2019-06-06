@@ -53,6 +53,36 @@ Returns the latest policy result for a system with the id of 123456789.
 
 ## PARAMETERS
 
+### -ByPolicyID
+The -ByPolicyID switch parameter will enforce the ByPolicyID parameter set and improve performance of gathering multiple policy results via the pipeline when the input object contains a property with PolicyID.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: ByPolicyID
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
+### -BySystemID
+The -BySystemID switch parameter will enforce the BySystemID parameter set and search for results by SystemID.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: BySystemID
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
 ### -PolicyID
 The PolicyID of the JumpCloud policy you wish to query.
 
@@ -113,47 +143,16 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-### -ByPolicyID
-
-The -ByPolicyID switch parameter will enforce the ByPolicyID parameter set and improve performance of gathering multiple policy results via the pipeline when the input object contains a property with PolicyID.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: ByPolicyID
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
-```
-
-### -BySystemID
-
-The -BySystemID switch parameter will enforce the BySystemID parameter set and search for results by SystemID.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: BySystemID
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
-```
-
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ### System.String
-
+### System.Management.Automation.SwitchParameter
 ## OUTPUTS
 
 ### System.Object
-
 ## NOTES
+
+## RELATED LINKS

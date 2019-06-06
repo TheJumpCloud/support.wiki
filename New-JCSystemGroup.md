@@ -1,25 +1,22 @@
 # New-JCSystemGroup
 
 ## SYNOPSIS
-
 Creates a JumpCloud System Group
 
 ## SYNTAX
 
-```PowerShell
-New-JCSystemGroup [-GroupName] <String>
+```
+New-JCSystemGroup [-GroupName] <String> [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-
 Creates a JumpCloud System Group. Note that a JumpCloud System Group must have a unique name.
 
 ## EXAMPLES
 
 ### Example 1
-
-```PowerShell
- New-JCSystemGroup -GroupName 'New System Group'
+```powershell
+PS C:\> New-JCSystemGroup -GroupName 'New System Group'
 ```
 
 Creates a new JumpCloud System Group with the name 'New System Group'
@@ -27,7 +24,6 @@ Creates a new JumpCloud System Group with the name 'New System Group'
 ## PARAMETERS
 
 ### -GroupName
-
 The name of the new JumpCloud System Group.
 
 ```yaml
@@ -42,14 +38,15 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
+### CommonParameters
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object
-
 ## NOTES
 
 ## RELATED LINKS
