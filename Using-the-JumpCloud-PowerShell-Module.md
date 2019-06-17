@@ -36,6 +36,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Exporting JumpCloud User and System Groups To CSV](#Exporting-JumpCloud-User-and-System-Groups-To-CSV)
 - [Managing JumpCloud Systems](#Managing-JumpCloud-Systems)
   - [Querying System Information](#Querying-System-Information)
+  - [Querying System Associations](#Querying-System-Associations)
   - [Exporting System Information to CSV](#Exporting-System-Information-to-CSV)
   - [Updating system displayName to match system hostName](#Updating-system-displayName-to-match-system-hostName)
   - [Enabling systems for MFA login](#Enabling-systems-for-MFA-login)
@@ -1111,6 +1112,40 @@ Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddD
 
 ```
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and only returns the hostname and active properties using the '-returnProperties' parameter. 
+
+## Querying System Associations
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -IncludeNames -IncludeVisualPath
+```
+
+Displays all JumpCloud associations for system with displayName `Bobs computer`. The `-IncludeNames` and  `-IncludeVisualPath` switch parameters are used to display additional information.
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -IncludeNames -IncludeVisualPath |  Select-Object -Property "targetType","targetName", "visualPathByName", "associationType"
+```
+
+Displays all JumpCloud associations for system with displayName `Bobs computer` and only displays the `"targetType","targetName", "visualPathByName", "associationType"` fields.
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -TargetType policy -IncludeNames -IncludeVisualPath |  Select-Object -Property "targetType","targetName", "visualPathByName", "associationType"
+```
+Displays **only** the `policy` associations for system with displayName `Bobs computer` using by specifying `policy` for the  `-TargetType` parameter.
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -TargetType user -IncludeNames -IncludeVisualPath |  Select-Object -Property "targetType","targetName", "visualPathByName", "associationType"
+```
+Displays **only** the `user` associations for system with displayName `Bobs computer` using by specifying `user` for the  `-TargetType` parameter.
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -IncludeNames -Direct
+```
+Uses the `-Direct` parameter to only display the **Direct associations** for system with displayName `Bobs computer`.
+
+```PowerShell
+Get-JCAssociation -Type system -Name "Bobs computer" -IncludeNames -Indirect
+```
+Uses the `-Indirect` parameter to only display the **Indirect associations** for system with displayName `Bobs computer`.
 
 
 ## Exporting System Information to CSV
