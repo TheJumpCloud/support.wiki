@@ -29,6 +29,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
 - [Managing JumpCloud User Groups](#Managing-JumpCloud-User-Groups)
   - [Creating User Groups](#Creating-User-Groups)
   - [Querying User Groups](#Querying-User-Groups)
+  - [Querying User Group Associations](#Querying-User-Group-Associations)
   - [Adding Users To Groups](#Adding-Users-To-Groups)
   - [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#Modifying-JumpCloud-Group-Membership-In-Bulk-Using-a-CSV-File)
   - [Removing Users From Groups](#Removing-Users-From-Groups)
@@ -360,7 +361,7 @@ Using the boolean parameter '-activated' with the search filter $false this sear
 
 Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties username, created
 ```
-Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 30 days and only returns their username and created date using the '-returnProperties' parameter. 
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 30 days and only returns their username and created date using the '-returnProperties' parameter.
 
 ## Querying User Associations
 
@@ -370,7 +371,7 @@ Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPa
 
 ```
 
-Displays all JumpCloud associations for user with username `roy.bittan`. The `-IncludeNames` and  `-IncludeVisualPath` switch parameters are used to display additional infomration.
+Displays all JumpCloud associations for user with username `roy.bittan`. The `-IncludeNames` and  `-IncludeVisualPath` switch parameters are used to display additional information.
 
 ```PowerShell
  Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPath | Select-Object -Property "targetType","targetName", "visualPathByName", "associationType"
@@ -833,6 +834,29 @@ Exports all JumpCloud users within JumpCloud user groups that contain the word '
 ```
 
 Returns all the JumpCloud groups that the user 'bobby.boy' is a member of
+
+## Querying User Group Associations
+
+```PowerShell
+Get-JCAssociation -Type user_group -Name Developers -IncludeNames
+```
+
+Displays all JumpCloud associations for the user_group named `Developers`. The -IncludeNames parameter is used to display the targetNames.
+
+```PowerShell
+Get-JCAssociation -Type user_group -Name Developers -IncludeNames | Select-Object "target*"
+```
+
+Displays only the target fields (targetID, targetType, and targetName) for all JumpCloud associations for the user_group named `Developers`. The -IncludeNames parameter is used to display the targetNames.
+
+```PowerShell
+Get-JCAssociation -Type user_group -Name Developers  -TargetType application -IncludeNames | Select-Object "target*"
+```
+
+Displays only the **applications** and target fields (targetID, targetType, and targetName) for the user_group named `Developers`. The -IncludeNames parameter is used to display the targetNames.
+
+The `-TargetType` parameter can be used to only return targets of the following types: `application, g_suite, ldap_server, office_365, radius_server, system_group,user`
+
 
 ## Adding Users To Groups
 
