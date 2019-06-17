@@ -7,65 +7,66 @@
 
 Navigate to copy and pastable PowerShell examples and usage explanations using the below links.
 
-- [JumpCloud PowerShell Module Command Basics](#jumpcloud-powershell-module-command-basics)
-  - [New & Add commands](#new--add-commands)
-  - [Get commands](#get-commands)
-  - [Set commands](#set-commands)
-  - [Remove commands](#remove-commands)
-- [Managing JumpCloud Users](#managing-jumpcloud-users)
-  - [Querying User Information](#querying-user-information)
-  - [Exporting User Information To CSV](#exporting-user-information-to-csv)
-  - [Gathering User Password Expiration Information](#gathering-user-password-expiration-information)
-  - [Report On Users Password Set Date](#report-on-users-password-set-date)
-  - [Enabling 2FA For The User Portal](#enabling-2fa-for-the-user-portal)
-  - [Password Changes And Unlocks](#password-changes-and-unlocks)
-  - [Updating JumpCloud User Passwords in bulk using a CSV file](#updating-jumpcloud-user-passwords-in-bulk-using-a-csv-file)
-  - [Adding and Modifying Custom Attributes](#adding-and-modifying-custom-attributes)
-  - [Adding Custom Attributes in Bulk](#adding-custom-attributes-in-bulk)
-  - [Releasing Users From AD Bridge](#releasing-users-from-ad-bridge)
-  - [Send Activation or Password Reset Emails](#send-activation-or-password-reset-emails)
-  - [Updating The Email Address Domain For All JumpCloud Users](#updating-the-email-address-domain-for-all-jumpcloud-users)
-- [Managing JumpCloud User Groups](#managing-jumpcloud-user-groups)
-  - [Creating User Groups](#creating-user-groups)
-  - [Querying User Groups](#querying-user-groups)
-  - [Adding Users To Groups](#adding-users-to-groups)
-  - [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#modifying-jumpcloud-group-membership-in-bulk-using-a-csv-file)
-  - [Removing Users From Groups](#removing-users-from-groups)
-  - [Exporting JumpCloud User and System Groups To CSV](#exporting-jumpcloud-user-and-system-groups-to-csv)
-- [Managing JumpCloud Systems](#managing-jumpcloud-systems)
-  - [Querying System Information](#querying-system-information)
-  - [Exporting System Information to CSV](#exporting-system-information-to-csv)
-  - [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)
-  - [Enabling systems for MFA login](#enabling-systems-for-mfa-login)
-  - [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)
-  - [Remove systems after X days of inactivity](#remove-systems-after-x-days-of-inactivity)
-- [Managing JumpCloud System Users](#managing-jumpcloud-system-users)
-  - [Querying System User Information](#querying-system-user-information)
-  - [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)
-  - [Adding System Users](#adding-system-users)
-  - [Removing System Users](#removing-system-users)
-  - [Adding JumpCloud User System Bindings In Bulk Using a CSV File](#adding-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
-  - [Removing JumpCloud User System Bindings In Bulk Using a CSV File](#removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
-  - [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)
-- [Managing JumpCloud System Groups](#managing-jumpcloud-system-groups)
-  - [Creating System Groups](#creating-system-groups)
-  - [Querying System Groups](#querying-system-groups)
-  - [Adding Systems To Groups](#adding-systems-to-groups)
-  - [Removing System From Groups](#removing-system-from-groups)
-  - [Creating JumpCloud User or System Groups in Bulk from a CSV file](#creating-jumpcloud-user-or-system-groups-in-bulk-from-a-csv-file)
-  - [Modifying JumpCloud Systems In Bulk Using a CSV File](#modifying-jumpcloud-systems-in-bulk-using-a-csv-file)
-  - [Enabling MFA for all members of a JumpCloud user group](#enabling-mfa-for-all-members-of-a-jumpcloud-user-group)
-  - [Enable MFA for a Group of Systems](#enable-mfa-for-a-group-of-systems)
-- [Commands and Command Results](#commands-and-command-results)
-  - [Importing JumpCloud Commands](#importing-jumpcloud-commands)
-  - [Invoking JumpCloud Commands](#invoking-jumpcloud-commands)
-  - [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)
-  - [Querying the Output of JumpCloud Command Results](#querying-the-output-of-jumpcloud-command-results)
-  - [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)
-  - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
-- [Advanced Usage](#advanced-usage)
-  - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
-  - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
+- [JumpCloud PowerShell Module Command Basics](#JumpCloud-PowerShell-Module-Command-Basics)
+  - [New & Add commands](#New--Add-commands)
+  - [Get commands](#Get-commands)
+  - [Set commands](#Set-commands)
+  - [Remove commands](#Remove-commands)
+- [Managing JumpCloud Users](#Managing-JumpCloud-Users)
+  - [Querying User Information](#Querying-User-Information)
+  - [Querying User Associations](#Querying-User-Associations)
+  - [Exporting User Information To CSV](#Exporting-User-Information-To-CSV)
+  - [Gathering User Password Expiration Information](#Gathering-User-Password-Expiration-Information)
+  - [Report On Users Password Set Date](#Report-On-Users-Password-Set-Date)
+  - [Enabling 2FA For The User Portal](#Enabling-2FA-For-The-User-Portal)
+  - [Password Changes And Unlocks](#Password-Changes-And-Unlocks)
+  - [Updating JumpCloud User Passwords in bulk using a CSV file](#Updating-JumpCloud-User-Passwords-in-bulk-using-a-CSV-file)
+  - [Adding and Modifying Custom Attributes](#Adding-and-Modifying-Custom-Attributes)
+  - [Adding Custom Attributes in Bulk](#Adding-Custom-Attributes-in-Bulk)
+  - [Releasing Users From AD Bridge](#Releasing-Users-From-AD-Bridge)
+  - [Send Activation or Password Reset Emails](#Send-Activation-or-Password-Reset-Emails)
+  - [Updating The Email Address Domain For All JumpCloud Users](#Updating-The-Email-Address-Domain-For-All-JumpCloud-Users)
+- [Managing JumpCloud User Groups](#Managing-JumpCloud-User-Groups)
+  - [Creating User Groups](#Creating-User-Groups)
+  - [Querying User Groups](#Querying-User-Groups)
+  - [Adding Users To Groups](#Adding-Users-To-Groups)
+  - [Modifying JumpCloud Group Membership In Bulk Using a CSV File](#Modifying-JumpCloud-Group-Membership-In-Bulk-Using-a-CSV-File)
+  - [Removing Users From Groups](#Removing-Users-From-Groups)
+  - [Exporting JumpCloud User and System Groups To CSV](#Exporting-JumpCloud-User-and-System-Groups-To-CSV)
+- [Managing JumpCloud Systems](#Managing-JumpCloud-Systems)
+  - [Querying System Information](#Querying-System-Information)
+  - [Exporting System Information to CSV](#Exporting-System-Information-to-CSV)
+  - [Updating system displayName to match system hostName](#Updating-system-displayName-to-match-system-hostName)
+  - [Enabling systems for MFA login](#Enabling-systems-for-MFA-login)
+  - [Reporting on and Removing Duplicate Systems](#Reporting-on-and-Removing-Duplicate-Systems)
+  - [Remove systems after X days of inactivity](#Remove-systems-after-X-days-of-inactivity)
+- [Managing JumpCloud System Users](#Managing-JumpCloud-System-Users)
+  - [Querying System User Information](#Querying-System-User-Information)
+  - [Export all JumpCloud system user information to CSV](#Export-all-JumpCloud-system-user-information-to-CSV)
+  - [Adding System Users](#Adding-System-Users)
+  - [Removing System Users](#Removing-System-Users)
+  - [Adding JumpCloud User System Bindings In Bulk Using a CSV File](#Adding-JumpCloud-User-System-Bindings-In-Bulk-Using-a-CSV-File)
+  - [Removing JumpCloud User System Bindings In Bulk Using a CSV File](#Removing-JumpCloud-User-System-Bindings-In-Bulk-Using-a-CSV-File)
+  - [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#Managing-the-System-User-Permissions-Between-JumpCloud-System-Groups-and-JumpCloud-User-Groups)
+- [Managing JumpCloud System Groups](#Managing-JumpCloud-System-Groups)
+  - [Creating System Groups](#Creating-System-Groups)
+  - [Querying System Groups](#Querying-System-Groups)
+  - [Adding Systems To Groups](#Adding-Systems-To-Groups)
+  - [Removing System From Groups](#Removing-System-From-Groups)
+  - [Creating JumpCloud User or System Groups in Bulk from a CSV file](#Creating-JumpCloud-User-or-System-Groups-in-Bulk-from-a-CSV-file)
+  - [Modifying JumpCloud Systems In Bulk Using a CSV File](#Modifying-JumpCloud-Systems-In-Bulk-Using-a-CSV-File)
+  - [Enabling MFA for all members of a JumpCloud user group](#Enabling-MFA-for-all-members-of-a-JumpCloud-user-group)
+  - [Enable MFA for a Group of Systems](#Enable-MFA-for-a-Group-of-Systems)
+- [Commands and Command Results](#Commands-and-Command-Results)
+  - [Importing JumpCloud Commands](#Importing-JumpCloud-Commands)
+  - [Invoking JumpCloud Commands](#Invoking-JumpCloud-Commands)
+  - [Querying JumpCloud Command Results](#Querying-JumpCloud-Command-Results)
+  - [Querying the Output of JumpCloud Command Results](#Querying-the-Output-of-JumpCloud-Command-Results)
+  - [Exporting JumpCloud Command Results to CSV](#Exporting-JumpCloud-Command-Results-to-CSV)
+  - [Removing JumpCloud Command Results](#Removing-JumpCloud-Command-Results)
+- [Advanced Usage](#Advanced-Usage)
+  - [Using Calculated PowerShell Fields For Custom Usecases](#Using-Calculated-PowerShell-Fields-For-Custom-Usecases)
+  - [Adding Additional User Attribute Details To User Group Results](#Adding-Additional-User-Attribute-Details-To-User-Group-Results)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -360,6 +361,47 @@ Using the boolean parameter '-activated' with the search filter $false this sear
 Get-JCUser -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties username, created
 ```
 Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return users that were created in the last 30 days and only returns their username and created date using the '-returnProperties' parameter. 
+
+## Querying User Associations
+
+```PowerShell
+
+Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPath
+
+```
+
+Displays all JumpCloud associations for user with username `roy.bittan`. The `-IncludeNames` and  `-IncludeVisualPath` switch parameters are used to display additional infomration.
+
+```PowerShell
+ Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPath | Select-Object -Property "targetType","targetName", "visualPathByName", "associationType"
+```
+
+Displays all JumpCloud associations for user with username `roy.bittan` and only displays the `"targetType","targetName", "visualPathByName", "associationType"` fields.
+
+```PowerShell
+Get-JCAssociation -Type user -username roy.bittan -TargetType system -IncludeNames
+```
+
+Displays **only** the `system` associations for user with username `roy.bittan` using by specifying `system` for the  `-TargetType` parameter.
+
+```PowerShell
+Get-JCAssociation -Type user -username roy.bittan -TargetType user_group -IncludeNames
+```
+
+Displays **only** the `user_group` associations for user with username `roy.bittan` using by specifying `user_group` for the  `-TargetType` parameter.
+
+```PowerShell
+Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPath -Direct
+```
+
+Uses the `-Direct` parameter to only display the **Direct associations** for user with username `roy.bittan`.
+
+```PowerShell
+Get-JCAssociation -Type user -username roy.bittan -IncludeNames -IncludeVisualPath -Indirect
+```
+
+Uses the `-Indirect` parameter to only display the **Indirect associations** for user with username `roy.bittan`.
+
 
 ## Exporting User Information To CSV
 
