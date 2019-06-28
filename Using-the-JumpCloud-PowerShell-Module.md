@@ -27,6 +27,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Send Activation or Password Reset Emails](#Send-Activation-or-Password-Reset-Emails)
   - [Updating The Email Address Domain For All JumpCloud Users](#Updating-The-Email-Address-Domain-For-All-JumpCloud-Users)
   - [List All Users That Are Not Bound To A System](#List-All-Users-That-Are-Not-Bound-To-A-System)
+  - [List All Users That Are Not Bound To A User Group](#List-All-Users-That-Are-Not-Bound-To-A-User-Group)
 - [Managing JumpCloud User Groups](#Managing-JumpCloud-User-Groups)
   - [Creating User Groups](#Creating-User-Groups)
   - [Querying User Groups](#Querying-User-Groups)
@@ -43,6 +44,8 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Enabling systems for MFA login](#Enabling-systems-for-MFA-login)
   - [Reporting on and Removing Duplicate Systems](#Reporting-on-and-Removing-Duplicate-Systems)
   - [Remove systems after X days of inactivity](#Remove-systems-after-X-days-of-inactivity)
+  - [List All Systems That Are Not Bound To A User](#List-All-Systems-That-Are-Not-Bound-To-A-User)
+  - [List All Systems That Are Not Bound To A System Group](#List-All-Systems-That-Are-Not-Bound-To-A-System-Group)
 - [Managing JumpCloud System Users](#Managing-JumpCloud-System-Users)
   - [Querying System User Information](#Querying-System-User-Information)
   - [Export all JumpCloud system user information to CSV](#Export-all-JumpCloud-system-user-information-to-CSV)
@@ -346,7 +349,7 @@ Displays all properties of a JumpCloud user object
 
 ```PowerShell
 
-Get-JCUser -returnProperties username, email 
+Get-JCUser -returnProperties username, email
 
 ```
 
@@ -354,7 +357,7 @@ Uses the pipeline and the parameter '-returnProperties' to return the username a
 
 ```PowerShell
 
-Get-JCUser -activated $false -returnProperties username, created 
+Get-JCUser -activated $false -returnProperties username, created
 ```
 
 Using the boolean parameter '-activated' with the search filter $false this search returns all inactive users and their usernames and the date they were created.
@@ -467,7 +470,7 @@ Uses the pipeline and a calculated field to display only users whose passwords w
 
 ```PowerShell
 [int]$UTCOffset = '-6' # Update with your locations timezone offset to UTC. 8 = Singapore Standard Time, -5 = EST, - 8 = PST, -6 = MDT
-$GroupName = "Exec" # Update with the name of the JumpCloud user group to query. 
+$GroupName = "Exec" # Update with the name of the JumpCloud user group to query.
 
 Get-JCUserGroupMember -GroupName $GroupName  |% { Get-JCUser -userid $_.UserID | Select-Object username, @{name = "password_expiration_date"; expression = { ($_.password_expiration_date).addHours($UTCOffset)}},  @{name ="day of week";expression = {(($_.password_expiration_date).addHours($UTCOffset)).DayOfWeek}}, password_expired | Sort-Object password_expiration_date}
 
@@ -580,10 +583,10 @@ Unlocks all JumpCloud user accounts that are in a locked state by first filterin
 
 ```PowerShell
 
-Get-JCUser -password_expired $true | Set-JCUser -password (New-RandomPassword)       
+Get-JCUser -password_expired $true | Set-JCUser -password (New-RandomPassword)
 
 ```
-If the password for a JumpCloud user account expires and the user account is bound to either Office365 or G-Suite using the JumpCloud directory sync then this account will be suspended within the associated directory. Because the account is suspended even if the end user has configured a recovery method like an alternate email or cell phone they will not be able to recover their email account because it is in a suspended state. This example is a proof of concept for how to solve for this by reenabling the linked email account by simply setting a random password for the account. The user could then regain access to their account through their recovery method and then reset their JumpCloud user account.  
+If the password for a JumpCloud user account expires and the user account is bound to either Office365 or G-Suite using the JumpCloud directory sync then this account will be suspended within the associated directory. Because the account is suspended even if the end user has configured a recovery method like an alternate email or cell phone they will not be able to recover their email account because it is in a suspended state. This example is a proof of concept for how to solve for this by reenabling the linked email account by simply setting a random password for the account. The user could then regain access to their account through their recovery method and then reset their JumpCloud user account.
 
 The command 'New-RandomPassword' can be found within the module [RandomUser](https://www.powershellgallery.com/packages/RandomUser)
 
@@ -593,9 +596,9 @@ The command 'New-RandomPassword' can be found within the module [RandomUser](htt
 
 Create a CSV file with a two column headings *Username* and *Password*
 
-Then fill out the columns with an entry for each user to update. **Note usernames are case sensitive** 
+Then fill out the columns with an entry for each user to update. **Note usernames are case sensitive**
 
-*Pro tip* user the follwing command to export all JumpCloud usernames to CSV. 
+*Pro tip* user the follwing command to export all JumpCloud usernames to CSV.
 
 ```
 Get-JCUser -returnProperties username | Export-CSV JumpCloudUsers.csv
@@ -730,7 +733,7 @@ Sends an activation or reset email to JumpCloud user with username 'jcuser.one'
 Get-JCUserGroupMember -GroupName NewUsers | Send-JCPasswordReset
 ```
 
-Sends an activation or reset email to all members of the JumpCloud user group 'NewUsers'. 
+Sends an activation or reset email to all members of the JumpCloud user group 'NewUsers'.
 
 ```powershell
 Get-JCUser -activated $false | Send-JCPasswordReset
@@ -760,11 +763,23 @@ To customize this command to only take action on specfic users apply this filter
 
 ## List All Users That Are Not Bound To A System
 
-```
-Get-JCUser | Where-Object {$_.id -notin (Get-JCAssociation -Type:('user') -Id:($_.id) -TargetType:('system')).id} | Select-Object username
+```PowerShell
+Get-JCUser |
+    Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('system')).id} |
+    Select-Object username
 ```
 
-This command will display all users who are not bound to a system
+This command will list all users that are not bound to a system.
+
+## List All Users That Are Not Bound To A User Group
+
+```PowerShell
+Get-JCUser |
+    Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('user_group')).id} |
+    Select-Object username
+```
+
+This command will list all users that are not bound to a user group.
 
 # Managing JumpCloud User Groups
 
@@ -1038,7 +1053,7 @@ Backs up JumpCloud user group membership to CSV. A CSV backup file containing al
 Get-JCGroup -Type User -Name TheBand | Get-JCUserGroupMember | Export-Csv TheBandMembers.csv
 
 ```
-This command will export a single JumpCloud group membership to a CSV file. In this example, the JumpCloud User Group named 'The Band' is exported to the CSV file 'TheBandMembers.csv'.    
+This command will export a single JumpCloud group membership to a CSV file. In this example, the JumpCloud User Group named 'The Band' is exported to the CSV file 'TheBandMembers.csv'.
 
 ```PowerShell
 
@@ -1055,7 +1070,7 @@ Get-JCGroup -Type System -Name 'Mac Systems' | Get-JCSystemGroupMember | Export-
 
 ```
 
-This command will export a single JumpCloud system group membership to a CSV file. In this example, the JumpCloud System Group named 'Mac Systems' is exported to the CSV file 'MacSystems.CSV'.    
+This command will export a single JumpCloud system group membership to a CSV file. In this example, the JumpCloud System Group named 'Mac Systems' is exported to the CSV file 'MacSystems.CSV'.
 
 # Managing JumpCloud Systems
 
@@ -1111,7 +1126,7 @@ Uses the pipeline and the command 'Group-Object' to group JumpCloud systems and 
 
 Get-JCSystem -active $true -returnProperties hostname, remoteIP
 ```
-Uses the boolean search parameter '-active' to return all active JumpCloud systems and the parameter '-returnProperties' to return only the hostname and remoteIP address. 
+Uses the boolean search parameter '-active' to return all active JumpCloud systems and the parameter '-returnProperties' to return only the hostname and remoteIP address.
 
 
 ```PowerShell
@@ -1119,7 +1134,7 @@ Uses the boolean search parameter '-active' to return all active JumpCloud syste
 Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties hostname, active
 
 ```
-Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and only returns the hostname and active properties using the '-returnProperties' parameter. 
+Uses the parameter '-filterDateProperty' which creates the two dynamic parameters '-dateFilter' and '-date' to return the systems that were created in the last 30 days and only returns the hostname and active properties using the '-returnProperties' parameter.
 
 ## Querying System Associations
 
@@ -1209,7 +1224,7 @@ Get-JCSystem | Group-object serialNumber
 This will display all JumpCloud systems grouped by serialNumber. Any entry with a count greater then 1 contains an duplicate.
 
 ```PowerShell
-Get-JCSystem | Group-object serialNumber | Where-Object Count -GT 1 
+Get-JCSystem | Group-object serialNumber | Where-Object Count -GT 1
 ```
 This will only display JumpCloud systems that have duplicate entries.
 
@@ -1230,7 +1245,7 @@ This example will show all the duplicate systems that should be cleaned up or de
 
 
 ```PowerShell
-Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1 | Remove-JCSystem -force} 
+Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {$_.Group |  Sort-Object lastContact -Descending | Select-Object hostname,lastContact, active, _id  | Select-Object -Skip 1 | Remove-JCSystem -force}
 ```
 **BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
 
@@ -1266,6 +1281,25 @@ Else
 
 **BE VERY CAREFUL** this command will remove systems from JumpCloud.
 
+## List All Systems That Are Not Bound To A User
+
+```PowerShell
+Get-JCSystem |
+    Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('user')).id} |
+    Select-Object displayname
+```
+
+This command will list all systems that are not bound to a user.
+
+## List All Systems That Are Not Bound To A System Group
+
+```PowerShell
+Get-JCSystem |
+    Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('system_group')).id} |
+    Select-Object displayname
+```
+
+This command will list all systems that are not bound to a system group.
 
 # Managing JumpCloud System Users
 
@@ -1374,7 +1408,7 @@ In PowerShell navigate to the location of the CSV file (using cd "path to csv").
 
 Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
 
-The '-Administrator' parameter is expecting a boolen True/False value and a string/boolean conversion is done to satisfy this requirement. 
+The '-Administrator' parameter is expecting a boolen True/False value and a string/boolean conversion is done to satisfy this requirement.
 
 Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
 
@@ -1392,7 +1426,7 @@ Import-Csv ./systemusers.csv | % {Add-JCSystemUser -Username $_.username -System
 
 The commands [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser) has two parameters, SystemID (The ID of the system to modify) and username (The user to remove from the system).
 
-Create a CSV file that has a columns named  *username* and *SystemID*. 
+Create a CSV file that has a columns named  *username* and *SystemID*.
 
 Then fill out the columns with an entry for each JumpCloud system you wish to modify and input the username of the user to remove from the system.
 
@@ -1418,7 +1452,7 @@ Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipel
 Example using above file *systemusers.csv.csv* and the command [Remove-JCSystemUser](https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser):
 
 ```PowerShell
-Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -SystemID $_.SystemID -force}  
+Import-CSV ./systemusers.csv | % {Remove-JCSystemUser -Username $_.username -SystemID $_.SystemID -force}
 ```
 
 ## Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups
@@ -1676,7 +1710,7 @@ The commands [Set-JCSystem](https://github.com/TheJumpCloud/support/wiki/Set-JCS
 
 Create a CSV file that has a column named SystemID and columns for the parameters you wish to modify in bulk.
 
-For this example we will update the displayName parameter. 
+For this example we will update the displayName parameter.
 
 Then fill out the columns with an entry for each JumpCloud system you wish to modify and input a value for the parameter being modified.
 
@@ -1695,7 +1729,7 @@ In PowerShell navigate to the location of the CSV file (using cd "path to csv") 
 
 Following the pipe is a for-each command where the values of the parameters are being pulled from the current object being passed into the pipeline using "$_.parameterName'"
 
-Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html). 
+Learn more about the PowerShell pipeline [here](https://ss64.com/ps/syntax-pipeline.html).
 
 Example using above file *systemupdate.csv* and the command [Set-JCUserGroupMember](https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember):
 
@@ -1733,7 +1767,7 @@ This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA
 
 ## Importing JumpCloud Commands
 
-[Import-JCCommand](https://github.com/TheJumpCloud/support/wiki/Import-JCCommand) imports curated JumpCloud commands crafted by JumpCloud Admins into a JumpCloud tenant.  
+[Import-JCCommand](https://github.com/TheJumpCloud/support/wiki/Import-JCCommand) imports curated JumpCloud commands crafted by JumpCloud Admins into a JumpCloud tenant.
 
 JumpCloud commands use the JumpCloud agent to run PowerShell, cmd, or bash commands on JumpCloud managed systems.
 
@@ -1996,7 +2030,7 @@ Find some examples for using calculated propertiews with the JumpCloud moulde be
 ## Adding Additional User Attribute Details To User Group Results
 
 ```PowerShell
-Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} 
+Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}}
 ```
 
 Creates and adds a [calculated property](#using-calculated-powershell-fields-for-custom-usecases) to the results of the Get-JCUserGroupMember command named `UserDetails` which contains the users firstname, lastname, email and _id.
@@ -2013,5 +2047,3 @@ Expands on the previous example above and exports all JumpCloud user groups with
 ```
 
 With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
-
-
