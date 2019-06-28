@@ -26,6 +26,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Releasing Users From AD Bridge](#Releasing-Users-From-AD-Bridge)
   - [Send Activation or Password Reset Emails](#Send-Activation-or-Password-Reset-Emails)
   - [Updating The Email Address Domain For All JumpCloud Users](#Updating-The-Email-Address-Domain-For-All-JumpCloud-Users)
+  - [List All Users That Are Not Bound To A System](#List-All-Users-That-Are-Not-Bound-To-A-System)
 - [Managing JumpCloud User Groups](#Managing-JumpCloud-User-Groups)
   - [Creating User Groups](#Creating-User-Groups)
   - [Querying User Groups](#Querying-User-Groups)
@@ -757,6 +758,13 @@ This example updates the domain on the email addresses associated with every use
 
 To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
 
+## List All Users That Are Not Bound To A System
+
+```
+Get-JCUser | Where-Object {$_.id -notin (Get-JCAssociation -Type:('user') -Id:($_.id) -TargetType:('system')).id} | Select-Object username
+```
+
+This command will display all users who are not bound to a system
 
 # Managing JumpCloud User Groups
 
