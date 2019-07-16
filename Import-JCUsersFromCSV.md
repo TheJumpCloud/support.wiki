@@ -23,7 +23,7 @@ During import a JumpCloud administrator can ensure the import is working by watc
 
 ## EXAMPLES
 
-### Video Tutorials 
+### Video Tutorials
 
 [Basic User Import](https://youtu.be/WSE5_uGYcIc)
 
@@ -49,6 +49,7 @@ PS C:\> Import-JCUsersFromCSV -CSVFilePath \users\cclemons\JCUserImport_11-16-20
 ```
 
 Uses the 'Force' paramter to skip the GUI and data validation and imports users from the file '\users\cclemons\JCUserImport_11-16-2017.csv'
+
 ## PARAMETERS
 
 ### -CSVFilePath
