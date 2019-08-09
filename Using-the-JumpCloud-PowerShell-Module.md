@@ -47,6 +47,9 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [List All Systems That Are Not Bound To A User](#list-all-systems-that-are-not-bound-to-a-user)
   - [List All Systems That Are Not Bound To A System Group](#list-all-systems-that-are-not-bound-to-a-system-group)
   - [Reporting on JumpCloud Agent Version](#reporting-on-jumpcloud-agent-version)
+  - [Enabling systemInsights on systems](#enabling-systeminsights-on-systems)
+  - [Return SystemFDEKeys all JumpCloud managed encrypted systems](#return-systemfdekeys-all-jumpcloud-managed-encrypted-systems)
+  - [Export all SystemFDEKeys for JumpCloud managed encrypted systems to CSV](#export-all-systemfdekeys-for-jumpcloud-managed-encrypted-systems-to-csv)
 - [Managing JumpCloud System Users](#managing-jumpcloud-system-users)
   - [Querying System User Information](#querying-system-user-information)
   - [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)
@@ -1325,6 +1328,31 @@ Modify this portion of the command: `Where-Object agentNumber -lt 10.65` to modi
 This command will create a CSV file for all JumpCloud systems running a version of the JumpCloud agent greater than version **10.65**. This is done by creating a calculated property "agentNumber" and using the `Where-object` function to filter against this property. The calculated property "agentNumber" strips the first two characters of agentVersion "0." (example 0.10.63 becomes 10.63) which creates an integer value that can be used with `Where-Object` and mathematical operators.
 
 Modify this portion of the command: `Where-Object agentNumber -gt 10.65` to modify the mathematical filter on the agentNumber field to fit your desired usecase.
+
+## Enabling systemInsights on systems
+
+```PowerShell
+Get-JCSystem | Select systemInsights, hostname, _id | ? systemInsights -Like "*deferred*" | Set-JCSystem -systemInsights $true
+```
+
+This command will enable systemInsights for all systems that it is not enabled on.
+
+## Return SystemFDEKeys all JumpCloud managed encrypted systems
+
+```PowerShell
+Get-JCSystem | ? fde -Like "*keyPresent=True; active=True*" | Select-object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-object -expandProperty key}}
+```
+
+This command will return the System FDE  keys for all systems that have a key present.
+
+
+## Export all SystemFDEKeys for JumpCloud managed encrypted systems to CSV
+
+```PowerShell
+Get-JCSystem | ? fde -Like "*keyPresent=True; active=True*" | Select-object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-object -expandProperty key}} | Export-CSV JCSystemFDEKeys.CSV
+```
+
+This export all the System FDE  keys JumpCloud encrypted systems that have a key present to a CSV file named "JCSystemFDEKeys.csv".
 
 # Managing JumpCloud System Users
 
