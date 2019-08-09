@@ -48,7 +48,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [List All Systems That Are Not Bound To A System Group](#list-all-systems-that-are-not-bound-to-a-system-group)
   - [Reporting on JumpCloud Agent Version](#reporting-on-jumpcloud-agent-version)
   - [Enabling systemInsights on systems](#enabling-systeminsights-on-systems)
-  - [Return SystemFDEKeys all JumpCloud managed encrypted systems](#return-systemfdekeys-all-jumpcloud-managed-encrypted-systems)
+  - [Return SystemFDEKeys for all JumpCloud managed encrypted systems](#return-systemfdekeys-for-all-jumpcloud-managed-encrypted-systems)
   - [Export all SystemFDEKeys for JumpCloud managed encrypted systems to CSV](#export-all-systemfdekeys-for-jumpcloud-managed-encrypted-systems-to-csv)
 - [Managing JumpCloud System Users](#managing-jumpcloud-system-users)
   - [Querying System User Information](#querying-system-user-information)
@@ -1337,7 +1337,7 @@ Get-JCSystem | Select systemInsights, hostname, _id | ? systemInsights -Like "*d
 
 This command will enable systemInsights for all systems that it is not enabled on.
 
-## Return SystemFDEKeys all JumpCloud managed encrypted systems
+## Return SystemFDEKeys for all JumpCloud managed encrypted systems
 
 ```PowerShell
 Get-JCSystem | ? fde -Like "*keyPresent=True; active=True*" | Select-object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-object -expandProperty key}}
