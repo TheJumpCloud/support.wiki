@@ -7,14 +7,14 @@ The Connect-JCOnline function sets the global variable $JCAPIKEY
 
 ### Interactive (Default)
 ```
-Connect-JCOnline [-JumpCloudAPIKey] <String> [[-JumpCloudOrgID] <String>] [-JCEnvironment <Object>]
- [-UserAgent <String>] [-ip <String>] [<CommonParameters>]
+Connect-JCOnline [-JCEnvironment <String>] [-ip <String>] [-JumpCloudApiKey] <String>
+ [[-JumpCloudOrgId] <String>] [<CommonParameters>]
 ```
 
 ### force
 ```
-Connect-JCOnline [-JumpCloudAPIKey] <String> [[-JumpCloudOrgID] <String>] [-JCEnvironment <Object>] [-force]
- [-UserAgent <String>] [-ip <String>] [<CommonParameters>]
+Connect-JCOnline [-JCEnvironment <String>] [-force] [-ip <String>] [-JumpCloudApiKey] <String>
+ [[-JumpCloudOrgId] <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -34,7 +34,7 @@ Connect-JCOnline lu8792c9d4y2398is1tb6h0b83ebf0e92s97t382
 Connect-JCOnline lu8792c9d4y2398is1tb6h0b83ebf0e92s97t382 -force
 ```
 
-Using the "-Force" paramter the module update check is skipped. The '-Force' parameter should be used when using the JumpCloud module in scripts or other automation environments. 
+Using the "-Force" parameter the module update check is skipped. The '-Force' parameter should be used when using the JumpCloud module in scripts or other automation environments.
 
 ### Example 3
 ```powershell
@@ -51,7 +51,7 @@ Using the "-Force" parameter the module update check is skipped. The '-Force' pa
 Specific to JumpCloud development team to connect to staging and local dev environments.
 
 ```yaml
-Type: Object
+Type: String
 Parameter Sets: (All)
 Aliases:
 Accepted values: production, staging, local
@@ -63,63 +63,25 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-### -JumpCloudAPIKey
+### -JumpCloudApiKey
 Please enter your JumpCloud API key.
-This can be found in the JumpCloud admin console within 'API Settings' accessible from the drop down icon next to the admin email address in the top right corner of the JumpCloud admin console. Note that each administrator within a JumpCloud tenant has their own unique API key and can reset this API key from this settings page.
+This can be found in the JumpCloud admin console within "API Settings" accessible from the drop down icon next to the admin email address in the top right corner of the JumpCloud admin console.
 
 ```yaml
 Type: String
-Parameter Sets: Interactive
+Parameter Sets: (All)
 Aliases:
 
 Required: True
 Position: 0
 Default value: None
-Accept pipeline input: False
+Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-```yaml
-Type: String
-Parameter Sets: force
-Aliases:
-
-Required: True
-Position: 0
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -JumpCloudOrgID
-Only needed for multi tenant admins. Organization ID can be found in the Settings page within the admin console.
-
-```yaml
-Type: String
-Parameter Sets: Interactive
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-```yaml
-Type: String
-Parameter Sets: force
-Aliases:
-
-Required: False
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -UserAgent
-UserAgent passed to JumpCloud during API connection.
+### -JumpCloudOrgId
+Organization Id can be found in the Settings page within the admin console.
+Only needed for multi tenant admins.
 
 ```yaml
 Type: String
@@ -127,14 +89,15 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: Named
+Position: 1
 Default value: None
-Accept pipeline input: False
+Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
 ### -force
-A SwitchParameter which skips the module update check when setting the JCAPIKey and connecting to JumpCloud.
+Using the "-Force" parameter the module update check is skipped.
+The '-Force' parameter should be used when using the JumpCloud module in scripts or other automation environments.
 
 ```yaml
 Type: SwitchParameter
@@ -169,7 +132,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-### System.Object
 ## OUTPUTS
 
 ### System.Object
