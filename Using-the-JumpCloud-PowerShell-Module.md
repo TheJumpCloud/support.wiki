@@ -53,6 +53,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
 - [Managing JumpCloud System Users](#managing-jumpcloud-system-users)
   - [Querying System User Information](#querying-system-user-information)
   - [Export all JumpCloud system user information to CSV](#export-all-jumpcloud-system-user-information-to-csv)
+  - [Export All User And System Associations To CSV with JumpCloud Username](#export-all-user-and-system-associations-to-csv-with-jumpcloud-username)
   - [Adding System Users](#adding-system-users)
   - [Removing System Users](#removing-system-users)
   - [Adding JumpCloud User System Bindings In Bulk Using a CSV File](#adding-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
@@ -77,6 +78,13 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
 - [Advanced Usage](#advanced-usage)
   - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
   - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
+- [System Insights Examples](#system-insights-examples)
+  - [Determine Exiting Users on a Device](#determine-exiting-users-on-a-device)
+  - [Search for a Specific User Across Devices](#search-for-a-specific-user-across-devices)
+  - [Output Exiting Users on All Devices Omitting System Accounts](#output-exiting-users-on-all-devices-omitting-system-accounts)
+  - [Output Exiting Users on All Devices Omitting System Accounts To CSV](#output-exiting-users-on-all-devices-omitting-system-accounts-to-csv)
+  - [Query all of the Installed Applications for a Specific Device](#query-all-of-the-installed-applications-for-a-specific-device)
+  - [Query all of the Installed Applications for all Devcies and Output to CSV](#query-all-of-the-installed-applications-for-all-devcies-and-output-to-csv)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -1400,6 +1408,21 @@ Get-JCBackup -SystemUsers
 
 Backs up JumpCloud system user information to CSV. A CSV backup file containing all system user information will be created within the current working directory when this command is run.
 
+## Export All User And System Associations To CSV with JumpCloud Username
+
+```PowerShell
+Get-JCSystem | ForEach-Object { Get-JCAssociation -Type:('system') -Id:($_._id) -TargetType:('user') -IncludeInfo } | Select-Object -Property:('id' `
+, @{Name = 'displayName'; Expression = { $_.info.displayName}}`
+, @{Name = 'os'; Expression = { $_.info.os }}`
+, @{Name = 'remoteIP'; Expression = { $_.info.remoteIP }} `
+, @{Name = 'serialNumber'; Expression = {$_.info.serialNumber}}`
+, @{Name = 'userId'; Expression = { $_.targetInfo._id }}`
+, @{Name = 'username'; Expression = { $_.targetInfo.username}})`
+| Export-Csv UserSystemAssociations.csv
+```
+
+This command will enable systemInsights for all systems that it is not enabled on.
+
 ## Adding System Users
 
 ```PowerShell
@@ -2100,3 +2123,54 @@ Expands on the previous example above and exports all JumpCloud user groups with
 ```
 
 With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
+
+# System Insights Examples
+
+## Determine Exiting Users on a Device
+
+```PowerShell
+Get-JCSystemInsights -Table users -Id "5a55934c2a9te8635695c817" | Select-Object username, jc_system_id,type
+```
+
+To search for users on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID.
+
+## Search for a Specific User Across Devices
+
+```PowerShell
+Get-JCSystemInsights -Table users -Filter username:eq:clarence.clemons
+```
+
+This command will search for a user with username `clarence.clemons` across all systems with systemInsights enabled.
+
+## Output Exiting Users on All Devices Omitting System Accounts
+
+```PowerShell
+Get-JCSystemInsights -Table users | Select-Object username, jc_system_id,type | Where-Object type -NE "special" | Where-Object username -NotLike _*
+```
+
+This command will output all users that are not system accounts on all systems with systemInsights enabled.
+
+## Output Exiting Users on All Devices Omitting System Accounts To CSV
+
+```PowerShell
+Get-JCSystemInsights -Table users | Select-Object username, jc_system_id,type | Where-Object type -NE "special" | Where-Object username -NotLike _* | Export-CSV existing_users_on_systems.csv
+```
+
+This command will output all users that are not system accounts on all systems with systemInsights enabled and export the results to a CSV file.
+
+## Query all of the Installed Applications for a Specific Device
+
+```PowerShell
+Get-JCSystemInsights -Table apps -Id "5d5592cedab97349236d1d01"
+```
+
+To search for apps installed on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID. The apps table is only support on Mac at this time.
+
+## Query all of the Installed Applications for all Devcies and Output to CSV
+
+```PowerShell
+Get-JCSystemInsights -Table apps | Select-Object name, bundle_package_type, info_string, jc_system_id | Export-Csv systemApps.csv
+```
+
+This command will output all installed applications for all Mac systems with systemInsights enabled and export the results to a CSV file.
+
