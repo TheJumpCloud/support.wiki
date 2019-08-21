@@ -85,6 +85,8 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Output Exiting Users on All Devices Omitting System Accounts To CSV](#output-exiting-users-on-all-devices-omitting-system-accounts-to-csv)
   - [Query all of the Installed Applications for a Specific Device](#query-all-of-the-installed-applications-for-a-specific-device)
   - [Query all of the Installed Applications for all Devcies and Output to CSV](#query-all-of-the-installed-applications-for-all-devcies-and-output-to-csv)
+- [Policies Examples](#policies-examples)
+  - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -2174,3 +2176,13 @@ Get-JCSystemInsights -Table apps | Select-Object name, bundle_package_type, info
 
 This command will output all installed applications for all Mac systems with systemInsights enabled and export the results to a CSV file.
 
+# Policies Examples
+
+## Locate the policy results for a given system
+
+```PowerShell
+Get-JCPolicy | Get-JCPolicyResult | Where-Object {$_.systemID -eq "5k193yl02er3oc5951781ks6"
+
+```
+
+This command will show all the policy results for a system with JumpCloud systemID `5k193yl02er3oc5951781ks6` replace `5k193yl02er3oc5951781ks6` with a system ID for a system in your JumpCloud tenant to use this example.
