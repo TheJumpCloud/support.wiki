@@ -822,7 +822,7 @@ Three users in this environment are configured as LDAP binding users.
 Get-JCUser -ldap_binding_user $true -returnProperties username, ldap_binding_user | Where-Object username -NE "ldap.binding" | % {Set-JCUser -UserID $_._id  -ldap_binding_user $false}
 ```
 
-This command searches for all users who are enabled as an LDAP Bind User. It then uses the `Where-Object` command to filter out the user with username **ldap.binding** and then disables the LDAP Bind User flag for all other users by setting this value to `False` using the `Set-JCUser command.
+This command searches for all users who are enabled as an LDAP Bind User. It then uses the `Where-Object` command to filter out the user with username **ldap.binding** and then disables the LDAP Bind User flag for all other users by setting this value to `False` using the `Set-JCUser` command.
 
 Modify `ldap.binding"` with usernames from JumpCloud users from your environment to use this example.
 
