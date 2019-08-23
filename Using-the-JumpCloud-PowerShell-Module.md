@@ -28,6 +28,8 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Updating The Email Address Domain For All JumpCloud Users](#updating-the-email-address-domain-for-all-jumpcloud-users)
   - [List All Users That Are Not Bound To A System](#list-all-users-that-are-not-bound-to-a-system)
   - [List All Users That Are Not Bound To A User Group](#list-all-users-that-are-not-bound-to-a-user-group)
+  - [Report On LDAP Binding and Samba Service Users](#report-on-ldap-binding-and-samba-service-users)
+  - [Modify the LDAP Binding Attribute on Users In Bulk](#modify-the-ldap-binding-attribute-on-users-in-bulk)
 - [Managing JumpCloud User Groups](#managing-jumpcloud-user-groups)
   - [Creating User Groups](#creating-user-groups)
   - [Querying User Groups](#querying-user-groups)
@@ -794,6 +796,46 @@ Get-JCUser |
 ```
 
 This command will list all users that are not bound to a user group.
+
+## Report On LDAP Binding and Samba Service Users
+
+```PowerShell
+Get-JCUser -ldap_binding_user $true -returnProperties username,email,ldap_binding_user,samba_service_user | Export-CSV JC_LDAP_Bind_Users.csv
+```
+
+This command uses the JumpCloud search endpoint to search for all users who are enabled as LDAP bind users and exports these users username, email, ldap_binding_user status, and samba_service_user status to the CSV file `JC_LDAP_Bind_Users.csv`. Removing `| Export-CSV JC_LDAP_Bind_Users.csv`
+
+Example output:
+
+```CSV
+"username","email","ldap_binding_user","samba_service_user","_id"
+"hflax","hflax@bsabre.com","True","False","5c64460e7cbc75270f5a635c"
+"mscott","mscott@sabre.com","True","False","5c644628edac52561b2355a7"
+"ldap.binding","ldap.binding@sabre.com","True","True","5c64467125630f5955eb929f"
+```
+
+Three users in this environment are configured as LDAP binding users.
+
+## Modify the LDAP Binding Attribute on Users In Bulk
+
+```PowerShell
+Get-JCUser -ldap_binding_user $true -returnProperties username, ldap_binding_user | Where-Object username -NE "ldap.binding" | % {Set-JCUser -UserID $_._id  -ldap_binding_user $false}
+```
+
+This command searches for all users who are enabled as an LDAP Bind User. It then uses the `Where-Object` command to filter out the user with username **ldap.binding** and then disables the LDAP Bind User flag for all other users by setting this value to `False` using the `Set-JCUser command.
+
+Modify `ldap.binding"` with usernames from JumpCloud users from your environment to use this example.
+
+
+```PowerShell
+Get-JCUser -ldap_binding_user $true -returnProperties username, ldap_binding_user | Where-Object username -NotIn @("samba.bind","jira.bind","ldap.binding") | % {Set-JCUser -UserID $_._id  -ldap_binding_user $false}
+```
+
+This command searches for all users who are enabled as an LDAP Bind User. It then uses the `Where-Object` command to filter out three users to not modify using `-NotIn @("samba.bind","jira.bind","ldap.binding")` and then disables the LDAP Bind User flag for all users by setting this value to `False` using the `Set-JCUser` command.
+
+Modify `@("samba.bind","jira.bind","ldap.binding")` with usernames from JumpCloud users from your environment to use this example.
+
+You cannot disable the ldap_binding_user flag for **a user configured as a Samba Service User**
 
 # Managing JumpCloud User Groups
 
