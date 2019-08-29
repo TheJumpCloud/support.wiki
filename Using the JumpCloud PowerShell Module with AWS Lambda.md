@@ -25,7 +25,7 @@ Admins upload code and can trigger the code to run in a number of extensible sce
 
 [AWS Lambda's pricing model](https://aws.amazon.com/lambda/pricing/) is resource based and charged by the  Gigabyte-second. The AWS Lambda free tier offers 400,000 GB-Seconds of compute time per month.
 
-After the 400,00 free GB-Seconds are used the cost is .2 cents per 1 million GB-Seconds.
+After the 400,000 free GB-Seconds are used the cost is .2 cents per 1 million GB-Seconds.
 
 To put this unit into perspective a simple Lambda function that uses functions from the JumpCloud PowerShell module to modify 100 objects costs ~50,000 GB-Seconds.
 
