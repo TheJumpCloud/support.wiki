@@ -84,8 +84,8 @@ When configuring AWS Lambda functions the parameter `-IAMRoleArn`  of the  `Publ
 
 Configure an IAM role within the AWS management console to use when using the `Publish-AWSPowerShellLambda` command with the following settings:
 
-Create role > Select type of trusted entity > AWS service > Lambda
-Policy: AWSLambdaBasicExecutionRole
+Create role > Select type of trusted entity > AWS service > Lambda\
+Policy: AWSLambdaBasicExecutionRole\
 Name: lambda-basic-execution
 
 Follow this [AWS Lambda guide](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) for additional information.
@@ -102,8 +102,8 @@ It is recommended to create a user account in AWS IAM and use this user account 
 
 Create the user with the following permissions from the "Add User" section of AWS IAM.
 
-Username: lambda-service
-Access Type: Programmatic access
+Username: lambda-service\
+Access Type: Programmatic access\
 Set permissions: Attach exiting policies directly > AWSLambdaFullAccess
 
 Capture this users Access Key and Secret access key which will be presented when saving the user. These will be used for parameter inputs in the next step using the `Initialize-AWSDefaults` PowerShell command.
