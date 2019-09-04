@@ -124,7 +124,7 @@ This command takes in three parameters: `-AccessKey`, `-SecretKey`, and `-region
 
 Use the  `-AccessKey`, `-SecretKey` created in the [Configure AWS Lambda Service Account](#configure-aws-lambda-service-account) step.
 
-Choose a AWS region to configure your AWS Lambda functions in. Often times choosing a region that is closet to your physical location makes the most sen
+Choose a AWS region to configure your AWS Lambda functions in. Often times choosing a region that is closet to your physical location makes the most sense.
 
 [Learn more about AWS regions here.](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 
