@@ -76,6 +76,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)
   - [Querying the Output of JumpCloud Command Results](#querying-the-output-of-jumpcloud-command-results)
   - [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)
+  - [Exporting the output of specific JumpCloud Command Results to CSV](#exporting-the-output-of-specific-jumpcloud-command-results-to-csv)
   - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
 - [Advanced Usage](#advanced-usage)
   - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
@@ -2090,6 +2091,18 @@ Returns all command results for command that were run on the current day and exp
 Get-JCCommandResult | Where-Object exitCode -NE 0| Get-JCCommandResult -ByID | Select-Object system, exitCode,requestTime, output | Export-Csv FailedCommand.csv
 ```
 Exports the command results including output for all commands that do not have exitCode of '0' to the CSV file 'FailedCommand.csv'
+
+## Exporting the output of specific JumpCloud Command Results to CSV
+
+```PowerShell
+$CommandName="Mac - Verify JumpCloud Service Account | v1.1 JCCG"
+Get-JCCommandResult | Where-Object Name -Like "$CommandName"  | Get-JCCommandResult -ByID | Select-Object name, system, systemId, exitCode, output | Export-CSV "JCCommandResults.csv"
+```
+
+This command will search all JumpCloud command results for a specific command name and export the command results to a CSV file.
+The variable `$CommandName` should be populated with the command name you wish to search.
+In this example the variable is set to search for commands with a name of `"Mac - Verify JumpCloud Service Account | v1.1 JCCG"`. Modify this variable to the name of the command that you wish to search for.
+
 
 ## Removing JumpCloud Command Results
 
