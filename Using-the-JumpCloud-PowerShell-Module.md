@@ -90,6 +90,10 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Query all of the Installed Applications for all Devcies and Output to CSV](#query-all-of-the-installed-applications-for-all-devcies-and-output-to-csv)
 - [Policies Examples](#policies-examples)
   - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
+- [RADIUS Servers](#radius-servers)
+  - [Creating RADIUS Servers](#creating-radius-servers)
+  - [Updating RADIUS Servers](#updating-radius-servers)
+  - [Associating JumpCloud User Groups with RADIUS Servers](#associating-jumpcloud-user-groups-with-radius-servers)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -2241,3 +2245,39 @@ Get-JCPolicy | Get-JCPolicyResult | Where-Object {$_.systemID -eq "5k193yl02er3o
 ```
 
 This command will show all the policy results for a system with JumpCloud systemID `5k193yl02er3oc5951781ks6` replace `5k193yl02er3oc5951781ks6` with a system ID for a system in your JumpCloud tenant to use this example.
+
+# RADIUS Servers
+
+## Creating RADIUS Servers
+
+```PowerShell
+New-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.122.111
+```
+
+This command creates a new JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and the networkSourceIp: `70.91.122.111`. If no shared secret is specified when creating a RADIUS server a random 31 character shared secret will be generated. 
+
+## Updating RADIUS Servers
+
+```PowerShell
+Set-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.111.122
+```
+
+This command updates the JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and updates the networkSourceIp to `70.91.111.122`
+
+
+## Associating JumpCloud User Groups with RADIUS Servers
+
+
+```PowerShell
+Add-JCAssociation -Type user_group -Name "Accounting" -TargetType radius_server -TargetName "Boulder Office HA 1"
+```
+
+This example will associate the JumpCloud user group named `"Accounting"` to the JumpCloud RADIUS server named `"Boulder Office HA 1"`. All users in this user group will be able to authenticate against the "Boulder Office HA 1" RADIUS server.
+
+
+
+```PowerShell
+Remove-JCAssociation -Type user_group -Name "Accounting" -TargetType radius_server -TargetName "Boulder Office HA 1"
+```
+
+This example will remove the association between the JumpCloud user group named `"Accounting"` and the JumpCloud RADIUS server named `"Boulder Office HA 1"`. All users in this user group will no longer be able to authenticate against the "Boulder Office HA 1" RADIUS server.
