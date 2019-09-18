@@ -93,7 +93,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
 - [RADIUS Servers](#radius-servers)
   - [Creating RADIUS Servers](#creating-radius-servers)
   - [Updating RADIUS Servers](#updating-radius-servers)
-  - [Associating JumpCloud User Groups with RADIUS Servers](#associating-jumpcloud-user-groups-with-radius-servers)
+  - [Managing JumpCloud User Group RADIUS Server Associations](#managing-jumpcloud-user-group-radius-server-associations)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -2265,7 +2265,7 @@ Set-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.111.122
 This command updates the JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and updates the networkSourceIp to `70.91.111.122`
 
 
-## Associating JumpCloud User Groups with RADIUS Servers
+## Managing JumpCloud User Group RADIUS Server Associations
 
 
 ```PowerShell
