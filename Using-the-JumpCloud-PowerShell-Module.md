@@ -78,6 +78,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)
   - [Exporting the output of specific JumpCloud Command Results to CSV](#exporting-the-output-of-specific-jumpcloud-command-results-to-csv)
   - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
+  - [Querying Commands for Run-As Users](#querying-commands-for-run-as-users)
 - [Advanced Usage](#advanced-usage)
   - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
   - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
@@ -2140,6 +2141,14 @@ Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-d
 ```
 
 Removes all JumpCloud command results run on the current day. Because the '-force' parameter is used a confirm prompt will not display.
+
+## Querying Commands for Run-As Users
+
+```PowerShell
+Get-JCCommand | ? commandType -ne windows | Get-JCCommand -ByID | ? user -ne '000000000000000000000000' | Select-Object name,  @{ Name = 'username'; Expression = {Get-JCUser -id $_.user | Select-Object -expandproperty username}}
+```
+
+Returns a list of all commands where a JumpCloud user is set as the run-as user.
 
 # Advanced Usage
 
