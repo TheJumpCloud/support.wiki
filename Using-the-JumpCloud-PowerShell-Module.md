@@ -786,7 +786,8 @@ To customize this command to only take action on specfic users apply this filter
 ## List All Users That Are Not Bound To A System
 
 ```PowerShell
-Get-JCUser |
+$Users = Get-JCUser
+$Users |
     Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('system')).id} |
     Select-Object username
 ```
@@ -796,7 +797,8 @@ This command will list all users that are not bound to a system.
 ## List All Users That Are Not Bound To A User Group
 
 ```PowerShell
-Get-JCUser |
+$Users = Get-JCUser
+$Users |
     Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('user_group')).id} |
     Select-Object username
 ```
@@ -1346,7 +1348,8 @@ Else
 ## List All Systems That Are Not Bound To A User
 
 ```PowerShell
-Get-JCSystem |
+$Systems = Get-JCSystem
+$Systems |
     Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('user')).id} |
     Select-Object displayname
 ```
@@ -1356,7 +1359,8 @@ This command will list all systems that are not bound to a user.
 ## List All Systems That Are Not Bound To A System Group
 
 ```PowerShell
-Get-JCSystem |
+$Systems = Get-JCSystem
+$Systems |
     Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('system_group')).id} |
     Select-Object displayname
 ```
