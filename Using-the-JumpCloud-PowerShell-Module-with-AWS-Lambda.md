@@ -1,6 +1,6 @@
 **Table of Contents**
 
-- [What is AWS Lambda?](#what-is-aws-lambda)
+- [What is AWS Lambda](#what-is-aws-lambda)
 - [AWS Lambda PowerShell Prerequisites](#aws-lambda-powershell-prerequisites)
   - [An AWS Account](#an-aws-account)
   - [PowerShell Core](#powershell-core)
@@ -17,7 +17,7 @@
   - [Running AWSPowerShellLambda Functions From PowerShell](#running-awspowershelllambda-functions-from-powershell)
   - [Seeing Results of AWSPowerShellLambda Functions](#seeing-results-of-awspowershelllambda-functions)
 
-## What is AWS Lambda?
+## What is AWS Lambda
 
 [AWS Lambda](https://aws.amazon.com/lambda/) is a serverless computing platform that lets admins run code without having to provision or manage physical (or virtual) servers.
 
@@ -64,12 +64,14 @@ Install AWSPowerShell.NetCore running the command:
 
 ```PowerShell
 Install-Module AWSPowerShell.NetCore -Scope CurrentUser
+Import-Module AWSPowerShell.NetCore
 ```
 
 Install AWSLambdaPSCore running the command:
 
 ```PowerShell
 Install-Module AWSLambdaPSCore -Scope CurrentUser
+Import-Module AWSLambdaPSCore
 ```
 
 Need additional help?

@@ -76,7 +76,9 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Querying JumpCloud Command Results](#querying-jumpcloud-command-results)
   - [Querying the Output of JumpCloud Command Results](#querying-the-output-of-jumpcloud-command-results)
   - [Exporting JumpCloud Command Results to CSV](#exporting-jumpcloud-command-results-to-csv)
+  - [Exporting the output of specific JumpCloud Command Results to CSV](#exporting-the-output-of-specific-jumpcloud-command-results-to-csv)
   - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
+  - [Querying Commands for Run-As Users](#querying-commands-for-run-as-users)
 - [Advanced Usage](#advanced-usage)
   - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
   - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
@@ -89,6 +91,10 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Query all of the Installed Applications for all Devcies and Output to CSV](#query-all-of-the-installed-applications-for-all-devcies-and-output-to-csv)
 - [Policies Examples](#policies-examples)
   - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
+- [RADIUS Servers](#radius-servers)
+  - [Creating RADIUS Servers](#creating-radius-servers)
+  - [Updating RADIUS Servers](#updating-radius-servers)
+  - [Managing JumpCloud User Group RADIUS Server Associations](#managing-jumpcloud-user-group-radius-server-associations)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -780,7 +786,8 @@ To customize this command to only take action on specfic users apply this filter
 ## List All Users That Are Not Bound To A System
 
 ```PowerShell
-Get-JCUser |
+$Users = Get-JCUser
+$Users |
     Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('system')).id} |
     Select-Object username
 ```
@@ -790,7 +797,8 @@ This command will list all users that are not bound to a system.
 ## List All Users That Are Not Bound To A User Group
 
 ```PowerShell
-Get-JCUser |
+$Users = Get-JCUser
+$Users |
     Where-Object {$_.Id -notin (Get-JCAssociation -Type:('user') -Id:($_.Id) -TargetType:('user_group')).id} |
     Select-Object username
 ```
@@ -1340,7 +1348,8 @@ Else
 ## List All Systems That Are Not Bound To A User
 
 ```PowerShell
-Get-JCSystem |
+$Systems = Get-JCSystem
+$Systems |
     Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('user')).id} |
     Select-Object displayname
 ```
@@ -1350,7 +1359,8 @@ This command will list all systems that are not bound to a user.
 ## List All Systems That Are Not Bound To A System Group
 
 ```PowerShell
-Get-JCSystem |
+$Systems = Get-JCSystem
+$Systems |
     Where-Object {$_._Id -notin (Get-JCAssociation -Type:('system') -Id:($_._Id) -TargetType:('system_group')).id} |
     Select-Object displayname
 ```
@@ -2091,6 +2101,18 @@ Get-JCCommandResult | Where-Object exitCode -NE 0| Get-JCCommandResult -ByID | S
 ```
 Exports the command results including output for all commands that do not have exitCode of '0' to the CSV file 'FailedCommand.csv'
 
+## Exporting the output of specific JumpCloud Command Results to CSV
+
+```PowerShell
+$CommandName="Mac - Verify JumpCloud Service Account | v1.1 JCCG"
+Get-JCCommandResult | Where-Object Name -Like "$CommandName"  | Get-JCCommandResult -ByID | Select-Object name, system, systemId, exitCode, output | Export-CSV "JCCommandResults.csv"
+```
+
+This command will search all JumpCloud command results for a specific command name and export the command results to a CSV file.
+The variable `$CommandName` should be populated with the command name you wish to search.
+In this example the variable is set to search for commands with a name of `"Mac - Verify JumpCloud Service Account | v1.1 JCCG"`. Modify this variable to the name of the command that you wish to search for.
+
+
 ## Removing JumpCloud Command Results
 
 ```PowerShell
@@ -2123,6 +2145,14 @@ Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-d
 ```
 
 Removes all JumpCloud command results run on the current day. Because the '-force' parameter is used a confirm prompt will not display.
+
+## Querying Commands for Run-As Users
+
+```PowerShell
+Get-JCCommand | ? commandType -ne windows | Get-JCCommand -ByID | ? user -ne '000000000000000000000000' | Select-Object name,  @{ Name = 'username'; Expression = {Get-JCUser -id $_.user | Select-Object -expandproperty username}}
+```
+
+Returns a list of all commands where a JumpCloud user is set as the run-as user.
 
 # Advanced Usage
 
@@ -2228,3 +2258,39 @@ Get-JCPolicy | Get-JCPolicyResult | Where-Object {$_.systemID -eq "5k193yl02er3o
 ```
 
 This command will show all the policy results for a system with JumpCloud systemID `5k193yl02er3oc5951781ks6` replace `5k193yl02er3oc5951781ks6` with a system ID for a system in your JumpCloud tenant to use this example.
+
+# RADIUS Servers
+
+## Creating RADIUS Servers
+
+```PowerShell
+New-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.122.111
+```
+
+This command creates a new JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and the networkSourceIp: `70.91.122.111`. If no shared secret is specified when creating a RADIUS server a random 31 character shared secret will be generated. 
+
+## Updating RADIUS Servers
+
+```PowerShell
+Set-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.111.122
+```
+
+This command updates the JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and updates the networkSourceIp to `70.91.111.122`
+
+
+## Managing JumpCloud User Group RADIUS Server Associations
+
+
+```PowerShell
+Add-JCAssociation -Type user_group -Name "Accounting" -TargetType radius_server -TargetName "Boulder Office HA 1"
+```
+
+This example will associate the JumpCloud user group named `"Accounting"` to the JumpCloud RADIUS server named `"Boulder Office HA 1"`. All users in this user group will be able to authenticate against the "Boulder Office HA 1" RADIUS server.
+
+
+
+```PowerShell
+Remove-JCAssociation -Type user_group -Name "Accounting" -TargetType radius_server -TargetName "Boulder Office HA 1"
+```
+
+This example will remove the association between the JumpCloud user group named `"Accounting"` and the JumpCloud RADIUS server named `"Boulder Office HA 1"`. All users in this user group will no longer be able to authenticate against the "Boulder Office HA 1" RADIUS server.
