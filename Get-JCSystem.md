@@ -73,7 +73,7 @@ Returns all JumpCloud systems and the properties remoteIP and active. The defaul
 A switch parameter to reveal the SystemFDEKey
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: ByID
 Aliases:
 
@@ -88,7 +88,7 @@ Accept wildcard characters: False
 The _id or id of the System which you want to query.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: ByID
 Aliases: _id, id
 
@@ -103,7 +103,7 @@ Accept wildcard characters: False
 Filter for systems that are online or offline.
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -118,7 +118,7 @@ Accept wildcard characters: False
 A search filter to search systems by the agentVersion.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -133,7 +133,7 @@ Accept wildcard characters: False
 A search filter to show systems that are enabled ($true) or disabled ($true) for allowMultiFactorAuthentication
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -148,7 +148,7 @@ Accept wildcard characters: False
 A search filter to show systems that are enabled ($true) or disabled ($true) for allowMultiFactorAuthentication
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -163,7 +163,7 @@ Accept wildcard characters: False
 A search filter to show systems that are enabled ($true) or disabled ($true) for allowMultiFactorAuthentication
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -178,7 +178,7 @@ Accept wildcard characters: False
 A search filter to show systems that are enabled ($true) or disabled ($true) for allowMultiFactorAuthentication
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -193,7 +193,7 @@ Accept wildcard characters: False
 A search filter to search systems by the processor arch.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -208,7 +208,7 @@ Accept wildcard characters: False
 Date to filter on.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -223,7 +223,7 @@ Accept wildcard characters: False
 Condition to filter date on.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 Accepted values: before, after
@@ -239,7 +239,7 @@ Accept wildcard characters: False
 A search filter to search systems by the displayName.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -256,7 +256,7 @@ This parameter if used creates two more dynamic parameters 'dateFilter' and 'dat
 See EXAMPLE 5 above for full syntax.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 Accepted values: created
@@ -272,7 +272,7 @@ Accept wildcard characters: False
 A search filter to search systems by the hostname.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -287,7 +287,7 @@ Accept wildcard characters: False
 A search filter to show systems that are enabled ($true) or disabled ($true) for modifySSHDConfig
 
 ```yaml
-Type: Boolean
+Type: System.Boolean
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -302,7 +302,7 @@ Accept wildcard characters: False
 A search filter to search systems by the OS.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -317,7 +317,7 @@ Accept wildcard characters: False
 A search filter to search systems by the remoteIP.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -334,7 +334,7 @@ Specifying what properties are returned can drastically increase the speed of th
 Valid properties that can be returned are: 'created', 'active', 'agentVersion', 'allowMultiFactorAuthentication', 'allowPublicKeyAuthentication', 'allowSshPasswordAuthentication', 'allowSshRootLogin', 'arch', 'created', 'displayName', 'hostname', 'lastContact', 'modifySSHDConfig', 'organization', 'os', 'remoteIP', 'serialNumber', 'sshdParams', 'systemTimezone', 'templateName', 'version'
 
 ```yaml
-Type: String[]
+Type: System.String[]
 Parameter Sets: SearchFilter
 Aliases:
 Accepted values: created, active, agentVersion, allowMultiFactorAuthentication, allowPublicKeyAuthentication, allowSshPasswordAuthentication, allowSshRootLogin, arch, created, displayName, hostname, lastContact, modifySSHDConfig, organization, os, remoteIP, serialNumber, sshdParams, systemTimezone, templateName, version, fde, systemInsights
@@ -350,7 +350,7 @@ Accept wildcard characters: False
 A search filter to search systems by the serialNumber.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -366,7 +366,7 @@ A search filter to search systems by the serialNumber.
 This field DOES NOT take wildcard input.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -381,7 +381,7 @@ Accept wildcard characters: False
 A search filter to search systems by the templateName.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -396,7 +396,7 @@ Accept wildcard characters: False
 A search filter to search systems by the version.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: SearchFilter
 Aliases:
 
@@ -413,9 +413,13 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
 ### System.Management.Automation.SwitchParameter
+
 ### System.Boolean
+
 ### System.String[]
+
 ## OUTPUTS
 
 ### System.Object

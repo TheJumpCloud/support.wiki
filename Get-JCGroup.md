@@ -54,7 +54,7 @@ Returns the JumpCloud user group 'The Band' and the posixGroups information desc
 Enter the group name
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -70,7 +70,7 @@ The type of JumpCloud group you want to return.
 Note there are only two options - User and System.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: Type
 Aliases:
 Accepted values: User, System
@@ -88,6 +88,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
 ## OUTPUTS
 
 ### System.Object
