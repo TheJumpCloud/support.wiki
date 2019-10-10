@@ -88,7 +88,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Output Exiting Users on All Devices Omitting System Accounts](#output-exiting-users-on-all-devices-omitting-system-accounts)
   - [Output Exiting Users on All Devices Omitting System Accounts To CSV](#output-exiting-users-on-all-devices-omitting-system-accounts-to-csv)
   - [Query all of the Installed Applications for a Specific Device](#query-all-of-the-installed-applications-for-a-specific-device)
-  - [Query all of the Installed Applications for all Devcies and Output to CSV](#query-all-of-the-installed-applications-for-all-devcies-and-output-to-csv)
+  - [Query all of the Installed Applications for all Devices and Output to CSV](#query-all-of-the-installed-applications-for-all-devices-and-output-to-csv)
 - [Policies Examples](#policies-examples)
   - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
 - [RADIUS Servers](#radius-servers)
@@ -2240,7 +2240,7 @@ Get-JCSystemInsights -Table apps -Id "5d5592cedab97349236d1d01"
 
 To search for apps installed on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID. The apps table is only support on Mac at this time.
 
-## Query all of the Installed Applications for all Devcies and Output to CSV
+## Query all of the Installed Applications for all Devices and Output to CSV
 
 ```PowerShell
 Get-JCSystemInsights -Table apps | Select-Object name, bundle_package_type, info_string, jc_system_id | Export-Csv systemApps.csv
