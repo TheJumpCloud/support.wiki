@@ -2219,15 +2219,15 @@ This command will search for a user with username `clarence.clemons` across all 
 ## Output Exiting Users on All Devices Omitting System Accounts
 
 ```PowerShell
-Get-JCSystemInsights -Table users | Select-Object username, jc_system_id,type | Where-Object type -NE "special" | Where-Object username -NotLike _*
+Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody")
 ```
 
-This command will output all users that are not system accounts on all systems with systemInsights enabled.
+This command will output all users that are not system accounts on all systems with systemInsights enabled and return the username and the system_id.
 
 ## Output Exiting Users on All Devices Omitting System Accounts To CSV
 
 ```PowerShell
-Get-JCSystemInsights -Table users | Select-Object username, jc_system_id,type | Where-Object type -NE "special" | Where-Object username -NotLike _* | Export-CSV existing_users_on_systems.csv
+Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody") | Export-CSV existing_users_on_systems.csv
 ```
 
 This command will output all users that are not system accounts on all systems with systemInsights enabled and export the results to a CSV file.
