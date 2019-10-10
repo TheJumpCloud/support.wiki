@@ -42,7 +42,7 @@ The full path to the CSV deployment file.
 You can use tab complete to search for .csv files.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -60,7 +60,7 @@ To find a JumpCloud CommandID run the command: PS C:\\\> Get-JCCommand | Select 
 The CommandID will be the 24 character string populated for the _id field.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases: _id, id
 
@@ -77,6 +77,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
 ## OUTPUTS
 
 ### System.Object

@@ -30,7 +30,7 @@ Returns the Radius reply attributes associated with the JumpCloud user group 'Bo
 The JumpCloud user group to query for Radius attributes.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases: name
 
@@ -47,6 +47,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
+
 ## OUTPUTS
 
 ### System.Object
