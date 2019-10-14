@@ -79,9 +79,6 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Exporting the output of specific JumpCloud Command Results to CSV](#exporting-the-output-of-specific-jumpcloud-command-results-to-csv)
   - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
   - [Querying Commands for Run-As Users](#querying-commands-for-run-as-users)
-- [Advanced Usage](#advanced-usage)
-  - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
-  - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
 - [System Insights Examples](#system-insights-examples)
   - [Determine Exiting Users on a Device](#determine-exiting-users-on-a-device)
   - [Search for a Specific User Across Devices](#search-for-a-specific-user-across-devices)
@@ -95,6 +92,15 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Creating RADIUS Servers](#creating-radius-servers)
   - [Updating RADIUS Servers](#updating-radius-servers)
   - [Managing JumpCloud User Group RADIUS Server Associations](#managing-jumpcloud-user-group-radius-server-associations)
+- [Associations Examples](#associations-examples)
+  - [Copying all JumpCloud Associations From One User to Another and Excluding Direct System Associations](#copying-all-jumpcloud-associations-from-one-user-to-another-and-excluding-direct-system-associations)
+  - [Copying all JumpCloud Associations From One User to Another, Excluding Direct System Associations and Removing Existing Associations](#copying-all-jumpcloud-associations-from-one-user-to-another-excluding-direct-system-associations-and-removing-existing-associations)
+  - [Copying User Group Associations From One User to Another](#copying-user-group-associations-from-one-user-to-another)
+  - [Copying Resource Associations from One User Group to Another and Excluding Members of the User Group](#copying-resource-associations-from-one-user-group-to-another-and-excluding-members-of-the-user-group)
+  - [Copying Resource Associations from One System Group to Another and Excluding System Group Members](#copying-resource-associations-from-one-system-group-to-another-and-excluding-system-group-members)
+- [Advanced Usage](#advanced-usage)
+  - [Using Calculated PowerShell Fields For Custom Usecases](#using-calculated-powershell-fields-for-custom-usecases)
+  - [Adding Additional User Attribute Details To User Group Results](#adding-additional-user-attribute-details-to-user-group-results)
 
 # JumpCloud PowerShell Module Command Basics
 
@@ -2154,49 +2160,6 @@ Get-JCCommand | ? commandType -ne windows | Get-JCCommand -ByID | ? user -ne '00
 
 Returns a list of all commands where a JumpCloud user is set as the run-as user.
 
-# Advanced Usage
-
-## Using Calculated PowerShell Fields For Custom Usecases
-
-The function [Select-Object](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-6) can be used to create [calculated PowerShell properties](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-powershell-1.0/ff730948(v=technet.10)).
-
-Calcuated properties are used with the Select-Object command to add additional fields to PowerShell objects and follow a format of `@{Name="Enter Name"; Expression={Enter PowerShell expression}}` after the `Select-Object` comand is called.
-
-Example:
-```PowerShell
-Get-ChildItem C:\Test | Select-Object Name, @{Name="upperCaseName"; Expression={$_.Name.ToUpper()}
-```
-
-Calculated fields allow you to nest PowerShell commands within one another for custom usecases.
-
-These fields can be used in tandem with the PowerShell pipeline as the input used to link PowerShell commands together or  to add additional values to objects exported to a CSV file.
-
-Using calculated fields may increase the time it takes to return the results of a PowerShell commands as additonal memory and operations are occuring.
-
-Find some examples for using calculated propertiews with the JumpCloud moulde below:
-
-
-
-## Adding Additional User Attribute Details To User Group Results
-
-```PowerShell
-Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}}
-```
-
-Creates and adds a [calculated property](#using-calculated-powershell-fields-for-custom-usecases) to the results of the Get-JCUserGroupMember command named `UserDetails` which contains the users firstname, lastname, email and _id.
-
-
-```PowerSHell
-Get-JCGroup -type User | ? name -Like "*Sales*" | Get-JCUserGroupMember | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} | Select-Object GroupName, Username, @{Name = "firstname"; Expression = {$_.UserDetails.firstname}}, @{Name = "lastname"; Expression = {$_.UserDetails.lastname}}, @{Name = "email"; Expression = {$_.UserDetails.email}} | Export-Csv GroupAndUserDetails.csv -NoTypeInformation
-```
-
-Expands on the previous example above and exports all JumpCloud user groups with names like "Sales" using the wild card character `*` and their group members to a CSV file where each sub property of the [calculated property](#using-calculated-powershell-fields-for-custom-usecases) `UserDetails` is expanded into an isolated property and creates a csv with the resulting columns:
-
-```CSV
-"GroupName","Username","firstname","lastname","email"
-```
-
-With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
 
 # System Insights Examples
 
@@ -2294,3 +2257,88 @@ Remove-JCAssociation -Type user_group -Name "Accounting" -TargetType radius_serv
 ```
 
 This example will remove the association between the JumpCloud user group named `"Accounting"` and the JumpCloud RADIUS server named `"Boulder Office HA 1"`. All users in this user group will no longer be able to authenticate against the "Boulder Office HA 1" RADIUS server.
+
+# Associations Examples
+
+## Copying all JumpCloud Associations From One User to Another and Excluding Direct System Associations
+
+```PowerShell
+Copy-JCAssociation -Type user -username 'gale.boetticher' -TargetName 'jesse.pinkman' -ExcludeType system -Force
+```
+
+This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association.
+
+## Copying all JumpCloud Associations From One User to Another, Excluding Direct System Associations and Removing Existing Associations
+
+```PowerShell
+Copy-JCAssociation -Type user -username 'gale.boetticher' -TargetName 'jesse.pinkman' -ExcludeType system -RemoveExisting -Force
+```
+
+This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-RemoveExisting` paramater will remove all existing associations from user `jesse.pinkman` so the associations excluding 'systems' are identical to user `gale.boetticher`. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association. 
+
+## Copying User Group Associations From One User to Another
+
+```PowerShell
+Copy-JCAssociation -Type user -username '-username 'gale.boetticher' -TargetName 'jesse.pinkman' -IncludeType user_group
+```
+
+This example will only copy the user group associations from the user `gale.boetticher` to the user `jesse.pinkman`. The `-RemoveExisting` paramater can be added to this example to duplicate the user group associations from one user to another. Using `-RemoveExisting` would remove any existing user group associations from the target user.
+
+## Copying Resource Associations from One User Group to Another and Excluding Members of the User Group
+
+```PowerShell
+Copy-JCAssociation -Type user_group -Name Accounting -TargetName AccountingAdmins -ExcludeType user
+```
+
+This example shows how to copy the associations of a user group from one group to another and exlcude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of user group `Accounting` are copied to the user group `AccountingAdmins`. The `-force` paramter can be used to add all associations without a 'Y/N' prompt.
+
+## Copying Resource Associations from One System Group to Another and Excluding System Group Members
+
+```PowerShell
+ Copy-JCAssociation -Type system_group -Name 'Denver Dev Systems' -TargetName 'Boulder Dev Systems' -ExcludeType system
+```
+
+This example shows how to copy the associations of a system group from one group to another and exlcude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of system group `Denver Dev Systems` are copied to the system group `Boulder Dev Systems`. The `-force` paramter can be used to add all associations without a 'Y/N' prompt.
+
+# Advanced Usage
+
+## Using Calculated PowerShell Fields For Custom Usecases
+
+The function [Select-Object](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-6) can be used to create [calculated PowerShell properties](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-powershell-1.0/ff730948(v=technet.10)).
+
+Calcuated properties are used with the Select-Object command to add additional fields to PowerShell objects and follow a format of `@{Name="Enter Name"; Expression={Enter PowerShell expression}}` after the `Select-Object` comand is called.
+
+Example:
+```PowerShell
+Get-ChildItem C:\Test | Select-Object Name, @{Name="upperCaseName"; Expression={$_.Name.ToUpper()}
+```
+
+Calculated fields allow you to nest PowerShell commands within one another for custom usecases.
+
+These fields can be used in tandem with the PowerShell pipeline as the input used to link PowerShell commands together or  to add additional values to objects exported to a CSV file.
+
+Using calculated fields may increase the time it takes to return the results of a PowerShell commands as additonal memory and operations are occuring.
+
+Find some examples for using calculated propertiews with the JumpCloud moulde below:
+
+
+## Adding Additional User Attribute Details To User Group Results
+
+```PowerShell
+Get-JCUserGroupMember -groupName Sales | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}}
+```
+
+Creates and adds a [calculated property](#using-calculated-powershell-fields-for-custom-usecases) to the results of the Get-JCUserGroupMember command named `UserDetails` which contains the users firstname, lastname, email and _id.
+
+
+```PowerSHell
+Get-JCGroup -type User | ? name -Like "*Sales*" | Get-JCUserGroupMember | Select-Object GroupName, Username, @{ Name = 'UserDetails';  Expression = {Get-JCUser -username $_.Username -returnproperties firstname, lastname, email}} | Select-Object GroupName, Username, @{Name = "firstname"; Expression = {$_.UserDetails.firstname}}, @{Name = "lastname"; Expression = {$_.UserDetails.lastname}}, @{Name = "email"; Expression = {$_.UserDetails.email}} | Export-Csv GroupAndUserDetails.csv -NoTypeInformation
+```
+
+Expands on the previous example above and exports all JumpCloud user groups with names like "Sales" using the wild card character `*` and their group members to a CSV file where each sub property of the [calculated property](#using-calculated-powershell-fields-for-custom-usecases) `UserDetails` is expanded into an isolated property and creates a csv with the resulting columns:
+
+```CSV
+"GroupName","Username","firstname","lastname","email"
+```
+
+With an entry for each user group member. To customize this command modify this section of the example: `Get-JCGroup -type User | ? name -Like "*Sales*"`
