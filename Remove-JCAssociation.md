@@ -74,7 +74,7 @@ The name of the object.
 ```yaml
 Type: System.String[]
 Parameter Sets: ByName
-Aliases: displayName, username
+Aliases: domain, displayName, username
 
 Required: True
 Position: 1
@@ -151,11 +151,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Management.Automation.SwitchParameter
-
 ### System.String[]
-
 ## OUTPUTS
 
 ### System.Object
