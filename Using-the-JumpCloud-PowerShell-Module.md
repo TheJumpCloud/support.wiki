@@ -80,10 +80,10 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Removing JumpCloud Command Results](#removing-jumpcloud-command-results)
   - [Querying Commands for Run-As Users](#querying-commands-for-run-as-users)
 - [System Insights Examples](#system-insights-examples)
-  - [Determine Exiting Users on a Device](#determine-exiting-users-on-a-device)
+  - [Determine Existing Users on a Device](#determine-existing-users-on-a-device)
   - [Search for a Specific User Across Devices](#search-for-a-specific-user-across-devices)
-  - [Output Exiting Users on All Devices Omitting System Accounts](#output-exiting-users-on-all-devices-omitting-system-accounts)
-  - [Output Exiting Users on All Devices Omitting System Accounts To CSV](#output-exiting-users-on-all-devices-omitting-system-accounts-to-csv)
+  - [Output Existing Users on All Devices Omitting System Accounts](#output-existing-users-on-all-devices-omitting-system-accounts)
+  - [Output Existing Users on All Devices Omitting System Accounts To CSV](#output-existing-users-on-all-devices-omitting-system-accounts-to-csv)
   - [Query all of the Installed Applications for a Specific Device](#query-all-of-the-installed-applications-for-a-specific-device)
   - [Query all of the Installed Applications for all Devices and Output to CSV](#query-all-of-the-installed-applications-for-all-devices-and-output-to-csv)
 - [Policies Examples](#policies-examples)
@@ -516,7 +516,7 @@ Until this value is set this field will not be present on user objects over the 
 
 You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enfore the expiration policy for your users.
 
-The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with exiting passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
+The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with Existing passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
 
 By default all JumpCloud console dates are set in UTC.
 
@@ -2163,7 +2163,7 @@ Returns a list of all commands where a JumpCloud user is set as the run-as user.
 
 # System Insights Examples
 
-## Determine Exiting Users on a Device
+## Determine Existing Users on a Device
 
 ```PowerShell
 Get-JCSystemInsights -Table users -Id "5a55934c2a9te8635695c817" | Select-Object username, jc_system_id,type
@@ -2179,7 +2179,7 @@ Get-JCSystemInsights -Table users -Filter username:eq:clarence.clemons
 
 This command will search for a user with username `clarence.clemons` across all systems with systemInsights enabled.
 
-## Output Exiting Users on All Devices Omitting System Accounts
+## Output Existing Users on All Devices Omitting System Accounts
 
 ```PowerShell
 Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody")
@@ -2187,7 +2187,7 @@ Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Ob
 
 This command will output all users that are not system accounts on all systems with systemInsights enabled and return the username and the system_id.
 
-## Output Exiting Users on All Devices Omitting System Accounts To CSV
+## Output Existing Users on All Devices Omitting System Accounts To CSV
 
 ```PowerShell
 Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody") | Export-CSV existing_users_on_systems.csv

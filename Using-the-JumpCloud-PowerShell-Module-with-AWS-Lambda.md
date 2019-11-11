@@ -106,7 +106,7 @@ Create the user with the following permissions from the "Add User" section of AW
 
 Username: lambda-service\
 Access Type: Programmatic access\
-Set permissions: Attach exiting policies directly > AWSLambdaFullAccess
+Set permissions: Attach Existing policies directly > AWSLambdaFullAccess
 
 Capture this users Access Key and Secret access key which will be presented when saving the user. These will be used for parameter inputs in the next step using the `Initialize-AWSDefaults` PowerShell command.
 
