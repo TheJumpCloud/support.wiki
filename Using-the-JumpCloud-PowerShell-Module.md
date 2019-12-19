@@ -1325,7 +1325,7 @@ This script will find all systems which have not been in contact with JumpCloud 
 
 ```PowerShell
 $DaysOlderThan = '100'
-$SystemsToRemove = Get-JCSystem | Where-Object {$_.lastContact -lt ((Get-Date).AddDays(-$DaysOlderThan)).ToUniversalTime()}
+$SystemsToRemove = Get-JCSystem | Select-Object @{name='lastContact';Expression={[dateTime]$_.lastContact}}, _id, hostName, displayName | Where-Object {$_.lastContact -lt ((Get-Date).AddDays(-$DaysOlderThan)).ToUniversalTime()}
 If ($SystemsToRemove)
 {
     $SystemsToRemove | Format-Table -Property HostName, DisplayName, LastContact
