@@ -42,10 +42,11 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Querying System Information](#querying-system-information)
   - [Querying System Associations](#querying-system-associations)
   - [Exporting System Information to CSV](#exporting-system-information-to-csv)
+  - [Exporting Systems Created in the Last 30 Days to CSV](#exporting-systems-created-in-the-last-30-days-to-csv)
   - [Updating system displayName to match system hostName](#updating-system-displayname-to-match-system-hostname)
   - [Enabling systems for MFA login](#enabling-systems-for-mfa-login)
   - [Reporting on and Removing Duplicate Systems](#reporting-on-and-removing-duplicate-systems)
-  - [Reporting on systems lastContact in X days](#reporting-on-systems-lastcontact-in-x-days)
+  - [Reporting on systems lastContact within X days](#reporting-on-systems-lastcontact-within-x-days)
   - [Remove systems after X days of inactivity](#remove-systems-after-x-days-of-inactivity)
   - [List All Systems That Are Not Bound To A User](#list-all-systems-that-are-not-bound-to-a-user)
   - [List All Systems That Are Not Bound To A System Group](#list-all-systems-that-are-not-bound-to-a-system-group)
@@ -1252,6 +1253,8 @@ Get-JCBackup -Systems
 
 Backs up JumpCloud system information to CSV. A CSV backup file containing all system information will be created within the current working directory when this command is run.
 
+## Exporting Systems Created in the Last 30 Days to CSV
+
 ```PowerShell
 
  Get-JCSystem -filterDateProperty created -dateFilter after -date (Get-Date).AddDays(-30) -returnProperties hostname, os, version | Export-CSV NewSystemsPast30.csv
@@ -1320,14 +1323,19 @@ Get-JCSystem  | Group-Object serialNumber | Where-Object Count -gt 1 | Foreach {
 ```
 **BE VERY CAREFUL** this command will actually remove all duplicate systems with a duplicate serial number and only leave the most recent system that has checked per the lastContact date. It is reccomened to run the example above this example to see the systems that would be removed prior to running this command.
 
-## Reporting on systems lastContact in X days
+## Reporting on systems lastContact within X days
 
 ```PowerShell
-Get-JCSystem -filterDateProperty lastContact -dateFilter before -date (Get-Date).AddDays(-90) -returnProperties hostname, lastContact, created
+Get-JCSystem -filterDateProperty lastContact -dateFilter after -date (Get-Date).AddDays(-90) -returnProperties hostname, lastContact, created
 ```
 
 This example will return a list of all systems that have not checked into the JumpCloud console in the last 90 days. Update the parameter `.AddDays(-90)` to modify the date range.
 
+```PowerShell
+Get-JCSystem -filterDateProperty lastContact -dateFilter after -date (Get-Date).AddDays(-90) -returnProperties hostname, lastContact, created | Export-Csv JCSystemslastContact.csv
+```
+
+This example will output a csv of all systems that have not checked into the JumpCloud console in the last 90 days named `JCSystemslastContact.csv`. Update the parameter `.AddDays(-90)` to modify the date range.
 
 ## Remove systems after X days of inactivity
 
