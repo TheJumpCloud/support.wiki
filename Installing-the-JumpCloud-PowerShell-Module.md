@@ -32,7 +32,7 @@ cmdlet. Are you sure you want to install the modules from 'PSGallery'?
 
 After the JumpCloud module is installed you will authenticate the module to the JumpCloud API using a JumpCloud API key and the function [Connect-JCOnline](https://github.com/TheJumpCloud/support/wiki/Connect-JCOnline).
 
-Locate your JumpCloud API key within the JumpCloud admin console. Need help finding your JumpCloud API key? [Follow this link](https://support.jumpcloud.com/customer/en/portal/articles/2429680-jumpcloud-apis#configuration).
+Locate your JumpCloud API key within the JumpCloud admin console. Need help finding your JumpCloud API key? [Follow this link](https://support.jumpcloud.com/support/s/article/jumpcloud-apis1).
 
 After locating your JumpCloud API key enter the command Connect-JCOnline and enter your API key when prompted.
 
