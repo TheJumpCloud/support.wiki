@@ -11,8 +11,9 @@ Get-JCSystem [[-hostname] <String>] [-displayName <String>] [-version <String>] 
  [-os <String>] [-remoteIP <String>] [-serialNumber <String>] [-arch <String>] [-agentVersion <String>]
  [-systemTimezone <String>] [-active <Boolean>] [-allowMultiFactorAuthentication <Boolean>]
  [-allowPublicKeyAuthentication <Boolean>] [-allowSshPasswordAuthentication <Boolean>]
- [-allowSshRootLogin <Boolean>] [-modifySSHDConfig <Boolean>] [-filterDateProperty <String>]
- [-returnProperties <String[]>] -dateFilter <String> -date <String> [<CommonParameters>]
+ [-allowSshRootLogin <Boolean>] [-modifySSHDConfig <Boolean>] [-hasServiceAccount <Boolean>]
+ [-filterDateProperty <String>] [-returnProperties <String[]>] -dateFilter <String> -date <String>
+ [<CommonParameters>]
 ```
 
 ### ByID
@@ -269,6 +270,21 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
+### -hasServiceAccount
+A search filter to show macOS systems that have the JumpCloud service account
+
+```yaml
+Type: System.Boolean
+Parameter Sets: SearchFilter
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
 ### -hostname
 A search filter to search systems by the hostname.
 
@@ -338,7 +354,7 @@ Valid properties that can be returned are: 'created', 'active', 'agentVersion', 
 Type: System.String[]
 Parameter Sets: SearchFilter
 Aliases:
-Accepted values: created, active, agentVersion, allowMultiFactorAuthentication, allowPublicKeyAuthentication, allowSshPasswordAuthentication, allowSshRootLogin, arch, created, displayName, hostname, lastContact, modifySSHDConfig, organization, os, remoteIP, serialNumber, sshdParams, systemTimezone, templateName, version, fde, systemInsights
+Accepted values: created, active, agentVersion, allowMultiFactorAuthentication, allowPublicKeyAuthentication, allowSshPasswordAuthentication, allowSshRootLogin, arch, created, displayName, hostname, lastContact, modifySSHDConfig, organization, os, remoteIP, serialNumber, sshdParams, systemTimezone, templateName, version, fde, systemInsights, hasServiceAccount, fileSystem
 
 Required: False
 Position: Named
@@ -414,13 +430,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Management.Automation.SwitchParameter
-
 ### System.Boolean
-
 ### System.String[]
-
 ## OUTPUTS
 
 ### System.Object
