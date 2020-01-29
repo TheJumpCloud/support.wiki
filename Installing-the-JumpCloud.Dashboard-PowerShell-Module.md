@@ -4,13 +4,13 @@
 - [Installing the JumpCloud.Dashboard PowerShell Module](#installing-the-jumpclouddashboard-powershell-module)
   - [Supported Platforms](#supported-platforms)
 - [Launching the JumpCloud.Dashboard](#launching-the-jumpclouddashboard)
-- [Advanced Usages](#advanced-usages)
+  - [Advanced Usages](#advanced-usages)
 - [How does the JumpCloud.Dashboard Module Work?](#how-does-the-jumpclouddashboard-module-work)
 - [Troubleshooting Tips](#troubleshooting-tips)
 
 The JumpCloud.Dashboard PowerShell module contains a single PowerShell function **Start-JCDashboard**.
 
-When the **Start-JCDashboard** function is called dashboards containing valuable JumpCloud directory information load within the default web browser on the local system. 
+When the **Start-JCDashboard** function is called dashboards containing valuable JumpCloud directory information load within the default web browser on the local system.
 
 ## Installing the JumpCloud.Dashboard PowerShell Module
 
@@ -67,7 +67,7 @@ If there is an update available for the module you will be asked if you would li
 
 The dashboard will load inside your default web browser.
 
-## Advanced Usages
+### Advanced Usages
 
 The Start-JCDashboard has additional parameters that can be used to specify how often the dashboard **refreshes** and which systems information to load based on the systems **last contact date**. 
 
