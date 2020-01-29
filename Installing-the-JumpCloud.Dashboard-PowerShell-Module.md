@@ -6,6 +6,7 @@
 - [Launching the JumpCloud.Dashboard](#launching-the-jumpclouddashboard)
 - [Advanced Usages](#advanced-usages)
 - [How does the JumpCloud.Dashboard Module Work?](#how-does-the-jumpclouddashboard-module-work)
+- [Troubleshooting Tips](#troubleshooting-tips)
 
 The JumpCloud.Dashboard PowerShell module contains a single PowerShell function **Start-JCDashboard**.
 
@@ -106,3 +107,32 @@ This API key is used to query and compile data from a JumpCloud organization usi
   * *Note the JumpCloud.Dashboard module only gathers data using "GET" commands. No calls to modify directory objects are made using this module.*
 
 Data is displayed in dashboards using functions in the [Universal Dashboard Community](https://docs.universaldashboard.io/) module. Dashboards load graphic using the [UniversalDashboard.UDunDraw](https://marketplace.universaldashboard.io/Dashboard/UniversalDashboard.UDunDraw) module.
+
+## Troubleshooting Tips
+
+Unable to run **Start-JCDashboard**? If you're running PowerShell core make sure your PowerShell core version is at **least version 6.2 or above**.
+
+The command `$PSVersionTable` can be used to check the version of PowerShell installed.
+
+```Pwsh
+/Users/buster> $PSVersionTable
+
+Name                           Value
+----                           -----
+PSVersion                      6.2.4
+PSEdition                      Core
+GitCommitId                    6.2.4
+OS                             Darwin 18.7.0 Darwin Kernel Version 18.7.0: Sun Dec  1 18:59:03 PST 2019; root:xnu-4903.278.19~1/REL…
+Platform                       Unix
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0…}
+PSRemotingProtocolVersion      2.3
+SerializationVersion           1.1.0.1
+WSManStackVersion              3.0
+```
+
+The module PSCoreUpdate can be used to update PowerShell Core directly from the PowerShell terminal
+
+```Pwsh
+Install-Module PSCoreUpdate -force
+Update-PowerShellCore
+```
