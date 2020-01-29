@@ -28,7 +28,7 @@ The JumpCloud.Dashboard module is dependant on and requires the below modules to
 The JumpCloud.Dashboard module is supported on the following versions of PowerShell
 
 * PowerShell Core Versions > 6.2 on Mac, Windows, and Linux
-  - On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](#installing-powershell-on-mac-and-linux)
+  - On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](https://github.com/TheJumpCloud/support/wiki/Installing-PowerShell-on-Mac-and-Linux)
 * Windows PowerShell > 5.0
 
 ## Installing the JumpCloud.Dashboard PowerShell Module
@@ -41,7 +41,7 @@ Run the following command to install the JumpCloud.Dashboard module:
 Install-Module  "UniversalDashboard.Community", "UniversalDashboard.UDunDraw", "JumpCloud",  "JumpCloud.Dashboard"  -Force
 ```
 
-- On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](#installing-powershell-on-mac-and-linux)
+- On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](https://github.com/TheJumpCloud/support/wiki/Installing-PowerShell-on-Mac-and-Linux)
 
 ## Launching the JumpCloud.Dashboard
 
