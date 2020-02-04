@@ -133,6 +133,6 @@ WSManStackVersion              3.0
 The module PSCoreUpdate can be used to update PowerShell Core directly from the PowerShell terminal
 
 ```Pwsh
-Install-Module PSCoreUpdate -force
+Install-Module PSCoreUpdate -force -Scope CurrentUser
 Update-PowerShellCore
 ```
