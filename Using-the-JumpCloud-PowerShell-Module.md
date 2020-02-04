@@ -8,7 +8,7 @@
 Navigate to copy and pastable PowerShell examples and usage explanations using the below links.
 
 - [JumpCloud PowerShell Module Command Basics](#jumpcloud-powershell-module-command-basics)
-  - [New &amp; Add commands](#new-amp-add-commands)
+  - [New & Add commands](#new--add-commands)
   - [Get commands](#get-commands)
   - [Set commands](#set-commands)
   - [Remove commands](#remove-commands)
@@ -30,6 +30,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [List All Users That Are Not Bound To A User Group](#list-all-users-that-are-not-bound-to-a-user-group)
   - [Report On LDAP Binding and Samba Service Users](#report-on-ldap-binding-and-samba-service-users)
   - [Modify the LDAP Binding Attribute on Users In Bulk](#modify-the-ldap-binding-attribute-on-users-in-bulk)
+  - [Removing Inactive (Pending) JumpCloud Users](#removing-inactive-pending-jumpcloud-users)
 - [Managing JumpCloud User Groups](#managing-jumpcloud-user-groups)
   - [Creating User Groups](#creating-user-groups)
   - [Querying User Groups](#querying-user-groups)
@@ -852,6 +853,33 @@ This command searches for all users who are enabled as an LDAP Bind User. It the
 Modify `@("samba.bind","jira.bind","ldap.binding")` with usernames from JumpCloud users from your environment to use this example.
 
 You cannot disable the ldap_binding_user flag for **a user configured as a Samba Service User**
+
+## Removing Inactive (Pending) JumpCloud Users
+
+User accounts that have not configured a password are considered inactive. Without a password there is no way for an account to access any resources.
+
+Inactive accounts can be identified in the JumpCloud admin console with a orange circle in the status column.
+
+To search for inactive account using the PowerShell module use the `-activated` parameter.
+
+Example:
+
+```PowerShell
+Get-JCUser -activated $false -returnProperties username, activated
+```
+
+This example will return all accounts that are in an inactive state.
+
+To remove inactive accounts pipe this command into the `Remove-JCUser` command
+
+Example:
+
+```PowerShell
+
+Get-JCUser -activated $false -returnProperties username, activated| Remove-JCUser
+```
+
+The `-force` parameter can be used with Remove-JCUser to remove users without a confirmation prompt.
 
 # Managing JumpCloud User Groups
 
