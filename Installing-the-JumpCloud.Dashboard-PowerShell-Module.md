@@ -19,7 +19,7 @@ Installing the JumpCloud.Dashboard module can be done by running a single PowerS
 Run the following command to install the JumpCloud.Dashboard module:
 
 ```PowerShell
-Install-Module  "UniversalDashboard.Community", "UniversalDashboard.UDunDraw", "JumpCloud",  "JumpCloud.Dashboard"  -Force
+Install-Module  "UniversalDashboard.Community", "UniversalDashboard.UDunDraw", "JumpCloud",  "JumpCloud.Dashboard"  -Force -Scope CurrentUser
 ```
 
 - On a Mac or Linux machine and need to install PowerShell? See [Installing PowerShell on Mac and Linux](https://github.com/TheJumpCloud/support/wiki/Installing-PowerShell-on-Mac-and-Linux)
