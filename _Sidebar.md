@@ -7,7 +7,7 @@
 * [PowerShell Commands Example Library](https://github.com/TheJumpCloud/support/wiki/Using-the-JumpCloud-PowerShell-Module#jumpcloud-powershell-commands-example-library)
 * [JumpCloud Commands Gallery](https://github.com/TheJumpCloud/support/tree/master/PowerShell/JumpCloud%20Commands%20Gallery) 
 * [JumpCloud PowerShell YouTube Channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)
-
+* [The JumpCloud Dashboard PowerShell Module](https://github.com/TheJumpCloud/jumpcloud-dashboard/wiki)
 ## Command Reference
 
 *Authentication*
