@@ -64,6 +64,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Adding JumpCloud User System Bindings In Bulk Using a CSV File](#adding-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
   - [Removing JumpCloud User System Bindings In Bulk Using a CSV File](#removing-jumpcloud-user-system-bindings-in-bulk-using-a-csv-file)
   - [Managing the System User Permissions Between JumpCloud System Groups and JumpCloud User Groups](#managing-the-system-user-permissions-between-jumpcloud-system-groups-and-jumpcloud-user-groups)
+  - [Reporting on the JumpCloud Service Account on macOS](#reporting-on-the-jumpcloud-service-account-on-macos)
 - [Managing JumpCloud System Groups](#managing-jumpcloud-system-groups)
   - [Creating System Groups](#creating-system-groups)
   - [Querying System Groups](#querying-system-groups)
@@ -1646,6 +1647,32 @@ Get-JCSystemGroupMember -GroupName $SystemGroup | Get-JCSystemUser | Where-Objec
 ```
 
 In this example the JumpCloud users within the JumpCloud user group 'SalesUsers' are set as standard users on all systems within the JumpCloud system group 'SalesMachines'. The command 'Set-JCSystem' is used to modify the system permissions.
+
+## Reporting on the JumpCloud Service Account on macOS
+
+The command Get-JCSystem can be used to report on macOS systems and query the presence of the JumpCloud Service account.
+
+The JumpCloud Service account (Record name: _jumpcloudserviceaccount) is required to mangage FileVault and SecureTokens using the JumpCloud agent.
+
+```
+Get-JCSystem -os 'Mac OS X' -hasServiceAccount $false -returnProperties displayName, lastContact, hasServiceAccount | Sort-Object lastContact -Descending
+```
+
+Returns all macOS systems that **do not** have the JumpCloud service account. Append the following to the above command to export this information to CSV: `| Export-Csv JCServiceAccountInfo.csv`
+
+
+```
+Get-JCSystem -os 'Mac OS X' -hasServiceAccount $true  -returnProperties displayName, lastContact, hasServiceAccount | Sort-Object lastContact -Descending
+```
+
+Returns all macOS systems that have the JumpCloud service account. Append the following to the above command to export this information to CSV: `| Export-Csv JCServiceAccountInfo.csv`
+
+
+```
+Get-JCSystem -os 'Mac OS X' -returnProperties displayName, lastContact, hasServiceAccount | Sort-Object lastContact -Descending
+```
+
+Returns all macOS systems and the JumpCloud service account status. Append the following to the above command to export this information to CSV: `| Export-Csv JCServiceAccountInfo.csv`
 
 
 # Managing JumpCloud System Groups
