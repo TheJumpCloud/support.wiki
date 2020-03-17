@@ -1314,7 +1314,7 @@ Enables MFA login for the system with systemID '5l733u59c244f2yr0oc55ks9'
 
 ```PowerShell
 
-Get-JCSystem -os *Mac* | Set-JCSystem -allowMultiFactorAuthentication $true
+Get-JCSystem -os *Mac* | Select-Object _id | Set-JCSystem -allowMultiFactorAuthentication $true
 
 ```
 Gets all JumpCloud Mac systems and enables MFA login for them using the search filter '-os' which takes wildcard input.
