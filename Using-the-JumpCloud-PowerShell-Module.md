@@ -349,9 +349,8 @@ cool.dude Deleted
 
 A reference cheat sheet is provided for admins to quickly reference commands and PowerShell syntax before typing a command.
 
-<img align="left" width="280" height="200" src="h/../files/PowerShell&#32;Module&#32;Cheat&#32;Sheet.jpg">
-
-<img align="right" width="280" height="200" src="h/../files/PowerShell&#32;Module&#32;Cheat&#32;Sheet&#32;_&#32;Advanced&#32;Commands.jpg">
+![first cheat sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet.jpg)
+![first cheet sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet&#32;_&#32;Advanced&#32;Commands.jpg)
 
 Download PDF the [JumpCloud PowerShell Module Cheat Sheet](/files/PowerShell%20Module%20Cheat%20Sheet.pdf).
 
