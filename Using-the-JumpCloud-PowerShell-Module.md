@@ -12,6 +12,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Get commands](#get-commands)
   - [Set commands](#set-commands)
   - [Remove commands](#remove-commands)
+  - [Cheat Sheet](#cheat-sheet)
 - [Managing JumpCloud Users](#managing-jumpcloud-users)
   - [Querying User Information](#querying-user-information)
   - [Querying User Associations](#querying-user-associations)
@@ -343,6 +344,16 @@ cool.dude Deleted
 
 ```
 **Be very careful when using the '-force' parameter there is no undo button**
+
+## Cheat Sheet
+
+A reference cheat sheet is provided for admins to quickly reference commands and PowerShell syntax before typing a command.
+
+<img align="left" width="280" height="200" src="h/../files/PowerShell&#32;Module&#32;Cheat&#32;Sheet.jpg">
+
+<img align="right" width="280" height="200" src="h/../files/PowerShell&#32;Module&#32;Cheat&#32;Sheet&#32;_&#32;Advanced&#32;Commands.jpg">
+
+Download PDF the [JumpCloud PowerShell Module Cheat Sheet](/files/PowerShell%20Module%20Cheat%20Sheet.pdf).
 
 # Managing JumpCloud Users
 
