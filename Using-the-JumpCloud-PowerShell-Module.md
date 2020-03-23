@@ -354,7 +354,7 @@ After familiarizing oneself with adding and modifying users and groups through t
 ![first cheat sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet.jpg)
 ![second cheat sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet&#32;_&#32;Advanced&#32;Commands.jpg)
 
-Download PDF the [JumpCloud PowerShell Module Cheat Sheet](/files/PowerShell%20Module%20Cheat%20Sheet.pdf).
+Download PDF the [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).
 
 # Managing JumpCloud Users
 
