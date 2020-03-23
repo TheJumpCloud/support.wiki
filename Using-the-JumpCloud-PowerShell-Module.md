@@ -347,7 +347,7 @@ cool.dude Deleted
 
 ## Cheat Sheet
 
-Looking for a reference guide? The [JumpCloud PowerShell Module Cheat Sheet](/files/PowerShell%20Module%20Cheat%20Sheet.pdf) is provided to help JumpCloud administrators quickly grasp the value and the syntax required to use the JumpCloud PowerShell Module.
+Looking for a reference guide? The [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf) is provided to help JumpCloud administrators quickly grasp the value and the syntax required to use the JumpCloud PowerShell Module.
 
 After familiarizing oneself with adding and modifying users and groups through the PowerShell Module, advanced commands can be strung together to automate complex tasks. The second page of the JumpCloud PowerShell Module Cheat Sheet provides example commands using the pipeline operator.
 
