@@ -1,5 +1,3 @@
-# Troubleshooting the JumpCloud PowerShell Module
-
 Issues can arise when launching the JumpCloud PowerShell module if entropy occurs on a system during the auto-update process. To remedy this a full uninstall and reinstall of the JumpCloud PowerShell module is recommended.
 
 ## Uninstalling the JumpCloud PowerShell Module
