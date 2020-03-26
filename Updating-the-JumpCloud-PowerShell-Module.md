@@ -20,7 +20,7 @@ To see what version of the JumpCloud PowerShell module you have installed run th
 
 ```PowerShell
 
-PS > Get-InstalledModule -Name JumpCloud 
+PS > Get-InstalledModule -Name JumpCloud
 ```
 
 ## What is the current version of the module?
