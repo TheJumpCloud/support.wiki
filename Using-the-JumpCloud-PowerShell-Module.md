@@ -32,6 +32,10 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Report On LDAP Binding and Samba Service Users](#report-on-ldap-binding-and-samba-service-users)
   - [Modify the LDAP Binding Attribute on Users In Bulk](#modify-the-ldap-binding-attribute-on-users-in-bulk)
   - [Removing Inactive (Pending) JumpCloud Users](#removing-inactive-pending-jumpcloud-users)
+  - [Implementing a Rolling Password Expiration Policy](#implementing-a-rolling-password-expiration-policy)
+    - [Step 1 - Enable “password never expires” for all users in a JumpCloud organization](#step-1---enable-password-never-expires-for-all-users-in-a-jumpcloud-organization)
+    - [Step 2 - Enable a password expiration policy in the JumpCloud admin console](#step-2---enable-a-password-expiration-policy-in-the-jumpcloud-admin-console)
+    - [Step 3 - Disable “Password Never Expires” for batches of users at a time](#step-3---disable-password-never-expires-for-batches-of-users-at-a-time)
 - [Managing JumpCloud User Groups](#managing-jumpcloud-user-groups)
   - [Creating User Groups](#creating-user-groups)
   - [Querying User Groups](#querying-user-groups)
@@ -893,6 +897,65 @@ Get-JCUser -activated $false -returnProperties username, activated| Remove-JCUse
 ```
 
 The `-force` parameter can be used with Remove-JCUser to remove users without a confirmation prompt.
+
+## Implementing a Rolling Password Expiration Policy
+
+When enabling password expiration for a JumpCloud organization the default behavior sets the password expiration date to the same date and time for all users of a JumpCloud organization.
+
+To limit the number of accounts that are set to expire on a given date and time, admins can follow the below steps to create a phased, rolling, password expiration policy for their organization.
+
+This can be done by enabling the user setting “Password Never Expires” for all users in an organization before enabling password expiration for an organization and then disabling this setting for batches of users at a time.
+
+For organizations that already have password expiration in place the steps can also be implemented but doing so will update all users existing password expiration dates.
+
+Only once the setting “Password Never Expires” is disabled per user will the global password expiration setting apply to the users account.
+
+Admins can use this method to implement a rolling password expiration policy and take control of the number of accounts that are set to expire at a given time.
+
+### Step 1 - Enable “password never expires” for all users in a JumpCloud organization
+
+```Pwsh
+Get-JCUser -password_expired $false  -returnProperties username | % {Set-JCUSer -UserID $_._id -password_never_expires $true}
+```
+
+This example will set the field **password_never_expires** to `True` for all JumpCloud users in an organization. Note that this field can only be set to `True` for users whose passwords are not expired.
+
+### Step 2 - Enable a password expiration policy in the JumpCloud admin console
+
+Turn on a password expiration policy under "Org Settings" > "User Accounts" > "Custom Password Settings" within the JumpCloud admin console. [Follow this link for additional information] (Enable a password expiration policy in the JumpCloud admin console.)
+
+### Step 3 - Disable “Password Never Expires” for batches of users at a time
+
+Only once the parameter “Password Never Expires” is set to `False` for a user will the user’s account be set to expire at the current time plus the number of days configured for password expiration.
+
+See examples below for how to modify this parameter on JumpCloud users
+
+```PowerShell
+Get-JCUserGroupMember -GroupName Phase1 | % {Set-JCUser -UserID $_.UserID -password_never_expires $false}
+```
+
+This example sets “Password Never Expires” to false for all JumpCloud users in the JumpCloud user group Phase1. Admins can group users into user groups and use these user groups to disable “Password Never Expires” and implement a rolling password expiration policy.
+
+```PowerShell
+Get-JCUser -description Phase2 -returnProperties username | % {Set-JCUser -UserID $_._id -password_never_expires $false}
+```
+
+This example sets “Password Never Expires” to false for all JumpCloud users with the description of Phase2. Admins can use a user attribute like the description field to implement a rolling password expiration policy.
+
+```CSV
+Username
+mscott
+kmalone
+dschrute
+```
+
+Example of a CSV containing a single column "Username". This CSV is named "JCUsernames.csv"
+
+```PowerShell
+Import-Csv ./JCUsernames.csv | % {Set-JCUser -Username $_.username -password_never_expires $false}
+```
+
+This example sets the “Password Never Expires” to false for all JumpCloud users in the CSV "JCUsernames.csv" using the users usernames. Note that the username field is case sensitive.
 
 # Managing JumpCloud User Groups
 
