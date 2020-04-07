@@ -12,7 +12,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Get commands](#get-commands)
   - [Set commands](#set-commands)
   - [Remove commands](#remove-commands)
-  - [Cheat Sheet](#cheat-sheet)
+  - [Cheat Sheets](#cheat-sheets)
 - [Managing JumpCloud Users](#managing-jumpcloud-users)
   - [Querying User Information](#querying-user-information)
   - [Querying User Associations](#querying-user-associations)
@@ -349,7 +349,7 @@ cool.dude Deleted
 ```
 **Be very careful when using the '-force' parameter there is no undo button**
 
-## Cheat Sheet
+## Cheat Sheets
 
 Looking for a reference guide? The [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf) is provided to help JumpCloud administrators quickly grasp the value and the syntax required to use the JumpCloud PowerShell Module.
 
@@ -358,7 +358,14 @@ After familiarizing oneself with adding and modifying users and groups through t
 ![first cheat sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet.jpg)
 ![second cheat sheet page](files/PowerShell&#32;Module&#32;Cheat&#32;Sheet&#32;_&#32;Advanced&#32;Commands.jpg)
 
-Download PDF the [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).
+In addition to the JumpCloud PowerShell Module Cheat Sheet, the [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.pdf) is also provided to help JumpCloud administrators quickly come up to speed on querying their organization's System Insights data directly from the JumpCloud PowerShell Module.
+
+This Cheat Sheet covers just some of the tables that are available in System Insights. For more information on what other tables are available through System Insights, check out [What Kind of Data Does System Insights Collect](https://support.jumpcloud.com/support/s/article/What-Kind-of-Data-Does-System-Insights-Collect). For some more example System Insights commands using the JumpCloud PowerShell Module, see [System Insights Examples](#system-insights-examples).
+
+![System Insights Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.png)
+
+Download the PDF [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).
+Download the PDF [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.png)
 
 # Managing JumpCloud Users
 
