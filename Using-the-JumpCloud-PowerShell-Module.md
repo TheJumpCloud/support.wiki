@@ -364,8 +364,8 @@ This Cheat Sheet covers just some of the tables that are available in System Ins
 
 ![System Insights Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.png)
 
-Download the PDF [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).
-Download the PDF [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.png)
+Download the PDF [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).\
+Download the PDF [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.png).
 
 # Managing JumpCloud Users
 
