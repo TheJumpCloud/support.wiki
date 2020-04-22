@@ -98,6 +98,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
 - [Directory Insights Events Examples](#directory-insights-events-examples)
   - [Get Admin Login Attempt Events](#get-admin-login-attempt-events)
   - [Get Admin Logins by User](#get-admin-logins-by-user)
+  - [Get events of either of two users](#get-events-of-either-of-two-users)
   - [Get User Delete Events](#get-user-delete-events)
   - [Get User Create Events](#get-user-create-events)
   - [Get changes to the organization](#get-changes-to-the-organization)
@@ -105,6 +106,7 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Get Group Create Events](#get-group-create-events)
   - [Get SSO Auth](#get-sso-auth)
   - [Get SSO Auth by user](#get-sso-auth-by-user)
+  - [Get User Events by Username](#get-user-events-by-username)
 - [Policies Examples](#policies-examples)
   - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
 - [RADIUS Servers](#radius-servers)
@@ -2360,57 +2362,72 @@ This command will output all installed applications for all Mac systems with sys
 
 ## Get Admin Login Attempt Events
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "admin_login_attempt"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "admin_login_attempt"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only admin login attempts
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only admin login attempts
 
 ## Get Admin Logins by User
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object { ($_.event_type -eq "admin_login_attempt") -and ($_.resource.email -eq "herbie.hancock@cantaloupeIsland.com") }
+
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "admin_login_attempt"; "resource.email" = "herbie.hancock@cantaloupeIsland.com"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only admin login attempts by Herbie Hancock's email address.
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only admin login attempts by Herbie Hancock's email address.
+
+## Get events of either of two users
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermOr @{"initiated_by.username" = @("herbie.hancock", "jimmy.mcgriff") }
+```
+This command will search for all events initiated by the two users herbie.hancock and jimmy.mcgriff between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT.
 
 ## Get User Delete Events
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "user_delete"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "user_delete"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only user delete events
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only user delete events
 
 ## Get User Create Events
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "user_create"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "user_create"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only user create events
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only user create events
 
 ## Get changes to the organization
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "organization_update"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "organization_update"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only JumpCloud organization updates
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only JumpCloud organization updates
 
 ## Get Group Delete Events
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "group_delete"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "group_delete"}
+
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only group delete events
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only group delete events
 
 ## Get Group Create Events
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "group_create"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "group_create"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only group create events
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only group create events
 
 ## Get SSO Auth
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object event_type -eq "sso_auth"
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "sso_auth"}
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only SSO authorization events
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only SSO authorization events
 
 ## Get SSO Auth by user
 ```PowerShell
-(Get-JCEvent -Service:('all') -StartTime:('2020-04-15T00:00:00Z') -EndTime:('2020-04-16T23:00:00Z')).ToJsonString() | ConvertFrom-Json | Where-Object { ($_.event_type -eq "sso_auth") -and ($_.initiated_by.username -eq "herbie.hancock") }
+Get-JCEvent -Service:('sso') -StartTime:('2020-04-14T00:00:00Z')  -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"initiated_by.username" = "herbie.hancock" }
 ```
-This command will query all event logs between Tuesday, 14-Apr-20 18:00:00 MDT and Thursday, 16-Apr-20 17:00:00 MDT and filter results to display only SSO authorization events by user Herbie Hancock.
+
+This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only SSO authorization events by user Herbie Hancock.
+
+## Get User Events by Username
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z')  -SearchTermAnd @{"username" = "gw"}
+```
+This command will query all event logs from Tuesday, 14-Apr-2020 18:00:00 MDT to the current date by the gw user.
 
 # Policies Examples
 
