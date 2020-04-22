@@ -2368,7 +2368,6 @@ This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT
 
 ## Get Admin Logins by User
 ```PowerShell
-
 Get-JCEvent -Service:('all') -StartTime:('2020-04-14T00:00:00Z') -EndTime:('2020-04-20T23:00:00Z') -SearchTermAnd @{"event_type" = "admin_login_attempt"; "resource.email" = "herbie.hancock@cantaloupeIsland.com"}
 ```
 This command will query all event logs between Tuesday, 14-Apr-2020 18:00:00 MDT and Thursday, 20-Apr-2020 17:00:00 MDT and filter results to display only admin login attempts by Herbie Hancock's email address.
