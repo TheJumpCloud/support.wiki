@@ -95,6 +95,22 @@ Navigate to copy and pastable PowerShell examples and usage explanations using t
   - [Output Existing Users on All Devices Omitting System Accounts To CSV](#output-existing-users-on-all-devices-omitting-system-accounts-to-csv)
   - [Query all of the Installed Applications for a Specific Device](#query-all-of-the-installed-applications-for-a-specific-device)
   - [Query all of the Installed Applications for all Devices and Output to CSV](#query-all-of-the-installed-applications-for-all-devices-and-output-to-csv)
+- [Directory Insights Events Examples](#directory-insights-events-examples)
+  - [Get all events from the last 30 days](#get-all-events-from-the-last-30-days)
+  - [Get events during a time range and limit results](#get-events-during-a-time-range-and-limit-results)
+  - [Get events between a range using UTC time](#get-events-between-a-range-using-utc-time)
+  - [Get events between a range using Get-Date](#get-events-between-a-range-using-get-date)
+  - [Get Admin Login Attempt Events](#get-admin-login-attempt-events)
+  - [Get Admin Logins by User](#get-admin-logins-by-user)
+  - [Get events of either of two users](#get-events-of-either-of-two-users)
+  - [Get User Delete Events](#get-user-delete-events)
+  - [Get User Create Events](#get-user-create-events)
+  - [Get changes to the organization](#get-changes-to-the-organization)
+  - [Get Group Delete Events](#get-group-delete-events)
+  - [Get Group Create Events](#get-group-create-events)
+  - [Get SSO Auth](#get-sso-auth)
+  - [Get SSO Auth by user](#get-sso-auth-by-user)
+  - [Get User Events by Username](#get-user-events-by-username)
 - [Policies Examples](#policies-examples)
   - [Locate the policy results for a given system](#locate-the-policy-results-for-a-given-system)
 - [RADIUS Servers](#radius-servers)
@@ -2345,6 +2361,100 @@ Get-JCSystemInsights -Table apps | Select-Object name, bundle_package_type, info
 ```
 
 This command will output all installed applications for all Mac systems with systemInsights enabled and export the results to a CSV file.
+
+# Directory Insights Events Examples
+
+## Get all events from the last 30 days
+```powershell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30))
+```
+This command will query all event logs between the time the command was run and thirty days prior.
+
+## Get events during a time range and limit results
+```powershell
+Get-JCEvent -Service:('directory') -StartTime:((Get-date).AddHours(-1)) -Limit:('10')
+```
+This command will get get directory results from the last hour limited to the last 10 results in the time range
+
+## Get events between a range using UTC time
+```powershell
+Get-JCEvent -Service:('directory') -StartTime:('2020-04-14T00:00:00Z') -Sort:("DESC") -EndTime:('2020-04-20T23:00:00Z')
+```
+This command will get the directory results between a time range with the date specified using a RFC3339-formatted date.
+
+## Get events between a range using Get-Date
+```powershell
+Get-JCEvent -Service:('directory') -StartTime:((Get-date).AddDays(-30)) -Sort:("DESC") -EndTime:((Get-date).AddDays(-5))
+```
+This command will get the directory results between thirty and five days ago.
+
+## Get Admin Login Attempt Events
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "admin_login_attempt"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only admin login attempts
+
+## Get Admin Logins by User
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "admin_login_attempt"; "resource.email" = "herbie.hancock@cantaloupeIsland.com"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only admin login attempts by Herbie Hancock's email address.
+
+## Get events of either of two users
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermOr @{"initiated_by.username" = @("herbie.hancock", "jimmy.mcgriff") }
+```
+This command will search for all events initiated by the two users herbie.hancock and jimmy.mcgriff between between the current time and thirty days prior.
+
+## Get User Delete Events
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "user_delete"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only user delete events
+
+## Get User Create Events
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "user_create"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only user create events
+
+## Get changes to the organization
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "organization_update"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only JumpCloud organization updates
+
+## Get Group Delete Events
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "group_delete"}
+
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only group delete events
+
+## Get Group Create Events
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "group_create"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only group create events
+
+## Get SSO Auth
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"event_type" = "sso_auth"}
+```
+This command will query all event logs between the current time and thirty days prior and filter results to display only SSO authorization events
+
+## Get SSO Auth by user
+```PowerShell
+Get-JCEvent -Service:('sso') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"initiated_by.username" = "herbie.hancock" }
+```
+
+This command will query all event logs between the current time and thirty days prior and filter results to display only SSO authorization events by user Herbie Hancock.
+
+## Get User Events by Username
+```PowerShell
+Get-JCEvent -Service:('all') -StartTime:((Get-date).AddDays(-30)) -SearchTermAnd @{"username" = "gw"}
+```
+This command will query all event logs between the current date and thirty days prior where the "gw" user username appears in the results list.
 
 # Policies Examples
 
