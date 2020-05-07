@@ -385,7 +385,7 @@ Directory Insights data offers reporting functionality for actions admin and use
 ![Directory Insights Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet%20_%20Directory%20Insights.jpg)
 
 Download the PDF [JumpCloud PowerShell Module Cheat Sheet](files/PowerShell%20Module%20Cheat%20Sheet.pdf).\
-Download the PDF [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.pdf).
+Download the PDF [JumpCloud PowerShell Module Cheat Sheet - System Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20System%20Insights.pdf).\
 Download the PDF [JumpCloud PowerShell Module Cheat Sheet - Directory Insights](files/PowerShell%20Module%20Cheat%20Sheet%20_%20Directory%20Insights.pdf).
 
 # Managing JumpCloud Users
