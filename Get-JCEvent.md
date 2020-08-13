@@ -7,14 +7,14 @@ Query the API for Directory Insights events
 
 ### GetExpanded (Default)
 ```
-Get-JCEvent [-EndTime <DateTime>] [-Fields <String[]>] [-Limit <Int64>] [-SearchAfter <String[]>]
- [-SearchTermAnd <Hashtable>] [-SearchTermOr <Hashtable>] [-Service <String[]>] [-Sort <String>]
- [-StartTime <DateTime>] [-Paginate <Boolean>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-JCEvent -Service <String[]> -StartTime <DateTime> [-EndTime <DateTime>] [-Fields <String[]>]
+ [-SearchAfter <String[]>] [-SearchTermAnd <Hashtable>] [-SearchTermOr <Hashtable>] [-Sort <String>] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### Get
 ```
-Get-JCEvent -EventQueryBody <IEventQuery> [-Paginate <Boolean>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Get-JCEvent -Body <IEventQuery> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -80,19 +80,34 @@ Get all events filtered by organization_update term between a date range
 
 ## PARAMETERS
 
-### -EventQueryBody
-EventQuery is the users' command to search our auth logs
-To construct, see NOTES section for EVENTQUERYBODY properties and create a hash table.
+### -Service
+service name to query.
+Known services: systems,radius,sso,directory,ldap,all
 
 ```yaml
-Type: JumpCloud.SDK.DirectoryInsights.Models.IEventQuery
-Parameter Sets: Get
+Type: System.String[]
+Parameter Sets: GetExpanded
 Aliases:
 
 Required: True
 Position: Named
 Default value: None
-Accept pipeline input: True (ByValue)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -StartTime
+query start time, UTC in RFC3339 format
+
+```yaml
+Type: System.DateTime
+Parameter Sets: GetExpanded
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -122,21 +137,6 @@ Aliases:
 Required: False
 Position: Named
 Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Limit
-Max number of rows to return
-
-```yaml
-Type: System.Int64
-Parameter Sets: GetExpanded
-Aliases:
-
-Required: False
-Position: Named
-Default value: 0
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -188,22 +188,6 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Service
-service name to query.
-Known services: systems,radius,sso,directory,ldap,all
-
-```yaml
-Type: System.String[]
-Parameter Sets: GetExpanded
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Sort
 ASC or DESC order for timestamp
 
@@ -219,33 +203,19 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -StartTime
-query start time, UTC in RFC3339 format
+### -Body
+EventQuery is the users' command to search our auth logs
+To construct, see NOTES section for BODY properties and create a hash table.
 
 ```yaml
-Type: System.DateTime
-Parameter Sets: GetExpanded
+Type: JumpCloud.SDK.DirectoryInsights.Models.IEventQuery
+Parameter Sets: Get
 Aliases:
 
-Required: False
+Required: True
 Position: Named
 Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Paginate
-Set to $true to return all results.
-
-```yaml
-Type: System.Boolean
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: True
-Accept pipeline input: False
+Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
@@ -312,3 +282,6 @@ Known services: systems,radius,sso,directory,ldap,all
   \[StartTime \<DateTime?\>\]: query start time, UTC in RFC3339 format
 
 ## RELATED LINKS
+
+[https://github.com/TheJumpCloud/support/wiki/Get-JCEvent](https://github.com/TheJumpCloud/support/wiki/Get-JCEvent)
+

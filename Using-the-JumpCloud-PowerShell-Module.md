@@ -1,5 +1,5 @@
 | **REFERENCES**                                                                                                                                    |
-|:--------------------------------------------------------------------------------------------------------------------------------------------------|
+| :------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Installing the JumpCloud PowerShell Module](https://github.com/TheJumpCloud/support/wiki/Installing-the-JumpCloud-PowerShell-Module)             |
 | [JumpCloud PowerShell module YouTube channel](https://www.youtube.com/watch?v=bWYTcMwQFgw&list=PLJg5pUGFrvf5H_RFdkln_ZZYBv1W-_vvk)                |
 | [Using the PowerShell module with large data sets](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets) |
@@ -1298,7 +1298,7 @@ Counts the number of JumpCloud systems in an organization
 
 ```PowerShell
 
- Get-JCSystem 5l733u59c244f2yr0oc55ks9
+ Get-JCSystem -SystemId 5l733u59c244f2yr0oc55ks9
 
 ```
 Looks up the system information on system with SystemID '5l733u59c244f2yr0oc55ks9'
@@ -2322,7 +2322,7 @@ Returns a list of all commands where a JumpCloud user is set as the run-as user.
 ## Determine Existing Users on a Device
 
 ```PowerShell
-Get-JCSystemInsights -Table users -Id "5a55934c2a9te8635695c817" | Select-Object username, jc_system_id,type
+Get-JCSystemInsights -Table User -SystemId "5a55934c2a9te8635695c817"
 ```
 
 To search for users on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID.
@@ -2330,7 +2330,7 @@ To search for users on a JumpCloud system use the `-id` parameter with the syste
 ## Search for a Specific User Across Devices
 
 ```PowerShell
-Get-JCSystemInsights -Table users -Filter username:eq:clarence.clemons
+Get-JCSystemInsights -Table User -Filter username:eq:clarence.clemons
 ```
 
 This command will search for a user with username `clarence.clemons` across all systems with systemInsights enabled.
@@ -2338,7 +2338,7 @@ This command will search for a user with username `clarence.clemons` across all 
 ## Output Existing Users on All Devices Omitting System Accounts
 
 ```PowerShell
-Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody")
+Get-JCSystemInsights -Table User | Select-Object username, SystemId | Where-Object type -ne "special" | Where-Object username -notlike _* | Where-Object username -notin $("daemon","root","nobody")
 ```
 
 This command will output all users that are not system accounts on all systems with systemInsights enabled and return the username and the system_id.
@@ -2346,7 +2346,7 @@ This command will output all users that are not system accounts on all systems w
 ## Output Existing Users on All Devices Omitting System Accounts To CSV
 
 ```PowerShell
-Get-JCSystemInsights -Table users | Select-Object username, system_id | Where-Object type -NE "special" | Where-Object username -NotLike _* | Where-Object username -NotIn $("daemon","root","nobody") | Export-CSV existing_users_on_systems.csv
+Get-JCSystemInsights -Table User | Select-Object username, systemId | Where-Object type -ne "special" | Where-Object username -notlike _* | Where-Object username -notin $("daemon","root","nobody") | Export-CSV existing_users_on_systems.csv
 ```
 
 This command will output all users that are not system accounts on all systems with systemInsights enabled and export the results to a CSV file.
@@ -2354,7 +2354,7 @@ This command will output all users that are not system accounts on all systems w
 ## Query all of the Installed Applications for a Specific Device
 
 ```PowerShell
-Get-JCSystemInsights -Table apps -Id "5d5592cedab97349236d1d01"
+Get-JCSystemInsights -Table App -SystemId "5d5592cedab97349236d1d01"
 ```
 
 To search for apps installed on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID. The apps table is only support on Mac at this time.
@@ -2362,7 +2362,7 @@ To search for apps installed on a JumpCloud system use the `-id` parameter with 
 ## Query all of the Installed Applications for all Devices and Output to CSV
 
 ```PowerShell
-Get-JCSystemInsights -Table apps | Select-Object name, bundle_package_type, info_string, jc_system_id | Export-Csv systemApps.csv
+Get-JCSystemInsights -Table App | Select-Object Name, BundlePackageType, InfoString, SystemId | Export-Csv systemApps.csv
 ```
 
 This command will output all installed applications for all Mac systems with systemInsights enabled and export the results to a CSV file.
@@ -2480,7 +2480,7 @@ This command will show all the policy results for a system with JumpCloud system
 New-JCRadiusServer -Name "Boulder Office HA 1" -networkSourceIp 70.91.122.111
 ```
 
-This command creates a new JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and the networkSourceIp: `70.91.122.111`. If no shared secret is specified when creating a RADIUS server a random 31 character shared secret will be generated. 
+This command creates a new JumpCloud RADIUS server with the name: `"Boulder Office HA 1"` and the networkSourceIp: `70.91.122.111`. If no shared secret is specified when creating a RADIUS server a random 31 character shared secret will be generated.
 
 ## Updating RADIUS Servers
 
@@ -2524,7 +2524,7 @@ This example will copy all the JumpCloud associations from the user 'gale.boetti
 Copy-JCAssociation -Type user -username 'gale.boetticher' -TargetName 'jesse.pinkman' -ExcludeType system -RemoveExisting -Force
 ```
 
-This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-RemoveExisting` paramater will remove all existing associations from user `jesse.pinkman` so the associations excluding 'systems' are identical to user `gale.boetticher`. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association. 
+This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-RemoveExisting` paramater will remove all existing associations from user `jesse.pinkman` so the associations excluding 'systems' are identical to user `gale.boetticher`. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association.
 
 ## Copying User Group Associations From One User to Another
 
