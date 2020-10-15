@@ -155,7 +155,7 @@ On Windows Machines the 'Execution Policy' must be set to at least 'RemoteSigned
 Set-ExecutionPolicy RemoteSigned
 ```
 
-.Net 4.7.2 may come be preinstalled on Windows Server editions and is required to run the JumpCloud PowerShell Module. In addition, security configurations may be required to first install the JumpCloud PowerShell Module. If it is the case that the Nuget Package Provider is not installed, you will first be required to install Nuget before installing the JumpCloud PowerShell module.
+Windows Server editions may not have .Net 4.7.2 preinstalled. .Net 4.7.2 is required to run the JumpCloud PowerShell Module. In addition, security configurations may be required to first install the JumpCloud PowerShell Module. If it is the case that the Nuget Package Provider is not installed, you will first be required to install Nuget before installing the JumpCloud PowerShell module.
 The PowerShell session may require TLS 1.2 depending on your server's security settings. Enable TLS 1.2 to search the PSGallery and install the JumpCloud Module.
 
 
