@@ -1,7 +1,7 @@
 # Add-JCAssociation
 
 ## SYNOPSIS
-Create an association between two object within the JumpCloud console.
+Create an association between two object within the JumpCloud console. this is a test
 
 ## SYNTAX
 
