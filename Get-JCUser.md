@@ -447,7 +447,7 @@ Accept wildcard characters: False
 ```
 
 ### -manager
-The manager of the JumpCloud user you wish to search for.
+The manager username, ID or primary email of the JumpCloud manager user; must be a valid user
 
 ```yaml
 Type: System.String
