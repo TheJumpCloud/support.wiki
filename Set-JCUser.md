@@ -658,7 +658,7 @@ Accept wildcard characters: False
 ```
 
 ### -manager
-The manager username, ID or primary email of the JumpCloud manager user; must be a valid user
+The manager for the user
 
 ```yaml
 Type: System.String
