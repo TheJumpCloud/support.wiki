@@ -5,7 +5,7 @@
 | [Using the PowerShell module with large data sets](https://github.com/TheJumpCloud/support/wiki/Using-the-PowerShell-module-with-large-data-sets) |
 | [How to use the associations functions](https://github.com/TheJumpCloud/support/wiki/How-To-Use-The-Associations-Functions)                       |
 
-Navigate to copy and pastable PowerShell examples and usage explanations using the below links.
+Navigate to copy and paste-able PowerShell examples and usage explanations using the below links.
 
 - [JumpCloud PowerShell Module Command Basics](#jumpcloud-powershell-module-command-basics)
   - [New & Add commands](#new--add-commands)
@@ -562,7 +562,7 @@ By setting a value for this field each JumpCloud user object will have a new fie
 
 Until this value is set this field will not be present on user objects over the JumpCloud API.
 
-You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enfore the expiration policy for your users.
+You can always "disable" the password expiration policy after using the below workflow to report on JumpCloud user password set dates if you do not wish to enforce the expiration policy for your users.
 
 The default behavior for the "password_expiration_date" field when password aging is enable for existing active users is to populate this field with the current date and time added to the password expiration day value specified. All active users with Existing passwords will have the same "password_expiration_date" based on this value once the setting is enabled.
 
@@ -571,19 +571,19 @@ By default all JumpCloud console dates are set in UTC.
 ```PowerShell
 Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {(Get-Date($_.password_expiration_date)).AddDays(-90)}} | Sort-Object password_set_date -Descending
 ```
-This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days. Update  "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45).
+This example will display all users usernames, password_expiration_date and the calculated property password_set_date which in this example shows a calculation based on 90 days. Update  "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45).
 
 ```PowerShell
 Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending
 ```
 
-This example will display all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours. Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
+This example will display all users usernames, password_expiration_date and the calculated property password_set_date which in this example shows a calculation based on 90 days and UTC offset of 6 hours. Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
 
 ```PowerShell
 Get-JCUser -returnProperties password_expiration_date, username | Select-Object username, password_expiration_date, @{name = "password_set_date"; expression = {((Get-Date($_.password_expiration_date)).AddDays(-90)).AddHours(-6)}} | Sort-Object password_set_date -Descending | Export-Csv "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv"
 ```
 
-This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calulcation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
+This example will export all users usernames, password_expiration_date and the calcuated property password_set_date which in this example shows a calculation based on 90 days and UTC offset of 6 hours to the CSV file "JCUserPasswordInfo_$(Get-Date -Format MM-dd-yyyy).csv". Update "AddDays(-90)" based on what is configured for your orgs password expiration policy. If 45 days were the value instead of 90 this would need to be updated to AddDays(-45). This example also takes in account for the time zone. By default all JumpCloud times are in UTC. This example uses "AddHours(-6)" to set the UTC offset. Modify this value based on your time zone relative to UTC.
 
 
 ## Enabling 2FA For The User Portal
@@ -674,7 +674,7 @@ Create a CSV file with a two column headings *Username* and *Password*
 
 Then fill out the columns with an entry for each user to update. **Note usernames are case sensitive**
 
-*Pro tip* user the follwing command to export all JumpCloud usernames to CSV.
+*Pro tip* user the following command to export all JumpCloud usernames to CSV.
 
 ```
 Get-JCUser -returnProperties username | Export-CSV JumpCloudUsers.csv
@@ -770,7 +770,7 @@ Next I'll import this information using 'ForEach-Object' and 'Import-CSV'
 
 ```
 
-This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more then one attribute.
+This command will take the information from the .CSV 'JCUsers.csv' and for each user in the CSV add a custom attribute with the attribute_name 'Department' and the value for what is specified for the user within the .CSV. If the CSV column header was 'value1' instead of 'value' I would update '-Attribute1_value $_.value' to '-Attribute1_value $_.value1'. Refer to the example for 'Adding and Modifying Custom Attributes' above if you wish to modify more than one attribute.
 
 ## Releasing Users From AD Bridge
 
@@ -831,11 +831,11 @@ Sends an activation email to all JumpCloud users who are in an inactive state an
 
 Prior to running this command users primary email addresses should be updated on the opposite of the directory sync, Office 365, G Suite, or both, **prior** to running the above update command.
 
-Keep the directorty sync active and **do not** deactiavte associated directory syncs when making changes to users on the opposite of the directory sync.
+Keep the directory sync active and **do not** deactivate associated directory syncs when making changes to users on the opposite of the directory sync.
 
 This example updates the domain on the email addresses associated with every user in the JumpCloud tenant using Parameter Binding, the pipeline, and a [calculated property](#using-calculated-powershell-fields-for-custom-usecases). The 'olddomain.com' would represent the current domain and the 'newdomain.com' would be the new domain.
 
-To customize this command to only take action on specfic users apply this filter on `Get-JCuser`
+To customize this command to only take action on specific users apply this filter on `Get-JCuser`
 
 ## List All Users That Are Not Bound To A System
 
@@ -2053,7 +2053,7 @@ This command will trigger an MFA invite for all members of the JumpCloud user gr
 Get-JCSystemGroupMember -GroupName "MFA Enabled" | Set-JCSystem -allowMultiFactorAuthentication $true
 ```
 
-This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA authenticaion for all users that have multifactor authenticaion enabled on the target machines in the JumpCloud system group `MFA Enabled`. **Note** that this command enabled this value for existing members of the JumpCloud system group. To enable MFA for future members of the system group this command will need to re-run.
+This command will set `allowMultiFactorAuthentication` to `$true` and enable MFA authentication for all users that have multifactor authentication enabled on the target machines in the JumpCloud system group `MFA Enabled`. **Note** that this command enabled this value for existing members of the JumpCloud system group. To enable MFA for future members of the system group this command will need to re-run.
 
 # Commands and Command Results
 
@@ -2224,7 +2224,7 @@ error              :
 
 ```
 
-Shows the command results including output for a command with the ID '5a98650fde7baa2ad94b1ad5'. This command 'Mac - List All Users | v1.0 JCCG' shows all accounts (JumpCloud / non JumpCLoud) on a Mac machine. The output shows three users 'admin, scooter, and buster'
+Shows the command results including output for a command with the ID '5a98650fde7baa2ad94b1ad5'. This command 'Mac - List All Users | v1.0 JCCG' shows all accounts (JumpCloud / non JumpCloud) on a Mac machine. The output shows three users 'admin, scooter, and buster'
 
 
 ```PowerShell
@@ -2516,7 +2516,7 @@ This example will remove the association between the JumpCloud user group named 
 Copy-JCAssociation -Type user -username 'gale.boetticher' -TargetName 'jesse.pinkman' -ExcludeType system -Force
 ```
 
-This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association.
+This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` parameter. Using the `-Force` parameter will prevent a Y/N prompt from being displayed to confirm each association.
 
 ## Copying all JumpCloud Associations From One User to Another, Excluding Direct System Associations and Removing Existing Associations
 
@@ -2524,7 +2524,7 @@ This example will copy all the JumpCloud associations from the user 'gale.boetti
 Copy-JCAssociation -Type user -username 'gale.boetticher' -TargetName 'jesse.pinkman' -ExcludeType system -RemoveExisting -Force
 ```
 
-This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` paramter. Using the `-RemoveExisting` paramater will remove all existing associations from user `jesse.pinkman` so the associations excluding 'systems' are identical to user `gale.boetticher`. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association.
+This example will copy all the JumpCloud associations from the user 'gale.boetticher' to the user 'jesse.pinkman' and exclude the direct system associations using the `-ExcludeType` parameter. Using the `-RemoveExisting` paramater will remove all existing associations from user `jesse.pinkman` so the associations excluding 'systems' are identical to user `gale.boetticher`. Using the `-Force` paramter will prevent a Y/N prompt from being displayed to confirm each association.
 
 ## Copying User Group Associations From One User to Another
 
@@ -2532,7 +2532,7 @@ This example will copy all the JumpCloud associations from the user 'gale.boetti
 Copy-JCAssociation -Type user -username '-username 'gale.boetticher' -TargetName 'jesse.pinkman' -IncludeType user_group
 ```
 
-This example will only copy the user group associations from the user `gale.boetticher` to the user `jesse.pinkman`. The `-RemoveExisting` paramater can be added to this example to duplicate the user group associations from one user to another. Using `-RemoveExisting` would remove any existing user group associations from the target user.
+This example will only copy the user group associations from the user `gale.boetticher` to the user `jesse.pinkman`. The `-RemoveExisting` parameter can be added to this example to duplicate the user group associations from one user to another. Using `-RemoveExisting` would remove any existing user group associations from the target user.
 
 ## Copying Resource Associations from One User Group to Another and Excluding Members of the User Group
 
@@ -2540,7 +2540,7 @@ This example will only copy the user group associations from the user `gale.boet
 Copy-JCAssociation -Type user_group -Name Accounting -TargetName AccountingAdmins -ExcludeType user
 ```
 
-This example shows how to copy the associations of a user group from one group to another and exlcude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of user group `Accounting` are copied to the user group `AccountingAdmins`. The `-force` paramter can be used to add all associations without a 'Y/N' prompt.
+This example shows how to copy the associations of a user group from one group to another and exclude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of user group `Accounting` are copied to the user group `AccountingAdmins`. The `-force` parameter can be used to add all associations without a 'Y/N' prompt.
 
 ## Copying Resource Associations from One System Group to Another and Excluding System Group Members
 
@@ -2548,28 +2548,28 @@ This example shows how to copy the associations of a user group from one group t
  Copy-JCAssociation -Type system_group -Name 'Denver Dev Systems' -TargetName 'Boulder Dev Systems' -ExcludeType system
 ```
 
-This example shows how to copy the associations of a system group from one group to another and exlcude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of system group `Denver Dev Systems` are copied to the system group `Boulder Dev Systems`. The `-force` paramter can be used to add all associations without a 'Y/N' prompt.
+This example shows how to copy the associations of a system group from one group to another and exclude copying the members of the group. This can be used to duplicate group associations from one group to another. In this example the associations of system group `Denver Dev Systems` are copied to the system group `Boulder Dev Systems`. The `-force` parameter can be used to add all associations without a 'Y/N' prompt.
 
 # Advanced Usage
 
-## Using Calculated PowerShell Fields For Custom Usecases
+## Using Calculated PowerShell Fields For Custom Use-cases
 
 The function [Select-Object](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-6) can be used to create [calculated PowerShell properties](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-powershell-1.0/ff730948(v=technet.10)).
 
-Calcuated properties are used with the Select-Object command to add additional fields to PowerShell objects and follow a format of `@{Name="Enter Name"; Expression={Enter PowerShell expression}}` after the `Select-Object` comand is called.
+Calculated properties are used with the Select-Object command to add additional fields to PowerShell objects and follow a format of `@{Name="Enter Name"; Expression={Enter PowerShell expression}}` after the `Select-Object` command is called.
 
 Example:
 ```PowerShell
 Get-ChildItem C:\Test | Select-Object Name, @{Name="upperCaseName"; Expression={$_.Name.ToUpper()}
 ```
 
-Calculated fields allow you to nest PowerShell commands within one another for custom usecases.
+Calculated fields allow you to nest PowerShell commands within one another for custom use cases.
 
 These fields can be used in tandem with the PowerShell pipeline as the input used to link PowerShell commands together or  to add additional values to objects exported to a CSV file.
 
-Using calculated fields may increase the time it takes to return the results of a PowerShell commands as additonal memory and operations are occuring.
+Using calculated fields may increase the time it takes to return the results of a PowerShell commands as additional memory and operations are occurring.
 
-Find some examples for using calculated propertiews with the JumpCloud moulde below:
+Find some examples for using calculated properties with the JumpCloud module below:
 
 
 ## Adding Additional User Attribute Details To User Group Results
