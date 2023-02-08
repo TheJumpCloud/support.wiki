@@ -2354,18 +2354,40 @@ This command will output all users that are not system accounts on all systems w
 ## Query all of the Installed Applications for a Specific Device
 
 ```PowerShell
-Get-JCSystemInsights -Table App -SystemId "5d5592cedab97349236d1d01"
+Get-JCSystemApp -SystemId "5d5592cedab97349236d1d01"
 ```
 
-To search for apps installed on a JumpCloud system use the `-id` parameter with the systems JumpCloud ID. The command `Get-JCSystem -returnProperties hostname` can be used to get a list of JumpCloud systems with the system hostname and JumpCloud ID. The apps table is only support on Mac at this time.
-
-## Query all of the Installed Applications for all Devices and Output to CSV
+## Query all of the Installed Applications for all macOS Devices and Output to CSV
 
 ```PowerShell
-Get-JCSystemInsights -Table App | Select-Object Name, BundlePackageType, InfoString, SystemId | Export-Csv systemApps.csv
+Get-JCSystemApp -SystemOS macOS | ConvertTo-CSV | Out-File macOSapps.csv
 ```
 
 This command will output all installed applications for all Mac systems with systemInsights enabled and export the results to a CSV file.
+
+## Query all of the Installed Applications for all windows Devices and Output to CSV
+
+```PowerShell
+Get-JCSystemApp -SystemOS windows | ConvertTo-CSV | Out-File macOSapps.csv
+```
+
+This command will output all installed applications for all windows systems with systemInsights enabled and export the results to a CSV file.
+
+## Query all of the Installed Applications for all windows Devices and Output to CSV
+
+```PowerShell
+Get-JCSystemApp -SystemOS linux | ConvertTo-CSV | Out-File macOSapps.csv
+```
+
+This command will output all installed applications for all linux systems with systemInsights enabled and export the results to a CSV file.
+
+## Query systems for specific software
+
+```PowerShell
+Get-JCSystemApp -Name "Google Chrome"
+```
+
+This command will output all instances of Google Chrome installed on all devices. Note: output from windows, macOS may be returned here. The table property differ slightly between the two OS types. 
 
 # Directory Insights Events Examples
 
