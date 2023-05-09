@@ -1411,7 +1411,6 @@ If a systems hostName changes the 'displayName' for the system will not be updat
  Set-JCSystem -SystemID  5l733u59c244f2yr0oc55ks9 -allowMultiFactorAuthentication $true
 
 ```
-*MFA only avaliable on Mac / Linux Systems*
 
 Enables MFA login for the system with systemID '5l733u59c244f2yr0oc55ks9'
 
