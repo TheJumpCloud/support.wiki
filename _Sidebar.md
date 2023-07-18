@@ -38,6 +38,7 @@
 
 *System Functions*
 * [[Get JCSystem]]
+* [[Get JCSystemApp]]
 * [[Set JCSystem]]
 * [[Remove JCSystem]]
 * [[Get JCSystemUser]]
