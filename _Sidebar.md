@@ -80,3 +80,5 @@
 * [[Get JCPolicyResult]]
 * [[Get JCPolicyTargetSystem]]
 * [[Get JCPolicyTargetGroup]]
+* [[New JCPolicy]]
+* [[Set JCPolicy]]
