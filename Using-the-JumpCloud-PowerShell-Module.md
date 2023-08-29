@@ -2302,7 +2302,7 @@ Removes all JumpCloud command results that have an exitCode of '0'. Because the 
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss') | Remvoe-JCCommandResult -force
+Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss') | Remove-JCCommandResult -force
 ```
 
 Removes all JumpCloud command results run on the current day. Because the '-force' parameter is used a confirm prompt will not display.
