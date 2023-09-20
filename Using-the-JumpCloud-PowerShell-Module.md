@@ -2367,7 +2367,7 @@ This command will output all installed applications for all Mac systems with sys
 ## Query all of the Installed Applications for all windows Devices and Output to CSV
 
 ```PowerShell
-Get-JCSystemApp -SystemOS windows | ConvertTo-CSV | Out-File macOSapps.csv
+Get-JCSystemApp -SystemOS windows | ConvertTo-CSV | Out-File windowsPrograms.csv
 ```
 
 This command will output all installed applications for all windows systems with systemInsights enabled and export the results to a CSV file.
@@ -2375,7 +2375,7 @@ This command will output all installed applications for all windows systems with
 ## Query all of the Installed Applications for all windows Devices and Output to CSV
 
 ```PowerShell
-Get-JCSystemApp -SystemOS linux | ConvertTo-CSV | Out-File macOSapps.csv
+Get-JCSystemApp -SystemOS linux | ConvertTo-CSV | Out-File linuxPackages.csv
 ```
 
 This command will output all installed applications for all linux systems with systemInsights enabled and export the results to a CSV file.
