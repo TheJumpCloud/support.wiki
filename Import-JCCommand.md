@@ -18,10 +18,10 @@ See all available commands in the [JumpCloud Commands Gallery](https://github.co
 
 ### Example 1
 ```powershell
-Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'
+Import-JCCommand -URL 'https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20List%20All%20Users.md'
 ```
 
-Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
+Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20List%20All%20Users.md' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
 
 ## PARAMETERS
 
