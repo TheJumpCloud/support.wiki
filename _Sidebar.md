@@ -22,6 +22,7 @@
 * [[Update JCUsersFromCSV]]
 * [[Get JCBackup ]]
 * [[Send JCPasswordReset]]
+* [[Backup JCOrganization]]
 
 *RADIUS Reply Attributes*
 * [[Add JCRadiusReplyAttribute]]
