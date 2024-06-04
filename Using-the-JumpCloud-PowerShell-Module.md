@@ -2177,13 +2177,13 @@ Returns all command results run on systems that have a name like "mac" and displ
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss')
+Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:mm:ss')
 ```
 Returns all command results for command that were run on the current day.
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).AddDays(-7).ToString('yyy-MM-ddTHH:MM:ss') | Select-Object name, requestTime, system, exitCode
+Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).AddDays(-7).ToString('yyy-MM-ddTHH:mm:ss') | Select-Object name, requestTime, system, exitCode
 
 ```
 
@@ -2250,7 +2250,7 @@ Returns all command results and exports them to the CSV 'CommandResults.csv'. Co
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss') | Get-JCCommandResult -ByID | Export-Csv CommandResultsToday_withOutput.csv
+Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:mm:ss') | Get-JCCommandResult -ByID | Export-Csv CommandResultsToday_withOutput.csv
 ```
 
 Returns all command results for command that were run on the current day and exports them to the CSV 'CommandResultsToday_withOutput.csv'. Command OUTPUT included.
@@ -2302,7 +2302,7 @@ Removes all JumpCloud command results that have an exitCode of '0'. Because the 
 
 ```PowerShell
 
-Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:MM:ss') | Remove-JCCommandResult -force
+Get-JCCommandResult | Where-Object requestTime -ge (Get-Date).ToString('yyy-MM-ddTHH:mm:ss') | Remove-JCCommandResult -force
 ```
 
 Removes all JumpCloud command results run on the current day. Because the '-force' parameter is used a confirm prompt will not display.
