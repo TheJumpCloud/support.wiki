@@ -83,3 +83,6 @@
 * [[Get JCPolicyTargetGroup]]
 * [[New JCPolicy]]
 * [[Set JCPolicy]]
+
+*Event Functions*
+* [[Get JCEvent]]
