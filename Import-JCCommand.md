@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Import-JCCommand
+schema: 2.0.0
+---
+
 # Import-JCCommand
 
 ## SYNOPSIS
@@ -18,10 +25,10 @@ See all available commands in the [JumpCloud Commands Gallery](https://github.co
 
 ### Example 1
 ```powershell
-Import-JCCommand -URL 'https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20List%20All%20Users.md'
+Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers'
 ```
 
-Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://github.com/TheJumpCloud/support/blob/master/PowerShell/JumpCloud%20Commands%20Gallery/Windows%20Commands/Windows%20-%20List%20All%20Users.md' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
+Imports the JumpCloud command located at the URL 'Import-JCCommand -URL 'https://git.io/jccg-Windows-ListAllUsers' into a JumpCloud tenant. This command lists all user accounts on a Windows system and shows if the account is enabled or disabled
 
 ## PARAMETERS
 
@@ -46,7 +53,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

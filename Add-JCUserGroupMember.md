@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Add-JCUserGroupMember
+schema: 2.0.0
+---
+
 # Add-JCUserGroupMember
 
 ## SYNOPSIS
@@ -7,12 +14,14 @@ Adds a JumpCloud user to a JumpCloud User Group.
 
 ### ByName (Default)
 ```
-Add-JCUserGroupMember [-GroupName] <String> [-Username] <String> [<CommonParameters>]
+Add-JCUserGroupMember [-GroupName] <String> [-Username] <String>
+ [<CommonParameters>]
 ```
 
 ### ByID
 ```
-Add-JCUserGroupMember [[-GroupName] <String>] [-ByID] [-GroupID <String>] -UserID <String> [<CommonParameters>]
+Add-JCUserGroupMember [[-GroupName] <String>] [-ByID] [-GroupID <String>] -UserID <String>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -157,7 +166,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

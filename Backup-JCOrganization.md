@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/
+schema: 2.0.0
+---
+
 # Backup-JCOrganization
 
 ## SYNOPSIS
@@ -7,7 +14,8 @@ Backup your JumpCloud organization to local json files
 
 ### All (Default)
 ```
-Backup-JCOrganization -Path <String> [-All] [-Format <String>] [-PassThru] [<CommonParameters>]
+Backup-JCOrganization -Path <String> [-All] [-Format <String>] [-PassThru]
+ [<CommonParameters>]
 ```
 
 ### Type

@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Get-JCCommandResult
+schema: 2.0.0
+---
+
 # Get-JCCommandResult
 
 ## SYNOPSIS
@@ -17,7 +24,8 @@ Get-JCCommandResult [-CommandResultID] <String> [<CommonParameters>]
 
 ### ByCommandID
 ```
-Get-JCCommandResult [-CommandID <String>] [-ByCommandID] [<CommonParameters>]
+Get-JCCommandResult [-CommandID <String>] [-ByCommandID]
+ [<CommonParameters>]
 ```
 
 ### Detailed
@@ -169,9 +177,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Management.Automation.SwitchParameter
-
 ## OUTPUTS
 
 ### System.Object

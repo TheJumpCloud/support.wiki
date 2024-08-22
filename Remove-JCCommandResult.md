@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Remove-JCCommandResult
+schema: 2.0.0
+---
+
 # Remove-JCCommandResult
 
 ## SYNOPSIS
@@ -12,7 +19,8 @@ Remove-JCCommandResult [-CommandResultID] <String> [<CommonParameters>]
 
 ### force
 ```
-Remove-JCCommandResult [-CommandResultID] <String> [-force] [<CommonParameters>]
+Remove-JCCommandResult [-CommandResultID] <String> [-force]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -92,7 +100,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

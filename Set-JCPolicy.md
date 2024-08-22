@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/
+schema: 2.0.0
+---
+
 # Set-JCPolicy
 
 ## SYNOPSIS
@@ -12,12 +19,14 @@ Set-JCPolicy can display the available parameters per policy if a `PolicyName` o
 
 ### ByID (Default)
 ```
-Set-JCPolicy -PolicyID <String> [-NewName <String>] [-Values <Object[]>] [<CommonParameters>]
+Set-JCPolicy -PolicyID <String> [-NewName <String>] [-Values <Object[]>]
+ [<CommonParameters>]
 ```
 
 ### ByName
 ```
-Set-JCPolicy -PolicyName <String> [-NewName <String>] [-Values <Object[]>] [<CommonParameters>]
+Set-JCPolicy -PolicyName <String> [-NewName <String>] [-Values <Object[]>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -153,9 +162,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Object[]
-
 ## OUTPUTS
 
 ### System.Object

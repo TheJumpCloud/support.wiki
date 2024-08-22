@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Add-JCRadiusReplyAttribute
+schema: 2.0.0
+---
+
 # Add-JCRadiusReplyAttribute
 
 ## SYNOPSIS
@@ -7,8 +14,8 @@ Adds Radius reply attributes to a JumpCloud user group.
 
 ```
 Add-JCRadiusReplyAttribute [-GroupName] <String> [-VLAN <String>] [-NumberOfAttributes <Int32>]
- -Attribute1_name <String> -Attribute1_value <String> -Attribute2_name <String> -Attribute2_value <String>
- [-VLANTag <String>] [<CommonParameters>]
+ -Attribute1_name <String> -Attribute1_value <String>
+ -Attribute2_name <String> -Attribute2_value <String> [-VLANTag <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -195,9 +202,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Int32
-
 ## OUTPUTS
 
 ### System.Object

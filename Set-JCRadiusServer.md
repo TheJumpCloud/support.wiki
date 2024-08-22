@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Set-JCRadiusServer
+schema: 2.0.0
+---
+
 # Set-JCRadiusServer
 
 ## SYNOPSIS
@@ -7,23 +14,23 @@ Updates a JumpCloud radius server.
 
 ### ById (Default)
 ```
-Set-JCRadiusServer [-Force] [-Id] <String[]> [[-newName] <String>] [[-networkSourceIp] <String>]
- [[-sharedSecret] <String>] [[-mfa] <String>] [[-userLockoutAction] <String>]
+Set-JCRadiusServer [-Force] [-Id] <String[]> [[-newName] <String>]
+ [[-networkSourceIp] <String>] [[-sharedSecret] <String>] [[-mfa] <String>] [[-userLockoutAction] <String>]
  [[-userPasswordExpirationAction] <String>] [<CommonParameters>]
 ```
 
 ### ByName
 ```
-Set-JCRadiusServer [-Force] [-Name] <String[]> [[-newName] <String>] [[-networkSourceIp] <String>]
- [[-sharedSecret] <String>] [[-mfa] <String>] [[-userLockoutAction] <String>]
+Set-JCRadiusServer [-Force] [-Name] <String[]> [[-newName] <String>]
+ [[-networkSourceIp] <String>] [[-sharedSecret] <String>] [[-mfa] <String>] [[-userLockoutAction] <String>]
  [[-userPasswordExpirationAction] <String>] [<CommonParameters>]
 ```
 
 ### ByValue
 ```
-Set-JCRadiusServer [-Force] [[-newName] <String>] [[-networkSourceIp] <String>] [[-sharedSecret] <String>]
- [[-mfa] <String>] [[-userLockoutAction] <String>] [[-userPasswordExpirationAction] <String>]
- [<CommonParameters>]
+Set-JCRadiusServer [-Force] [[-newName] <String>]
+ [[-networkSourceIp] <String>] [[-sharedSecret] <String>] [[-mfa] <String>] [[-userLockoutAction] <String>]
+ [[-userPasswordExpirationAction] <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -198,11 +205,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.Management.Automation.SwitchParameter
-
 ### System.String[]
-
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Remove-JCRadiusReplyAttribute
+schema: 2.0.0
+---
+
 # Remove-JCRadiusReplyAttribute
 
 ## SYNOPSIS
@@ -6,7 +13,8 @@ Removes Radius reply attributes from a JumpCloud user group.
 ## SYNTAX
 
 ```
-Remove-JCRadiusReplyAttribute [-GroupName] <String> [-AttributeName <String[]>] [-All] [<CommonParameters>]
+Remove-JCRadiusReplyAttribute [-GroupName] <String> [-AttributeName <String[]>] [-All]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -85,11 +93,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.String[]
-
 ### System.Management.Automation.SwitchParameter
-
 ## OUTPUTS
 
 ### System.Object

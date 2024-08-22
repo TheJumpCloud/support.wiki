@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/New-JCCommand
+schema: 2.0.0
+---
+
 # New-JCCommand
 
 ## SYNOPSIS
@@ -7,7 +14,8 @@ Creates a new JumpCloud Mac, Linux, or Windows command
 
 ```
 New-JCCommand [-name] <String> [-commandType] <String> [-command] <String> [[-launchType] <String>]
- [[-timeout] <String>] [-shell <String>] [-user <String>] -trigger <String> [<CommonParameters>]
+ [[-timeout] <String>] [-shell <String>] [-user <String>]
+ -trigger <String> [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -159,7 +167,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

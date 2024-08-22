@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Remove-JCAssociation
+schema: 2.0.0
+---
+
 # Remove-JCAssociation
 
 ## SYNOPSIS
@@ -7,14 +14,14 @@ Remove an association between two object within the JumpCloud console.
 
 ### ById (Default)
 ```
-Remove-JCAssociation [-Type] <String> [-Force] [-Id] <String[]> [[-TargetType] <String[]>]
- [[-TargetId] <String>] [[-TargetName] <String>] [<CommonParameters>]
+Remove-JCAssociation [-Type] <String> [-Force] [-Id] <String[]>
+ [[-TargetType] <String[]>] [[-TargetId] <String>] [[-TargetName] <String>] [<CommonParameters>]
 ```
 
 ### ByName
 ```
-Remove-JCAssociation [-Type] <String> [-Force] [-Name] <String[]> [[-TargetType] <String[]>]
- [[-TargetId] <String>] [[-TargetName] <String>] [<CommonParameters>]
+Remove-JCAssociation [-Type] <String> [-Force] [-Name] <String[]>
+ [[-TargetType] <String[]>] [[-TargetId] <String>] [[-TargetName] <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -151,11 +158,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Management.Automation.SwitchParameter
-
 ### System.String[]
-
 ## OUTPUTS
 
 ### System.Object

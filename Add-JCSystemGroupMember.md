@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Add-JCSystemGroupMember
+schema: 2.0.0
+---
+
 # Add-JCSystemGroupMember
 
 ## SYNOPSIS
@@ -7,7 +14,8 @@ Adds a JumpCloud System to a JumpCloud System Group
 
 ### ByName (Default)
 ```
-Add-JCSystemGroupMember [-GroupName] <String> -SystemID <String> [<CommonParameters>]
+Add-JCSystemGroupMember [-GroupName] <String> -SystemID <String>
+ [<CommonParameters>]
 ```
 
 ### ByID
@@ -141,7 +149,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

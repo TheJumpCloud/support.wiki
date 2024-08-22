@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Remove-JCCommandTarget
+schema: 2.0.0
+---
+
 # Remove-JCCommandTarget
 
 ## SYNOPSIS
@@ -7,17 +14,20 @@ Removes the association between a JumpCloud system or a JumpCloud system group f
 
 ### SystemID (Default)
 ```
-Remove-JCCommandTarget [-CommandID] <String> [-SystemID] <Object> [<CommonParameters>]
+Remove-JCCommandTarget [-CommandID] <String> [-SystemID] <Object>
+ [<CommonParameters>]
 ```
 
 ### GroupID
 ```
-Remove-JCCommandTarget [-CommandID] <String> [-GroupID] <Object> [<CommonParameters>]
+Remove-JCCommandTarget [-CommandID] <String> [-GroupID] <Object>
+ [<CommonParameters>]
 ```
 
 ### GroupName
 ```
-Remove-JCCommandTarget [-CommandID] <String> [-GroupName] <Object> [<CommonParameters>]
+Remove-JCCommandTarget [-CommandID] <String> [-GroupName] <Object>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -118,9 +128,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Object
-
 ## OUTPUTS
 
 ### System.Object

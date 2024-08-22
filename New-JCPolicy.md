@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/
+schema: 2.0.0
+---
+
 # New-JCPolicy
 
 ## SYNOPSIS
@@ -12,12 +19,14 @@ At a minimum to display the dynamic set of parameters per template, the `Templat
 
 ### ByID (Default)
 ```
-New-JCPolicy -TemplateID <String> [-Name <String>] [-Values <Object[]>] [<CommonParameters>]
+New-JCPolicy -TemplateID <String> [-Name <String>] [-Values <Object[]>]
+ [<CommonParameters>]
 ```
 
 ### ByName
 ```
-New-JCPolicy -TemplateName <String> [-Name <String>] [-Values <Object[]>] [<CommonParameters>]
+New-JCPolicy -TemplateName <String> [-Name <String>] [-Values <Object[]>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -145,9 +154,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Object[]
-
 ## OUTPUTS
 
 ### System.Object

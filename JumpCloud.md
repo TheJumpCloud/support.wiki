@@ -1,3 +1,10 @@
+---
+Module Name: JumpCloud
+Module Guid: 31c023d1-a901-48c4-90a3-082f91b31646
+Download Help Link: https://github.com/TheJumpCloud/support/wiki
+Help Version: 2.13.1
+Locale: en-Us
+---
 
 # JumpCloud Module
 ## Description
@@ -9,6 +16,12 @@ Create an association between two object within the JumpCloud console.
 
 ### [Add-JCCommandTarget](Add-JCCommandTarget.md)
 Associates a JumpCloud system or a JumpCloud system group with a JumpCloud command
+
+### [Add-JCGsuiteMember](Add-JCGsuiteMember.md)
+Adds a user or usergroup to a GSuite instance
+
+### [Add-JCOffice365Member](Add-JCOffice365Member.md)
+Adds a user or usergroup to an Office365 instance
 
 ### [Add-JCRadiusReplyAttribute](Add-JCRadiusReplyAttribute.md)
 Adds Radius reply attributes to a JumpCloud user group.
@@ -31,11 +44,17 @@ The Connect-JCOnline function sets the global variable $JCAPIKEY
 ### [Copy-JCAssociation](Copy-JCAssociation.md)
 Copy the associations from one object to another.
 
+### [Get-JCAdmin](Get-JCAdmin.md)
+Gets JumpCloud administrators in your organization
+
 ### [Get-JCAssociation](Get-JCAssociation.md)
 The function Get-JCAssociation can be used to query an object's associations and then provide information about how objects are associated with one another.
 
 ### [Get-JCBackup](Get-JCBackup.md)
 Backs up JumpCloud directory information to CSV
+
+### [Get-JCCloudDirectory](Get-JCCloudDirectory.md)
+Returns all Cloud Directory instances within a JumpCloud tenant, a single Cloud Directory instance using the -ID or -Name Parameter, or directories matching a single type using the -Type Parameter.
 
 ### [Get-JCCommand](Get-JCCommand.md)
 Returns all JumpCloud Commands within a JumpCloud tenant or a single JumpCloud Command using the -ByID Parameter.
@@ -75,6 +94,9 @@ Returns the Radius reply attributes associated with a JumpCloud user group.
 
 ### [Get-JCRadiusServer](Get-JCRadiusServer.md)
 Return JumpCloud radius server information.
+
+### [Get-JCScheduledUserstate](Get-JCScheduledUserstate.md)
+Returns scheduled userstate changes by state or returns a user's scheduled userstate changes
 
 ### [Get-JCSystem](Get-JCSystem.md)
 Returns all JumpCloud Systems within a JumpCloud tenant or a single JumpCloud System using the -ByID Parameter.
@@ -156,6 +178,12 @@ Removes a JumpCloud Command Result
 ### [Remove-JCCommandTarget](Remove-JCCommandTarget.md)
 Removes the association between a JumpCloud system or a JumpCloud system group from a JumpCloud command
 
+### [Remove-JCGsuiteMember](Remove-JCGsuiteMember.md)
+Removes a user or usergroup from a GSuite instance
+
+### [Remove-JCOffice365Member](Remove-JCOffice365Member.md)
+Removes a user or usergroup from an Office365 instance
+
 ### [Remove-JCPolicy](Remove-JCPolicy.md)
 Removes a JumpCloud Policy
 
@@ -188,6 +216,9 @@ Removes a JumpCloud User from a JumpCloud User Group
 
 ### [Send-JCPasswordReset](Send-JCPasswordReset.md)
 Sends a JumpCloud activation/password reset email.
+
+### [Set-JCCloudDirectory](Set-JCCloudDirectory.md)
+Updates an existing Cloud Directory instance within a JumpCloud tenant
 
 ### [Set-JCCommand](Set-JCCommand.md)
 Updates an existing JumpCloud command

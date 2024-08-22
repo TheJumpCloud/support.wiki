@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/
+schema: 2.0.0
+---
+
 # Update-JCMSPFromCSV
 
 ## SYNOPSIS
@@ -13,7 +20,8 @@ Update-JCMSPFromCSV [-CSVFilePath] <String> [<CommonParameters>]
 
 ### force
 ```
-Update-JCMSPFromCSV [-CSVFilePath] <String> [-force] [-ProviderID <String>] [<CommonParameters>]
+Update-JCMSPFromCSV [-CSVFilePath] <String> [-force] [-ProviderID <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -99,7 +107,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### None
-
 ## OUTPUTS
 
 ### System.Object

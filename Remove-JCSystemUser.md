@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Remove-JCSystemUser
+schema: 2.0.0
+---
+
 # Remove-JCSystemUser
 
 ## SYNOPSIS
@@ -7,17 +14,20 @@ Disables a JumpCloud User account on a JumpCloud System.
 
 ### ByName (Default)
 ```
-Remove-JCSystemUser [-Username] <String> -SystemID <String> [<CommonParameters>]
+Remove-JCSystemUser [-Username] <String> -SystemID <String>
+ [<CommonParameters>]
 ```
 
 ### Force
 ```
-Remove-JCSystemUser [-Username] <String> -SystemID <String> [-force] [<CommonParameters>]
+Remove-JCSystemUser [-Username] <String> -SystemID <String> [-force]
+ [<CommonParameters>]
 ```
 
 ### ByID
 ```
-Remove-JCSystemUser -SystemID <String> -UserID <String> [<CommonParameters>]
+Remove-JCSystemUser -SystemID <String> -UserID <String>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -131,7 +141,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ## OUTPUTS
 
 ### System.Object

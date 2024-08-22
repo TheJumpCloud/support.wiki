@@ -1,3 +1,10 @@
+---
+external help file: JumpCloud-help.xml
+Module Name: JumpCloud
+online version: https://github.com/TheJumpCloud/support/wiki/Set-JCSystemUser
+schema: 2.0.0
+---
+
 # Set-JCSystemUser
 
 ## SYNOPSIS
@@ -7,12 +14,14 @@ Updates the permissions of a JumpCloud user on a JumpCloud system
 
 ### ByName (Default)
 ```
-Set-JCSystemUser [-Username] <String> -SystemID <String> -Administrator <Boolean> [<CommonParameters>]
+Set-JCSystemUser [-Username] <String> -SystemID <String> -Administrator <Boolean>
+ [<CommonParameters>]
 ```
 
 ### ByID
 ```
-Set-JCSystemUser -UserID <String> -SystemID <String> -Administrator <Boolean> [<CommonParameters>]
+Set-JCSystemUser -UserID <String> -SystemID <String> -Administrator <Boolean>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -109,9 +118,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## INPUTS
 
 ### System.String
-
 ### System.Boolean
-
 ## OUTPUTS
 
 ### System.Object
