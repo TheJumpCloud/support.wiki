@@ -37,6 +37,9 @@
 * [[Set JCUser]]
 * [[Remove JCUser]]
 
+*Administrator Functions*
+* [[Get JCAdmin]]
+
 *System Functions*
 * [[Get JCSystem]]
 * [[Get JCSystemApp]]
