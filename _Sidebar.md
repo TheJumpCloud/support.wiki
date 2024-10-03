@@ -41,6 +41,7 @@ _User Functions_
 - [[Get JCUser]]
 - [[Set JCUser]]
 - [[Remove JCUser]]
+- [[Get JCScheduledUserstate]]
 
 _Administrator Functions_
 
