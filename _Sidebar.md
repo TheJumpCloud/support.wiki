@@ -106,3 +106,4 @@ _Event Functions_
 _Report Functions_
 
 - [[Get JCReport]]
+- [[New JCReport]]
