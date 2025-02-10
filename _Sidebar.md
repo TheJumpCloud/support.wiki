@@ -102,3 +102,7 @@ _Policy Functions_
 _Event Functions_
 
 - [[Get JCEvent]]
+
+_Report Functions_
+
+- [[Get JCReport]]
