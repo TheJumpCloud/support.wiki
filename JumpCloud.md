@@ -1,10 +1,3 @@
----
-Module Name: JumpCloud
-Module Guid: 31c023d1-a901-48c4-90a3-082f91b31646
-Download Help Link: https://github.com/TheJumpCloud/support/wiki
-Help Version: 2.14.0
-Locale: en-Us
----
 
 # JumpCloud Module
 ## Description
@@ -65,6 +58,9 @@ Returns all JumpCloud Command Results within a JumpCloud tenant or a single Jump
 ### [Get-JCCommandTarget](Get-JCCommandTarget.md)
 Returns the JumpCloud systems or system groups associated with a JumpCloud command.
 
+### [Get-JCConfiguredTemplatePolicy](Get-JCConfiguredTemplatePolicy.md)
+Retrieves a Configured Policy Templates
+
 ### [Get-JCEvent](Get-JCEvent.md)
 Query the API for Directory Insights events
 
@@ -80,6 +76,18 @@ Returns all JumpCloud organizations associated with the authenticated JumpCloud 
 ### [Get-JCPolicy](Get-JCPolicy.md)
 Returns all JumpCloud Policies within a JumpCloud tenant.
 
+### [Get-JCPolicyGroup](Get-JCPolicyGroup.md)
+Returns all policy groups, policy groups by name or id.
+
+### [Get-JCPolicyGroupMember](Get-JCPolicyGroupMember.md)
+This function will return the policies that are members of the specified policy group.
+
+### [Get-JCPolicyGroupTemplate](Get-JCPolicyGroupTemplate.md)
+Returns the policy group templates for an MTP organization
+
+### [Get-JCPolicyGroupTemplateMember](Get-JCPolicyGroupTemplateMember.md)
+Retrieves a Policy Group Template's Members
+
 ### [Get-JCPolicyResult](Get-JCPolicyResult.md)
 Returns all JumpCloud results for a given policy within a JumpCloud tenant.
 
@@ -94,6 +102,9 @@ Returns the Radius reply attributes associated with a JumpCloud user group.
 
 ### [Get-JCRadiusServer](Get-JCRadiusServer.md)
 Return JumpCloud radius server information.
+
+### [Get-JCReport](Get-JCReport.md)
+Ordered list of report metadata
 
 ### [Get-JCScheduledUserstate](Get-JCScheduledUserstate.md)
 Returns scheduled userstate changes by state or returns a user's scheduled userstate changes
@@ -144,6 +155,9 @@ Creates a new JumpCloud Mac, Linux, or Windows command
 ### [New-JCDeploymentTemplate](New-JCDeploymentTemplate.md)
 A guided walk through that creates a command deployment CSV file on your local machine.
 
+### [New-JCDeviceUpdateTemplate](New-JCDeviceUpdateTemplate.md)
+A guided walk through that creates a JumpCloud Device Import CSV file on your local machine.
+
 ### [New-JCImportTemplate](New-JCImportTemplate.md)
 A guided walk through that creates a JumpCloud User Import CSV file on your local machine.
 
@@ -157,8 +171,14 @@ TemplateIDs or TemplateNames are required to identify which JumpCloud Policy to 
 
 At a minimum to display the dynamic set of parameters per template, the `TemplateID` or `TemplateName` must be specified. Tab actions display the available dynamic parameters available per function. For example, `New-JCPolicy -TemplateName darwin_Login_Window_Text -*tab*` where the tab key is pressed in place of `*tab*`, would display available parameters specific to the `darwin_Login_Window_Text` policy. Dynamic parameters for templates are displayed after the `Name` and `Values` parameters, and are generally camelCase strings like `LoginwindowText`.
 
+### [New-JCPolicyGroup](New-JCPolicyGroup.md)
+This endpoint allows you to create a new Policy Group.
+
 ### [New-JCRadiusServer](New-JCRadiusServer.md)
 Creates a JumpCloud radius server.
+
+### [New-JCReport](New-JCReport.md)
+Request a JumpCloud report to be generated asynchronously
 
 ### [New-JCSystemGroup](New-JCSystemGroup.md)
 Creates a JumpCloud System Group
@@ -189,6 +209,12 @@ Removes a user or usergroup from an Office365 instance
 
 ### [Remove-JCPolicy](Remove-JCPolicy.md)
 Removes a JumpCloud Policy
+
+### [Remove-JCPolicyGroup](Remove-JCPolicyGroup.md)
+This endpoint allows you to delete a Policy Group.
+
+### [Remove-JCPolicyGroupTemplate](Remove-JCPolicyGroupTemplate.md)
+Deletes a Policy Group Template
 
 ### [Remove-JCRadiusReplyAttribute](Remove-JCRadiusReplyAttribute.md)
 Removes Radius reply attributes from a JumpCloud user group.
@@ -236,6 +262,9 @@ PolicyIDs or PolicyNames are required to identify which JumpCloud Policy to be b
 
 Set-JCPolicy can display the available parameters per policy if a `PolicyName` or `PolicyID` is specified. Tab actions display the available dynamic parameters available per function. For example, `Set-JCPolicy -PolicyName "macOS - Login Window Policy" -*tab*` where the tab key is pressed in place of `*tab*`, would display available parameters specific to the `macOS - Login Window Policy` policy. Dynamic parameters for policies are displayed after the `Name` and `Values` parameters, and are generally camelCase strings like `LoginwindowText`.
 
+### [Set-JCPolicyGroup](Set-JCPolicyGroup.md)
+This endpoint allows you to do a full update of the Policy Group.
+
 ### [Set-JCRadiusReplyAttribute](Set-JCRadiusReplyAttribute.md)
 Updates or adds Radius reply attributes to a JumpCloud user group.
 
@@ -256,6 +285,9 @@ Updates an existing JumpCloud User
 
 ### [Set-JCUserGroupLDAP](Set-JCUserGroupLDAP.md)
 The Set-JCUserGroupLDAP command adds or removes a JumpCloud user group and the members to/from the JumpCloud LDAP directory.
+
+### [Update-JCDeviceFromCSV](Update-JCDeviceFromCSV.md)
+Updates a set of JumpCloud devices from a CSV file created using the New-JCDeviceUpdateTemplate function.
 
 ### [Update-JCModule](Update-JCModule.md)
 Running this function will trigger the update of the JumpCloud PowerShell module.

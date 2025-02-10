@@ -1,10 +1,3 @@
----
-external help file: JumpCloud-help.xml
-Module Name: JumpCloud
-online version: https://github.com/TheJumpCloud/support/wiki/Update-JCUsersFromCSV
-schema: 2.0.0
----
-
 # Update-JCUsersFromCSV
 
 ## SYNOPSIS

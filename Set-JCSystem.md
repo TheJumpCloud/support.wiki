@@ -1,10 +1,3 @@
----
-external help file: JumpCloud-help.xml
-Module Name: JumpCloud
-online version: https://github.com/TheJumpCloud/support/wiki/Set-JCSystem
-schema: 2.0.0
----
-
 # Set-JCSystem
 
 ## SYNOPSIS
@@ -16,7 +9,8 @@ Updates an existing JumpCloud System
 Set-JCSystem [-SystemID] <String> [-displayName <String>] [-description <String>]
  [-allowSshPasswordAuthentication <Boolean>] [-allowSshRootLogin <Boolean>]
  [-allowMultiFactorAuthentication <Boolean>] [-allowPublicKeyAuthentication <Boolean>]
- [-systemInsights <Boolean>] [<CommonParameters>]
+ [-systemInsights <Boolean>] [-primarySystemUser <Object>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -130,6 +124,21 @@ Required: False
 Position: Named
 Default value: None
 Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
+### -primarySystemUser
+A string value indicating a JumpCloud users email, username or userID. This will add the user to the device associations
+
+```yaml
+Type: System.Object
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

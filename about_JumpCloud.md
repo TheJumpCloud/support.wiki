@@ -1,4 +1,4 @@
-﻿# about_JumpCloud
+# about_JumpCloud
 
 ## about_JumpCloud
 
