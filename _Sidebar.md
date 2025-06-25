@@ -21,8 +21,10 @@ _Import and Backup_
 
 - [[Get JCAssociation]]
 - [[New JCImportTemplate]]
+- [[New JCDeviceUpdateTemplate]]
 - [[Import JCUsersFromCSV]]
 - [[Update JCUsersFromCSV]]
+- [[Update JCDeviceFromCSV]]
 - [[Get JCBackup]]
 - [[Send JCPasswordReset]]
 - [[Backup JCOrganization]]
