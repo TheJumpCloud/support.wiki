@@ -16,6 +16,7 @@ _Authentication_
 - [[Connect JCOnline]]
 - [[Get JCOrganization]]
 - [[Set JCOrganization]]
+- [[Set JcSettingsFile]]
 
 _Import and Backup_
 
