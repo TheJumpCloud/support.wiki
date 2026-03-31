@@ -8,7 +8,7 @@ Updates the JumpCloud Module Settings File
 
 ```
 Set-JCSettingsFile [-moduleBannerMessageCount <PSObject>]
- [-parallelOverride <PSObject>] [<CommonParameters>]
+ [-parallelOverride <PSObject>] [-JCEnvironmentLocation <PSObject>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -25,7 +25,31 @@ PS C:\> Set-JCSettingsFile -ParallelOverride $true
 
 Disables parallel processing of results in the JumpCloud PowerShell Module
 
+### Example 2
+
+```powershell
+PS C:\> Set-JCSettingsFile -JCEnvironmentLocation "EU"
+```
+
+Changes the location for the PowerShell Module to use the EU Datacenter
+
 ## PARAMETERS
+
+### -JCEnvironmentLocation
+
+Sets the Environment Location settings to allow connection to the [region-specific datacenters](https://jumpcloud.com/support/jumpcloud-data-centers-login-urls-and-service-endpoints)
+
+```yaml
+Type: System.Management.Automation.PSObject
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -moduleBannerMessageCount
 
@@ -60,14 +84,17 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
+
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ### None
+
 ## OUTPUTS
 
 ### System.Object
+
 ## NOTES
 
 ## RELATED LINKS
