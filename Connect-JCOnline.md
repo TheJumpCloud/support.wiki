@@ -51,7 +51,7 @@ Using the "-Force" parameter the module update check is skipped. The '-Force' pa
 Connect-JCOnline -JumpCloudAPIKey eu8792c9d4y2398is1tb6h0b83ebf0e92s97t382 -JCEnvironment 'EU'
 ```
 
-Use the "-JCEnvironment" parameter to change the environment location ("STANDARD" or "EU")
+Use the "-JCEnvironment" parameter to change the environment location ("STANDARD", "EU" or "IN")
 
 ## PARAMETERS
 
