@@ -1535,7 +1535,7 @@ This command will enable systemInsights for all systems that it is not enabled o
 ## Return SystemFDEKeys for all JumpCloud managed encrypted systems
 
 ```PowerShell
-Get-JCSystem | ? fde -Like "*keyPresent=True; active=True*" | Select-object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-object -expandProperty key}}
+Get-JCSystem | Where-Object { $_.fde -like '*keyPresent=True; active=True*' } | Select-Object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-Object -ExpandProperty key}}
 ```
 
 This command will return the System FDE  keys for all systems that have a key present.
@@ -1544,7 +1544,7 @@ This command will return the System FDE  keys for all systems that have a key pr
 ## Export all SystemFDEKeys for JumpCloud managed encrypted systems to CSV
 
 ```PowerShell
-Get-JCSystem | ? fde -Like "*keyPresent=True; active=True*" | Select-object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-object -expandProperty key}} | Export-CSV JCSystemFDEKeys.CSV
+Get-JCSystem | Where-Object { $_.fde -like '*keyPresent=True; active=True*' } | Select-Object hostname, _id, @{Name='key';Expression={Get-JCSystem -SystemID $_._id -SystemFDEKey | Select-Object -ExpandProperty key}} | Export-Csv -Path 'JCSystemFDEKeys.csv' -NoTypeInformation
 ```
 
 This export all the System FDE  keys JumpCloud encrypted systems that have a key present to a CSV file named "JCSystemFDEKeys.csv".
