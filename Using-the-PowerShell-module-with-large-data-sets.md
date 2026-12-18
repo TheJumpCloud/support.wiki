@@ -70,7 +70,7 @@ Each API call takes roughly `.3` seconds so the number of API calls that need to
 
 ## Searching Efficiently
 
-The functions [Get-JCSystem](https://docs.jumpcloud.com/1.0/search/search-systems) and [Get-JCUser](https://docs.jumpcloud.com/1.0/search/list-system-users) leverage the JumpCloud search API endpoints. These endpoints lead to drastic performance improvements when working with large data sets.
+The functions [Get-JCSystem](https://docs.jumpcloud.com/new/reference/index.html#console/tag/Search/operation/postApiSearchSystems) and [Get-JCUser](https://docs.jumpcloud.com/new/reference/index.html#console/tag/Search/operation/postApiSearchSystemusers) leverage the JumpCloud search API endpoints. These endpoints lead to drastic performance improvements when working with large data sets.
 
 See the below example.
 
